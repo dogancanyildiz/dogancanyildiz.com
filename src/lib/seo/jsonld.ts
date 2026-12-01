@@ -302,6 +302,7 @@ export function buildProjectCreativeWork(
   locale: Locale,
   project: Project
 ): Record<string, unknown> {
+  const sameAs = [project.links.live, project.links.repo].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -311,6 +312,9 @@ export function buildProjectCreativeWork(
     dateCreated: String(project.year),
     ...(project.updated ? { dateModified: project.updated } : {}),
     keywords: project.stack.join(", "),
+    // The live site and the repository name the same project, so answer
+    // engines can tie this case study to the thing it describes.
+    ...(sameAs.length ? { sameAs } : {}),
     url: contentUrl(locale, "project", project.slug),
     image: `${siteUrl()}${ogImageHref(locale, "project", project.slug)}`,
     creator: personRef(),

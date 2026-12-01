@@ -221,6 +221,8 @@ describe("project schema", () => {
       // No updated field means no dateModified at all, rather than a repeat
       // of the creation year.
       expect("dateModified" in data).toBe(Boolean(project.updated));
+      const links = [project.links.live, project.links.repo].filter(Boolean);
+      expect(data.sameAs).toEqual(links.length ? links : undefined);
     }
   });
 });
