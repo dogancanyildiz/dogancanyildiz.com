@@ -9,6 +9,7 @@ import {
   siExpress,
   siGit,
   siGithubactions,
+  siGnubash,
   siGo,
   siHtml5,
   siIcloud,
@@ -21,6 +22,7 @@ import {
   siNodedotjs,
   siPhp,
   siPostgresql,
+  siPython,
   siQemu,
   siReact,
   siSqlite,
@@ -75,6 +77,8 @@ const SKILL_ICONS: Record<string, TechIconData> = {
   SwiftUI: siSwift,
   Markdown: siMarkdown,
   iCloud: siIcloud,
+  Python: siPython,
+  Shell: siGnubash,
 };
 
 export function skillIconFor(label: string): TechIconData | null {
