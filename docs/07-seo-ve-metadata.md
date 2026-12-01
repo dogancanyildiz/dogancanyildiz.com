@@ -91,7 +91,9 @@ imzasını doğruluyor.
 (varlık kimliği tek, sayfa URL'leri locale'e duyarlı kalıyor). `BlogPosting` ve
 `CreativeWork` `image` alanı sayfanın kendi OG kartının mutlak adresi, yani
 `og:image` ile aynı kaynak; `publisher`/`author` `#person`'a referans;
-`dateModified = updated ?? date`. Sertifikalar Person üzerinde `hasCredential`
+`dateModified = updated ?? date`. `CreativeWork` `sameAs` alanında projenin
+canlı adresi ve deposu duruyor (yalnız frontmatter'da olanlar); cevap motorları
+yazıyı anlattığı projeye buradan bağlıyor (2026-12-01). Sertifikalar Person üzerinde `hasCredential`
 olarak yayımlanıyor. Ortak `JsonLd` bileşeni `<` karakterini kaçırarak script
 tag injection'ını engelliyor.
 
