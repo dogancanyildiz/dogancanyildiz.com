@@ -1,0 +1,81 @@
+---
+title: Herdr Agent HQ
+slug: herdr-agent-hq
+translationKey: herdr-agent-hq
+summary: "An open source Herdr mod that seats coding agents running in parallel at desks in a pixel-art office, with quota, token, savings, skill and machine dashboards beside it. Everything is read locally; it never touches credentials."
+role: Design and development
+stack:
+  - JavaScript
+  - QuickJS
+  - Python
+  - Shell
+  - whisper.cpp
+  - GitHub Actions
+year: 2026
+links:
+  repo: https://github.com/dogancanyildiz/herdr-agent-hq
+cover: ../../images/herdr-agent-hq-cover.png
+coverAlt: "The Herdr Agent HQ floor: a department and project tree on the left, a pixel-art office with department rooms, project cards and agents at desks. On top, a waiting-for-permission banner, quota bars and an rtk board."
+outcome: "Live on GitHub under the MIT license; it installs with one command and the interface is in English and Turkish. More than 250 unit tests run in GitHub Actions on every pull request."
+order: 2
+---
+
+## What I did
+
+Herdr Agent HQ is a mod and layout for the [Herdr](https://herdr.dev/) desktop app, which runs coding agents in tabs. It shows Claude Code, Codex, Cursor, Antigravity and Copilot agents in one window, laid out like a company office: every agent sits at a desk, agents are spread across department and project rooms, and a banner appears at the top when one of them is waiting for permission.
+
+The need was my own. I split large jobs across several agents and run each one in its own tab. To see which agent was working, which one was waiting for approval, how much of the weekly quota was gone and how the token savings looked, I was checking separate tools. Agent HQ puts them in one window.
+
+There are six screens:
+
+| Screen | What it shows |
+| --- | --- |
+| Work | Herdr terminals and tabs; the agent's role and status in each pane header, with files and changes beside them. |
+| Floor | A pixel-art office: department rooms, project cards, a meeting strip and a lounge. Agent terminals are desks; a project card can be dragged to another department. |
+| Usage | Claude, Codex and Antigravity quota windows with an end-of-week forecast; tokens and estimated API cost by project, day and model. |
+| Savings | Tokens trimmed by [rtk](https://github.com/rtk-ai/rtk), per command and per agent. |
+| Skillshare | How skills are distributed to agents, the installed skills and their context cost. |
+| Ops | CPU, memory and disk on connected machines; scheduled jobs due in the next 24 hours. |
+
+The top bar shows the active repository's branch, the commits to push and pull, working tree changes and the worktree count. The bottom bar holds a voice prompt button: the recording is transcribed locally with whisper.cpp and the audio file is deleted afterwards.
+
+## How to install it
+
+All it needs is the Herdr desktop app and `python3`:
+
+```sh
+git clone https://github.com/dogancanyildiz/herdr-agent-hq.git
+cd herdr-agent-hq
+./install.sh
+herdr-app do layout.switch --name agent-hq
+```
+
+The installer copies the mod, the layout, the theme and `hq-send`, the helper agents use to message each other, into Herdr's config folder. You pick a language on first launch; a demo option shows every screen with sample data and no real agents. Everything apart from the voice prompt and the Spotify strip works on Linux and Windows too; those two depend on macOS and are hidden elsewhere.
+
+## Where the office comes from
+
+There is no separate project registry. The office is built from Herdr's live spaces and the labels on agent terminals: the Development space is the shared room, the other spaces are its projects, and Ops spaces and remote machines make up the Ops department. The `org.role` label gives an agent its role, with the tab name as the fallback; the agent labelled `org.role=lead` runs the space. Departments are created from the sidebar and reordered by dragging; the first one moves to the centre of the floor and the rest line up to its right and left.
+
+When one agent writes to another with `hq-send`, the receiving terminal is labelled with the sender and the time, and the floor draws it as a conversation badge between the two desks. A look at the office shows which agent handed work to whom.
+
+## Why it was built this way
+
+**Data stays local and no credentials are read.** The collectors are written with Python's standard library and import no network module. They ask each tool's own command line for quota (`claude`, `codex app-server`, `agy`) and count tokens from local session logs. Cursor and Copilot quotas are off on purpose: getting them would mean reading session tokens and calling undocumented endpoints. Which program runs how often and which file is read is listed one by one in the repository's `RECIPE.md`. Token cost is an estimate at API list prices, not a subscription fee.
+
+**Nothing runs while the window is hidden.** The boards refresh every 30 seconds to 5 minutes, but only while the window is open. No process is left polling quotas in the background.
+
+**It follows Herdr's rules.** Herdr mods use no HTML or CSS; the interface is drawn with Herdr's native component kit and the JavaScript runs on QuickJS. There is no `setTimeout`; timers and animation use Herdr's own tools. A command reaches only one copy of the mod, and that may not be the copy doing the work, so button and key requests travel through shared state with a timestamp. A mod reload ends running tasks; long jobs such as a voice recording write their state to shared state and resume or clean up on the next start.
+
+**An approved drawing first, then code.** The approved UI reference is `design/index.html` in the repository; the data contract is `docs/CONTRACT.md` and the sample data is `fixtures.js`. The screens were written against that drawing. `herdr-app check` draws each role once with sample data, and the work does not count as done until it passes.
+
+## Where it stands
+
+The first release went out on 1 December 2026. The code is around 12 thousand lines of JavaScript and Python; 182 JavaScript and 70 Python unit tests run in GitHub Actions on every pull request. `herdr-app check` needs the desktop app, so it runs locally rather than in CI. Translations live under `mods/hq/i18n/`, with a separate guide for adding a language.
+
+## What I learned
+
+This mod is a mirror of how I work. Speed comes easily with agents; the hard part is seeing what is going on. Missing that an agent has been waiting for permission for half an hour means losing that half hour, which is why the waiting banner sits at the very top of the floor: it says which agent is waiting for what in which project, and one click takes you to its terminal.
+
+The second lesson is about an unfamiliar runtime. In QuickJS `a ?? b || c` is a syntax error, changing shared state during a render sends the screen into an endless redraw, and every clickable element needs a unique id. So that I would not rediscover these each time, I wrote them down one by one in the repository's `AGENTS.md`; the agents working in the same repository read the traps from there too.
+
+The third is the privacy line. Showing Cursor and Copilot quotas was technically possible and would have made the board look complete. But it meant reading session tokens, and a board with a gap is better than carrying a token somewhere the user does not know about.
