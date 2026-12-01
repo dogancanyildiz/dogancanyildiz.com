@@ -1,0 +1,81 @@
+---
+title: Herdr Agent HQ
+slug: herdr-agent-hq
+translationKey: herdr-agent-hq
+summary: "Aynı anda çalışan kodlama ajanlarını piksel sanatlı bir ofiste masalara oturtan, yanında kota, token, tasarruf, beceri ve makine panoları sunan açık kaynak Herdr modu. Her şey yerelde okunuyor; kimlik bilgisine dokunmuyor."
+role: Tasarım ve geliştirme
+stack:
+  - JavaScript
+  - QuickJS
+  - Python
+  - Shell
+  - whisper.cpp
+  - GitHub Actions
+year: 2026
+links:
+  repo: https://github.com/dogancanyildiz/herdr-agent-hq
+cover: ../../images/herdr-agent-hq-cover.png
+coverAlt: "Herdr Agent HQ'nun Şirket ekranı: solda bölüm ve proje ağacı, ortada piksel sanatlı ofiste bölüm odaları, proje kartları ve masalarda ajanlar. Üstte izin bekleyen ajan uyarısı, kota çubukları ve rtk panosu."
+outcome: "MIT lisansıyla GitHub'da yayında; tek komutla kuruluyor, arayüzü İngilizce ve Türkçe. 250'yi aşkın birim testi her çekme isteğinde GitHub Actions'ta koşuyor."
+order: 2
+---
+
+## Ne yaptım
+
+Herdr Agent HQ, kodlama ajanlarını sekmelerde yürüten [Herdr](https://herdr.dev/) masaüstü uygulaması için bir mod ve yerleşim. Claude Code, Codex, Cursor, Antigravity ve Copilot ajanlarını aynı pencerede, bir şirketin ofisi gibi gösteriyor: her ajan bir masada oturuyor, bölüm ve proje odalarına dağılıyor, izin bekleyen olursa ekranın üstünde uyarı çıkıyor.
+
+İhtiyaç benimdi. Büyük işleri birkaç ajana bölüp her birini ayrı bir sekmede yürütüyorum. Hangi ajanın çalıştığını, hangisinin onay beklediğini, haftalık kotanın ne kadarının gittiğini ve token tasarrufunun ne durumda olduğunu görmek için ayrı ayrı araçlara bakıyordum. Agent HQ bunları tek pencerede topluyor.
+
+Altı ekran var:
+
+| Ekran | Gösterdikleri |
+| --- | --- |
+| Çalışma | Herdr terminalleri ve sekmeleri; pano başlıklarında ajanın rolü ve durumu, yanında dosyalar ve değişiklikler. |
+| Şirket | Piksel sanatlı ofis: bölüm odaları, proje kartları, toplantı şeridi ve mola alanı. Ajan terminalleri masalardır; bir proje kartı sürüklenip başka bölüme taşınabiliyor. |
+| Kullanım | Claude, Codex ve Antigravity kota pencereleri ve hafta sonu tahmini; proje, gün ve modele göre token ve tahmini API maliyeti. |
+| Tasarruf | [rtk](https://github.com/rtk-ai/rtk) ile komut ve ajan bazında kırpılan tokenlar. |
+| Skillshare | Becerilerin ajanlara dağılımı, kurulu beceriler ve bağlam maliyeti. |
+| Ops | Bağlı makinelerde CPU, bellek ve disk; önümüzdeki 24 saatte çalışacak zamanlanmış işler. |
+
+Üst çubuk etkin deponun dalını, gönderilecek ve alınacak commit sayısını, çalışma ağacı değişikliklerini ve worktree sayısını gösteriyor. Alt çubukta sesle istem düğmesi var: kayıt yerelde whisper.cpp ile yazıya çevriliyor ve kayıt dosyası ardından siliniyor.
+
+## Nasıl kuruluyor
+
+Gereken yalnız Herdr masaüstü uygulaması ve `python3`:
+
+```sh
+git clone https://github.com/dogancanyildiz/herdr-agent-hq.git
+cd herdr-agent-hq
+./install.sh
+herdr-app do layout.switch --name agent-hq
+```
+
+Kurucu modu, yerleşimi, temayı ve ajanların birbirine mesaj atarken kullandığı `hq-send` yardımcısını Herdr yapılandırma klasörüne kopyalıyor. İlk açılışta dil seçiliyor; demo seçeneği örnek veriyle gerçek ajan olmadan ekranları gösteriyor. Sesle istem ve Spotify şeridi dışındaki her şey Linux ve Windows'ta da çalışıyor; bu ikisi macOS'a bağlı olduğu için diğer sistemlerde gizleniyor.
+
+## Ofis nereden oluşuyor
+
+Ayrı bir proje kaydı yok. Ofis, Herdr'ın canlı alanlarından ve ajan terminallerinin etiketlerinden kuruluyor: Development alanı ortak oda, diğer alanlar onun projeleri, Ops alanları ve uzak makineler Ops bölümü. `org.role` etiketi ajanın rolünü veriyor, yoksa sekme adı kullanılıyor; `org.role=lead` olan ajan alanı yönetiyor. Kenar çubuğundan bölüm açılıyor, sırası sürüklenerek değişiyor ve ilk bölüm Şirket ekranında ortaya geçiyor, diğerleri sağına ve soluna diziliyor.
+
+`hq-send` ile bir ajan diğerine yazınca alıcının terminaline kimden ve ne zaman geldiği etiketleniyor; Şirket ekranı bunu iki masa arasında konuşma rozeti olarak çiziyor. Böylece hangi ajanın kime iş devrettiği ofise bakınca görünüyor.
+
+## Neden böyle kurgulandı
+
+**Veri yerelde, kimlik bilgisi okunmuyor.** Toplayıcılar Python'un standart kitaplığıyla yazıldı ve ağ modülü içe aktarmıyor. Kotayı her aracın kendi komut satırından soruyorlar (`claude`, `codex app-server`, `agy`), tokenları yerel oturum kayıtlarından sayıyorlar. Cursor ve Copilot kotası bilerek kapalı: onları almak oturum belirteçlerini okumayı ve belgelenmemiş uç noktalara bağlanmayı gerektirirdi. Hangi programın ne sıklıkla çalıştığı ve hangi dosyanın okunduğu depodaki `RECIPE.md` içinde tek tek yazılı. Token maliyeti abonelik ücreti değil, API liste fiyatına göre tahmin.
+
+**Pencere görünmüyorsa hiçbir şey çalışmıyor.** Panolar 30 saniye ile 5 dakika arasında yenileniyor, ama yalnız pencere açıkken. Arka planda kotayı yoklayan bir süreç kalmıyor.
+
+**Herdr'ın kurallarıyla yazıldı.** Herdr modları HTML ve CSS kullanmıyor; arayüz Herdr'ın yerel bileşen kitiyle çiziliyor, JavaScript QuickJS üzerinde koşuyor. `setTimeout` yok, zamanlayıcı ve animasyon Herdr'ın kendi araçlarıyla kuruluyor. Bir komut modun yalnız bir kopyasına ulaşıyor ve bu, işi yapan kopya olmayabiliyor; bu yüzden düğme ve kısayol istekleri zaman damgalı ortak durum üzerinden gidiyor. Mod yeniden yüklenince çalışan görevler bitiyor; ses kaydı gibi uzun işler durumunu ortak duruma yazıp bir sonraki açılışta kaldığı yerden devam ediyor ya da temizleniyor.
+
+**Önce onaylı çizim, sonra kod.** Arayüzün onaylı referansı depodaki `design/index.html`; veri sözleşmesi `docs/CONTRACT.md`, örnek veri `fixtures.js`. Ekranlar bu çizime göre yazıldı. `herdr-app check` her rolü örnek veriyle bir kez çiziyor; bu geçmeden iş bitmiş sayılmıyor.
+
+## Şu an nerede
+
+İlk sürüm 1 Aralık 2026'da yayınlandı. Kod 12 bin satır civarında JavaScript ve Python; 182 JavaScript ve 70 Python birim testi her çekme isteğinde GitHub Actions'ta koşuyor. `herdr-app check` masaüstü uygulamasını istediği için CI'da değil, yerelde çalışıyor. Çeviriler `mods/hq/i18n/` altında; yeni dil eklemek için ayrı bir çeviri rehberi var.
+
+## Ne öğrendim
+
+Bu mod, kendi çalışma düzenimin aynası. Ajanlarla hız kolay geliyor, zor olan neyin olup bittiğini görmek. Bir ajanın yarım saattir izin beklediğini fark etmemek, o yarım saati kaybetmek demek; Şirket ekranının en üstündeki bekleme uyarısı bu yüzden orada; ajanın hangi projede neyi beklediğini yazıyor ve tek tıkla terminaline götürüyor.
+
+İkinci ders yabancı bir çalışma ortamıyla ilgili. QuickJS'te `a ?? b || c` sözdizimi hatası veriyor, çizim sırasında ortak durumu değiştirmek ekranı sonsuz yeniden çizime sokuyor, tıklanan her öğe benzersiz bir kimlik istiyor. Bunları her seferinde yeniden keşfetmemek için depodaki `AGENTS.md` dosyasına tek tek yazdım; aynı depoda çalışan ajanlar da bu tuzaklara oradan bakıyor.
+
+Üçüncüsü gizlilik sınırı. Cursor ve Copilot kotasını göstermek teknik olarak mümkündü ve panoyu daha eksiksiz gösterirdi. Ama bunun için oturum belirteci okumak gerekiyordu; bir panonun eksik kalması, kullanıcının bilmediği bir yere token taşımaktan iyidir.
