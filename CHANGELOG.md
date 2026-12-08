@@ -10,6 +10,22 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-08
+
+### Features
+
+- `921ca9c` **services**: hizmetler sayfası yenilenir, simgeler tek renk, proje kapakları büyür (#172)
+
+### Fixes
+
+- `e28b99e` **ci**: IndexNow boş site değişkeninde çökmez (#171)
+
+### Other
+
+- `89146e5` **release**: sync version v0.15.0 (#170)
+
+**Tam değişiklik listesi**: [v0.15.0...v0.16.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...v0.16.0)
+
 ## [0.15.0] - 2026-12-08
 
 ### Features
@@ -371,7 +387,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...v0.15.0
 [0.14.2]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.1...v0.14.2
 [0.14.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.0...v0.14.1

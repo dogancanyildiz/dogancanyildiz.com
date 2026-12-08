@@ -5,6 +5,7 @@ import {
   useEffectEvent,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from "react";
 import { X } from "lucide-react";
@@ -42,6 +43,15 @@ type Box = { x: number; y: number; w: number; h: number };
 const LARGE_FROM = 3;
 /** Card width in px; the card shifts left when it would leave its column. */
 const CARD_WIDTH = 260;
+
+// Tailwind's md breakpoint: below it the card sits in the page flow.
+const NARROW_QUERY = "(max-width: 767.98px)";
+const subscribeNarrow = (onChange: () => void) => {
+  const list = window.matchMedia?.(NARROW_QUERY);
+  list?.addEventListener("change", onChange);
+  return () => list?.removeEventListener("change", onChange);
+};
+const isNarrow = () => window.matchMedia?.(NARROW_QUERY).matches ?? false;
 /** How far above the two buttons a line rises before it bends over. */
 const LIFT = 90;
 
@@ -80,6 +90,7 @@ export function TechStackView({
   );
   const byName = new Map(techs.map((tech) => [tech.name, tech]));
   const active = byName.get(previewed ?? selected ?? "");
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
   const chosen = selected ? byName.get(selected) : undefined;
   const near = new Set(active?.related.map((pair) => pair.name));
 
@@ -127,7 +138,13 @@ export function TechStackView({
     return () => window.removeEventListener("keydown", onEscape);
   }, [selected]);
 
-  const renderCard = (tech: TechStackEntry, column: TechStackColumn) => {
+  // Below md the card sits in the flow under its group (inline), so the
+  // picked button and the dimmed rest stay visible above it.
+  const renderCard = (
+    tech: TechStackEntry,
+    column: TechStackColumn,
+    inline = false
+  ) => {
     const own = boxes[tech.name];
     const area = boxes[`column:${column.id}`];
     // Start under the button, move left as far as the column needs.
@@ -140,12 +157,12 @@ export function TechStackView({
       // The padding bridges the gap under the button, so a pointer moving
       // into the card never leaves the list item and the preview holds.
       <div
-        className="absolute top-full z-[6] pt-2 max-md:fixed max-md:inset-x-3 max-md:top-auto max-md:bottom-3 max-md:left-3! max-md:w-auto! max-md:pt-0"
-        style={{ left: shift, width: CARD_WIDTH }}
+        className={inline ? undefined : "absolute top-full z-[6] pt-2"}
+        style={inline ? undefined : { left: shift, width: CARD_WIDTH }}
       >
         <section
           aria-label={labels.perTech[tech.name]?.heading}
-          className="flex max-h-[340px] flex-col gap-2.5 rounded-[10px] border border-primary/50 bg-card/95 px-3.5 py-3 shadow-xl backdrop-blur-sm max-md:max-h-[55vh]"
+          className="flex max-h-[340px] flex-col gap-2.5 rounded-[10px] border border-primary/50 bg-card/95 px-3.5 py-3 shadow-xl backdrop-blur-sm max-md:max-h-none max-md:shadow-none"
         >
           <div className="flex items-center gap-2">
             <TechMark
@@ -193,7 +210,7 @@ export function TechStackView({
             ))}
           </ul>
           {tech.related.length > 0 ? (
-            <p className="text-xs leading-snug text-muted-foreground">
+            <p className="text-xs leading-snug text-muted-foreground max-md:hidden">
               {labels.usedAlongside}:{" "}
               {tech.related.map((pair) => pair.name).join(", ")}
             </p>
@@ -267,7 +284,9 @@ export function TechStackView({
           </span>
           <span className="sr-only">, {labels.perTech[tech.name]?.usedIn}</span>
         </button>
-        {active?.name === tech.name ? renderCard(tech, column) : null}
+        {!narrow && active?.name === tech.name
+          ? renderCard(tech, column)
+          : null}
       </li>
     );
   };
@@ -382,6 +401,11 @@ export function TechStackView({
                     <ul className="flex flex-wrap gap-1.5">
                       {group.techs.map((tech) => renderTech(tech, column))}
                     </ul>
+                    {narrow &&
+                    active &&
+                    group.techs.some((t) => t.name === active.name)
+                      ? renderCard(active, column, true)
+                      : null}
                   </div>
                 ))}
               </section>
