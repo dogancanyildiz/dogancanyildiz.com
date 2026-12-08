@@ -455,7 +455,7 @@
   /* Cover for a project without a screenshot: the name and its stack on a
      fine grid, drawn from the tokens so it follows the theme. */
   .project-text-cover {
-    @apply aspect-[4/3] flex-col justify-between overflow-hidden rounded-lg border border-border/70 bg-card/60 p-2.5;
+    @apply flex-col justify-between overflow-hidden rounded-lg border border-border/70 bg-card/60 p-4;
     background-image:
       linear-gradient(
         to right,
@@ -470,10 +470,10 @@
     background-size: 12px 12px;
   }
   .project-text-cover-title {
-    @apply line-clamp-3 text-xs leading-tight font-semibold text-foreground;
+    @apply line-clamp-3 text-lg leading-tight font-semibold text-foreground;
   }
   .project-text-cover-stack {
-    @apply font-mono text-[0.625rem] leading-none tracking-wide text-muted-foreground;
+    @apply font-mono text-xs leading-none tracking-wide text-muted-foreground;
   }
 
   /* Lines between technologies used together in the Tech stack view. The
