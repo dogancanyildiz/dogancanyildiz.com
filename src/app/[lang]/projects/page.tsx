@@ -79,23 +79,44 @@ export default async function ProjectsPage({
                 projects: projects.length,
                 techs: stack.techCount,
               }),
-              // Spelled out, not built from TECH_LAYERS: the catalog test
-              // looks for each key literally in the source.
-              layers: {
-                frontend: t("techStack.layers.frontend"),
-                backend: t("techStack.layers.backend"),
-                data: t("techStack.layers.data"),
-                devops: t("techStack.layers.devops"),
-                tools: t("techStack.layers.tools"),
-                other: t("techStack.layers.other"),
+              // Spelled out, not built from TECH_COLUMNS and TECH_GROUPS: the
+              // catalog test looks for each key literally in the source.
+              columns: {
+                frontend: t("techStack.columns.frontend"),
+                backend: t("techStack.columns.backend"),
+                devops: t("techStack.columns.devops"),
+              },
+              columnTags: {
+                frontend: t("techStack.columnTags.frontend"),
+                backend: t("techStack.columnTags.backend"),
+                devops: t("techStack.columnTags.devops"),
+              },
+              edges: {
+                frontend: t("techStack.edges.http"),
+                backend: t("techStack.edges.deploy"),
+              },
+              groups: {
+                framework: t("techStack.groups.framework"),
+                language: t("techStack.groups.language"),
+                mobile: t("techStack.groups.mobile"),
+                ui: t("techStack.groups.ui"),
+                graphics: t("techStack.groups.graphics"),
+                runtime: t("techStack.groups.runtime"),
+                data: t("techStack.groups.data"),
+                ai: t("techStack.groups.ai"),
+                other: t("techStack.groups.other"),
+                infra: t("techStack.groups.infra"),
+                ci: t("techStack.groups.ci"),
+                tools: t("techStack.groups.tools"),
+                docs: t("techStack.groups.docs"),
               },
               usedAlongside: t("techStack.usedAlongside"),
               noneSelected: t("techStack.noneSelected"),
-              allProjects: t("techStack.allProjects"),
               clear: t("techStack.clear"),
               perTech: Object.fromEntries(
-                stack.layers
-                  .flatMap((layer) => layer.techs)
+                stack.columns
+                  .flatMap((column) => column.groups)
+                  .flatMap((group) => group.techs)
                   .map(({ name, count }) => [
                     name,
                     {

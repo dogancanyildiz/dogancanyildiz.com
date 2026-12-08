@@ -89,67 +89,82 @@ export function skillIconFor(label: string): TechIconData | null {
   return SKILL_ICONS[label] ?? null;
 }
 
-/** Layers of the Tech stack view on the projects page, in display order. */
-export const TECH_LAYERS = [
-  "frontend",
-  "backend",
-  "data",
-  "devops",
-  "tools",
-  "other",
-] as const;
+/** Columns of the Tech stack view on the projects page, in display order. */
+export const TECH_COLUMNS = ["frontend", "backend", "devops"] as const;
 
-export type TechLayer = (typeof TECH_LAYERS)[number];
+export type TechColumn = (typeof TECH_COLUMNS)[number];
 
 /**
- * Layer of every technology a project lists. A stack entry missing here falls
+ * Groups inside the columns, in display order, each owned by one column.
+ * "other" catches a technology nobody placed yet.
+ */
+export const TECH_GROUPS = {
+  framework: "frontend",
+  language: "frontend",
+  mobile: "frontend",
+  ui: "frontend",
+  graphics: "frontend",
+  runtime: "backend",
+  data: "backend",
+  ai: "backend",
+  other: "backend",
+  infra: "devops",
+  ci: "devops",
+  tools: "devops",
+  docs: "devops",
+} as const satisfies Record<string, TechColumn>;
+
+export type TechGroup = keyof typeof TECH_GROUPS;
+
+/**
+ * Group of every technology a project lists. A stack entry missing here falls
  * to "other"; tests/tech-stack.test.ts fails when a project does that, so a
  * new technology is placed on purpose, not by accident.
  */
-const TECH_LAYER_OF: Record<string, Exclude<TechLayer, "other">> = {
-  HTML: "frontend",
-  CSS: "frontend",
-  JavaScript: "frontend",
-  TypeScript: "frontend",
-  React: "frontend",
-  "Next.js": "frontend",
-  "Tailwind CSS": "frontend",
-  Bootstrap: "frontend",
-  "next-intl": "frontend",
-  "shadcn/ui": "frontend",
-  "Three.js": "frontend",
-  Swift: "frontend",
-  SwiftUI: "frontend",
-  WidgetKit: "frontend",
-  "App Intents": "frontend",
-  PHP: "backend",
-  Python: "backend",
-  QuickJS: "backend",
-  "whisper.cpp": "backend",
-  "Node.js": "backend",
-  Express: "backend",
-  "Express.js": "backend",
-  ".NET": "backend",
-  Go: "backend",
+const TECH_GROUP_OF: Record<string, Exclude<TechGroup, "other">> = {
+  "Next.js": "framework",
+  React: "framework",
+  HTML: "language",
+  CSS: "language",
+  JavaScript: "language",
+  TypeScript: "language",
+  Swift: "mobile",
+  SwiftUI: "mobile",
+  WidgetKit: "mobile",
+  "App Intents": "mobile",
+  "Tailwind CSS": "ui",
+  Bootstrap: "ui",
+  "shadcn/ui": "ui",
+  "next-intl": "ui",
+  "Three.js": "graphics",
+  PHP: "runtime",
+  Python: "runtime",
+  QuickJS: "runtime",
+  "Node.js": "runtime",
+  Express: "runtime",
+  "Express.js": "runtime",
+  ".NET": "runtime",
+  Go: "runtime",
   SQLite: "data",
   MySQL: "data",
   PostgreSQL: "data",
   MongoDB: "data",
   iCloud: "data",
-  Docker: "devops",
-  "GitHub Actions": "devops",
-  Linux: "devops",
-  Coolify: "devops",
-  Traefik: "devops",
-  QEMU: "devops",
-  Shell: "devops",
+  "whisper.cpp": "ai",
+  Docker: "infra",
+  Coolify: "infra",
+  Linux: "infra",
+  Traefik: "infra",
+  QEMU: "infra",
+  "GitHub Actions": "ci",
+  Shell: "tools",
   Git: "tools",
-  Markdown: "tools",
   ClickUp: "tools",
+  Markdown: "docs",
 };
 
-export function techLayerFor(label: string): TechLayer {
-  return TECH_LAYER_OF[label] ?? "other";
+export function techGroupFor(label: string): TechGroup {
+  return TECH_GROUP_OF[label] ?? "other";
 }
 
 /**

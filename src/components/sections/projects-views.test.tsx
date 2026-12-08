@@ -30,7 +30,7 @@ function viewsElement() {
   return (
     <ProjectsViews
       list={<p>list view</p>}
-      stack={{ projects: [], layers: [], techCount: 0 }}
+      stack={{ projects: [], columns: [], techCount: 0 }}
       labels={{
         group: "View",
         param: "gorunum",
@@ -38,17 +38,26 @@ function viewsElement() {
         stack: "Tech stack",
         techStack: {
           summary: "stack view",
-          layers: {
-            frontend: "",
-            backend: "",
+          columns: { frontend: "", backend: "", devops: "" },
+          columnTags: { frontend: "", backend: "", devops: "" },
+          edges: {},
+          groups: {
+            framework: "",
+            language: "",
+            mobile: "",
+            ui: "",
+            graphics: "",
+            runtime: "",
             data: "",
-            devops: "",
-            tools: "",
+            ai: "",
             other: "",
+            infra: "",
+            ci: "",
+            tools: "",
+            docs: "",
           },
           usedAlongside: "",
           noneSelected: "",
-          allProjects: "",
           clear: "",
           perTech: {},
         },
