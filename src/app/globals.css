@@ -416,7 +416,8 @@
       width 300ms ease-out,
       background-color 300ms ease-out;
   }
-  .entry-tick:focus-within::after,
+  /* :focus-visible only: a mouse click focuses the link too and should not
+     leave the rule lit after the pointer moves away. */
   .entry-tick:has(:focus-visible)::after {
     width: calc(100% - 2 * var(--tick-inset));
     background-color: var(--primary);

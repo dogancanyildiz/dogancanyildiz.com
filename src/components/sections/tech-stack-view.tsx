@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { TechMark } from "@/components/ui/tech-mark";
@@ -87,13 +93,21 @@ export function TechStackView({
     return () => observer.disconnect();
   }, []);
 
+  // Hand focus back to the technology that was picked before dropping the
+  // selection: the clear button unmounts and focus would fall to <body>.
+  const clearSelection = () => {
+    if (selected) buttons.current.get(selected)?.focus();
+    setSelected(null);
+  };
+  const onEscape = useEffectEvent((event: KeyboardEvent) => {
+    // A dialog or menu that already handled this Escape keeps it.
+    if (event.key === "Escape" && !event.defaultPrevented) clearSelection();
+  });
+
   useEffect(() => {
     if (!selected) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onEscape);
+    return () => window.removeEventListener("keydown", onEscape);
   }, [selected]);
 
   const projects = chosen
@@ -230,7 +244,7 @@ export function TechStackView({
           {chosen ? (
             <button
               type="button"
-              onClick={() => setSelected(null)}
+              onClick={clearSelection}
               className="tag-pill min-h-6 gap-1.5 normal-case tracking-normal transition-colors hover:border-primary/40 hover:text-primary"
             >
               <X className="size-3" aria-hidden="true" />

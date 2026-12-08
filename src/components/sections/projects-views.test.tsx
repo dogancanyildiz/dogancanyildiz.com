@@ -23,7 +23,11 @@ afterEach(() => {
 });
 
 function renderViews() {
-  return render(
+  return render(viewsElement());
+}
+
+function viewsElement() {
+  return (
     <ProjectsViews
       list={<p>list view</p>}
       stack={{ projects: [], layers: [], techCount: 0 }}
@@ -72,17 +76,28 @@ describe("ProjectsViews", () => {
     expect(pressed("Tech stack")).toBe("true");
   });
 
-  it("writes the choice to the URL without a navigation", () => {
-    const replace = vi.spyOn(window.history, "replaceState");
-    query = "";
-    renderViews();
-    fireEvent.click(screen.getByRole("button", { name: "Tech stack" }));
-    expect(replace).toHaveBeenLastCalledWith(null, "", "/?gorunum=stack");
+  it("writes the choice to the URL and switches the view with it", () => {
+    // Next syncs useSearchParams with replaceState; the stand-in does the same
+    // by moving the mocked query to whatever URL the component wrote.
+    const replace = vi
+      .spyOn(window.history, "replaceState")
+      .mockImplementation((_data, _unused, url) => {
+        query = new URL(String(url), "http://localhost").search.slice(1);
+      });
+    query = "x=1";
+    const { rerender } = renderViews();
 
-    query = "gorunum=stack&x=1";
-    cleanup();
-    renderViews();
+    fireEvent.click(screen.getByRole("button", { name: "Tech stack" }));
+    expect(replace).toHaveBeenLastCalledWith(null, "", "/?x=1&gorunum=stack");
+    rerender(viewsElement());
+    expect(screen.getByText("stack view")).toBeTruthy();
+    expect(screen.queryByText("list view")).toBeNull();
+    expect(pressed("Tech stack")).toBe("true");
+
     fireEvent.click(screen.getByRole("button", { name: "List" }));
     expect(replace).toHaveBeenLastCalledWith(null, "", "/?x=1");
+    rerender(viewsElement());
+    expect(screen.getByText("list view")).toBeTruthy();
+    expect(pressed("List")).toBe("true");
   });
 });

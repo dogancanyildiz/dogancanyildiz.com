@@ -119,6 +119,37 @@ describe("TechStackView", () => {
     expect(techButton("PHP").getAttribute("aria-pressed")).toBe("false");
   });
 
+  it("returns focus to the picked technology instead of dropping it to body", () => {
+    renderView();
+
+    // Clear button: it unmounts on click, so focus has to move first.
+    fireEvent.click(techButton("PHP"));
+    const clear = screen.getByRole("button", { name: "Clear" });
+    clear.focus();
+    fireEvent.click(clear);
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+    expect(document.activeElement).toBe(techButton("PHP"));
+
+    // Escape while focus sits on the clear button.
+    fireEvent.click(techButton("Docker"));
+    screen.getByRole("button", { name: "Clear" }).focus();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(techButton("Docker").getAttribute("aria-pressed")).toBe("false");
+    expect(document.activeElement).toBe(techButton("Docker"));
+  });
+
+  it("leaves an Escape that something else already handled alone", () => {
+    renderView();
+    fireEvent.click(techButton("React"));
+    const event = new KeyboardEvent("keydown", {
+      key: "Escape",
+      cancelable: true,
+    });
+    event.preventDefault();
+    fireEvent(window, event);
+    expect(techButton("React").getAttribute("aria-pressed")).toBe("true");
+  });
+
   it("announces the selection through a live region", () => {
     renderView();
     fireEvent.click(techButton("PHP"));
