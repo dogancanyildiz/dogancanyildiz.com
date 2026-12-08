@@ -208,9 +208,11 @@
   },
   "changelog": {
     "title": "Changelog",
-    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, which I write in Turkish and leave untranslated. Dependency bumps and version syncs are left out.",
+    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, left untranslated, mostly in Turkish. Dependency bumps and version syncs are left out.",
     "features": "New",
     "fixes": "Fixes",
+    "breaking": "Breaking",
+    "pullRequest": "Pull request",
     "maintenance": "Only dependency and maintenance updates in this release.",
     "older": "{count, plural, one {# earlier release} other {# earlier releases}}"
   },

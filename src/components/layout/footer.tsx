@@ -97,8 +97,8 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* Phone: pages and profiles side by side (seven and eight rows,
-            about even), contact on its own full width row so the email
+        {/* Phone: pages and profiles side by side (ten and eight rows),
+            contact on its own full width row so the email
             never breaks mid-word in a half column. From sm up the three
             columns sit in reading order: pages, contact, profiles. */}
         <div className="grid min-w-0 grid-cols-2 gap-8 sm:grid-cols-3">

@@ -545,3 +545,39 @@ describe("projects grouped by year", () => {
     }
   });
 });
+
+describe("post tags and drafts", () => {
+  // The real content has no draft post, so the filter is pinned here.
+  const posts = [
+    {
+      ...FIXTURE_POST,
+      slug: "published",
+      translationKey: "published",
+      tags: ["devops", "docker"],
+    },
+    {
+      ...FIXTURE_POST,
+      slug: "draft",
+      translationKey: "draft",
+      tags: ["docker", "pentest"],
+      draft: true,
+    },
+  ];
+
+  it("builds no tag page from a draft-only tag in production", async () => {
+    const content = await contentWith({ posts }, "production");
+
+    expect(content.getPostTags("en")).toEqual(["devops", "docker"]);
+    expect(content.getPostsByTag("en", "pentest")).toEqual([]);
+    expect(
+      content.getPostsByTag("en", "docker").map((post) => post.slug)
+    ).toEqual(["published"]);
+    expect(content.getPostTagLocales("pentest")).toEqual([]);
+  });
+
+  it("shows the draft's tags in development", async () => {
+    const content = await contentWith({ posts }, "development");
+
+    expect(content.getPostTags("en")).toEqual(["devops", "docker", "pentest"]);
+  });
+});

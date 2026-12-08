@@ -69,8 +69,13 @@ export default async function ChangelogPage({
   ]);
   // Read while the page is prerendered, so the file only has to exist at
   // build time (.dockerignore lets it into the build context).
+  // A release with no commit at all ("no commits since the previous
+  // release") has nothing to show, so it is left out.
   const releases = parseChangelog(
     readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8")
+  ).filter(
+    (release) =>
+      release.features.length + release.fixes.length + release.otherCount > 0
   );
   const newTabHint = tA11y("opensInNewTab");
 
@@ -81,6 +86,11 @@ export default async function ChangelogPage({
         <ul className="changelog-list">
           {entries.map((entry, index) => (
             <li key={index} className="changelog-entry">
+              {entry.breaking ? (
+                <span className="tag-pill border-primary/50 text-foreground">
+                  {t("breaking")}
+                </span>
+              ) : null}
               {entry.scope ? (
                 <span className="tag-pill normal-case tracking-normal">
                   {entry.scope}
@@ -96,7 +106,8 @@ export default async function ChangelogPage({
                   rel="noopener noreferrer"
                   className="font-mono text-xs text-muted-foreground"
                 >
-                  <span className="sr-only">Pull request </span>#{entry.pr}
+                  <span className="sr-only">{t("pullRequest")} </span>#
+                  {entry.pr}
                   <NewTabHint text={newTabHint} />
                 </a>
               ) : null}

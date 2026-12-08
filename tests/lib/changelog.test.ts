@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { parseChangelog, parseEntry } from "@/lib/changelog";
 
 // Excerpts copied from the real CHANGELOG.md: one generated release, one
-// with an entry without scope or PR, and the hand written 0.1.0 shape.
+// with an entry without scope or PR, and the hand written 0.1.0 shape. The
+// 0.0.9 release is the "no commits" body release-version.mjs writes.
 const SAMPLE = `# Changelog
 
 ## [Unreleased]
@@ -51,6 +52,10 @@ Yeniden kurulan portfolyonun tabanı.
 
 - Depo belgelendirmesi: \`docs/\` altında mimari karar kayıtları.
 
+## [0.0.9] - 2026-08-01
+
+Önceki sürümden bu yana commit yok.
+
 [#2]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/2
 [Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...HEAD
 `;
@@ -65,6 +70,7 @@ describe("parseEntry", () => {
       scope: "ci",
       text: "IndexNow boş site değişkeninde çökmez",
       pr: 171,
+      breaking: false,
     });
   });
 
@@ -73,6 +79,7 @@ describe("parseEntry", () => {
       scope: null,
       text: "Herdr projesi eklenir",
       pr: null,
+      breaking: false,
     });
   });
 
@@ -85,13 +92,20 @@ describe("parseEntry", () => {
       scope: "deps",
       text: "restore npm audit fix after lockfile rebase regression (#32)",
       pr: 47,
+      breaking: false,
     });
   });
 
-  it("drops the BREAKING marker that release-version.mjs can emit", () => {
+  it("keeps the BREAKING marker that release-version.mjs can emit as a flag", () => {
     expect(
       parseEntry("`abcdef1` **BREAKING** **api**: yol değişir (#5)")
-    ).toEqual({ scope: "api", text: "yol değişir", pr: 5 });
+    ).toEqual({ scope: "api", text: "yol değişir", pr: 5, breaking: true });
+    expect(parseEntry("`abcdef1` **BREAKING** yol değişir")).toEqual({
+      scope: null,
+      text: "yol değişir",
+      pr: null,
+      breaking: true,
+    });
   });
 });
 
@@ -103,6 +117,7 @@ describe("parseChangelog", () => {
       "0.16.0",
       "0.15.0",
       "0.1.0",
+      "0.0.9",
     ]);
     expect(releases[0]?.date).toBe("2026-12-08");
     expect(JSON.stringify(releases)).not.toContain("henüz yayınlanmadı");
@@ -114,14 +129,26 @@ describe("parseChangelog", () => {
         scope: "services",
         text: "hizmetler sayfası yenilenir, simgeler tek renk, proje kapakları büyür",
         pr: 172,
+        breaking: false,
       },
     ]);
     expect(releases[0]?.fixes).toEqual([
-      { scope: "ci", text: "IndexNow boş site değişkeninde çökmez", pr: 171 },
+      {
+        scope: "ci",
+        text: "IndexNow boş site değişkeninde çökmez",
+        pr: 171,
+        breaking: false,
+      },
     ]);
     expect(JSON.stringify(releases)).not.toContain("sync version");
     expect(JSON.stringify(releases)).not.toContain("Herdr");
     expect(JSON.stringify(releases)).not.toContain("Depo belgelendirmesi");
+  });
+
+  it("counts the Other lines, so an empty release can be told apart", () => {
+    expect(releases.map((release) => release.otherCount)).toEqual([1, 1, 1, 0]);
+    expect(releases[3]?.features).toEqual([]);
+    expect(releases[3]?.fixes).toEqual([]);
   });
 
   it("reads the hand written 0.1.0 entries, continuation lines included", () => {
@@ -131,21 +158,25 @@ describe("parseChangelog", () => {
         scope: "güvenlik ve hijyen",
         text: '`next.config.ts`\'te güvenlik başlıkları ve Content Security Policy, `output: "standalone"`.',
         pr: 2,
+        breaking: false,
       },
       {
         scope: "dağıtım hattı",
         text: "root olmayan koşucuyla çok aşamalı `Dockerfile`.",
         pr: 3,
+        breaking: false,
       },
     ]);
     expect(first?.fixes).toEqual([]);
   });
 
-  it("parses the real CHANGELOG.md into well formed releases", () => {
-    const real = parseChangelog(
-      readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8")
-    );
-    expect(real.length).toBeGreaterThan(10);
+  it("parses every released version of the real CHANGELOG.md", () => {
+    const source = readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8");
+    const real = parseChangelog(source);
+    // Every version heading, Unreleased aside: a heading the parser does not
+    // recognise would otherwise drop a release from the page silently.
+    const headings = source.match(/^## \[\d/gm) ?? [];
+    expect(real).toHaveLength(headings.length);
     expect(real.at(-1)?.version).toBe("0.1.0");
     for (const release of real) {
       expect(release.version).toMatch(/^\d+\.\d+\.\d+$/);

@@ -211,6 +211,8 @@
     "description": "Sitede sürüm sürüm neyin değiştiği. Her satır main dalına giren bir commit'ten otomatik üretiliyor; bağımlılık güncellemeleri ve sürüm eşitlemeleri listede yok.",
     "features": "Yeni",
     "fixes": "Düzeltme",
+    "breaking": "Kırıcı",
+    "pullRequest": "Çekme isteği",
     "maintenance": "Bu sürümde yalnız bağımlılık ve bakım güncellemeleri var.",
     "older": "{count, plural, one {Önceki # sürüm} other {Önceki # sürüm}}"
   },

@@ -16,6 +16,8 @@ export interface ChangelogEntry {
   scope: string | null;
   text: string;
   pr: number | null;
+  /** release-version.mjs printed `**BREAKING**` before the scope. */
+  breaking: boolean;
 }
 
 export interface ChangelogRelease {
@@ -23,6 +25,8 @@ export interface ChangelogRelease {
   date: string;
   features: ChangelogEntry[];
   fixes: ChangelogEntry[];
+  /** Lines under Other: counted, not kept, so the page can tell a maintenance release from an empty one. */
+  otherCount: number;
 }
 
 const RELEASE_HEADING = /^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})\s*$/;
@@ -33,7 +37,9 @@ const SCOPE_PREFIX = /^\*\*(.+?)\*\*(?: \(\[#(\d+)\]\))?:\s*/;
 const TRAILING_PR = /\s*\(#(\d+)\)$/;
 
 export function parseEntry(raw: string): ChangelogEntry {
-  let rest = raw.trim().replace(SHA_PREFIX, "").replace(BREAKING_PREFIX, "");
+  let rest = raw.trim().replace(SHA_PREFIX, "");
+  const breaking = BREAKING_PREFIX.test(rest);
+  rest = rest.replace(BREAKING_PREFIX, "");
   let scope: string | null = null;
   let pr: number | null = null;
 
@@ -50,18 +56,21 @@ export function parseEntry(raw: string): ChangelogEntry {
     rest = rest.slice(0, prMatch.index);
   }
 
-  return { scope, text: rest.trim(), pr };
+  return { scope, text: rest.trim(), pr, breaking };
 }
 
 /** Releases in file order, which is newest first. */
 export function parseChangelog(source: string): ChangelogRelease[] {
   const releases: ChangelogRelease[] = [];
   let release: ChangelogRelease | null = null;
-  let group: ChangelogEntry[] | null = null;
+  let group: ChangelogEntry[] | "other" | null = null;
   let pending: string | null = null;
 
   const flush = () => {
-    if (pending !== null && group) group.push(parseEntry(pending));
+    if (pending !== null && group === "other" && release) release.otherCount++;
+    else if (pending !== null && Array.isArray(group)) {
+      group.push(parseEntry(pending));
+    }
     pending = null;
   };
 
@@ -75,6 +84,7 @@ export function parseChangelog(source: string): ChangelogRelease[] {
             date: heading[2] ?? "",
             features: [],
             fixes: [],
+            otherCount: 0,
           }
         : null;
       if (release) releases.push(release);
@@ -92,7 +102,7 @@ export function parseChangelog(source: string): ChangelogRelease[] {
           ? release.features
           : name === "Fixes"
             ? release.fixes
-            : null;
+            : "other";
       continue;
     }
 
