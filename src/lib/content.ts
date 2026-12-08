@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/i18n/routing";
 import { NOTE_CATEGORIES } from "@/lib/note-categories";
 import type { NoteCategory } from "@/lib/note-categories";
+import { tagsOf } from "@/lib/post-tags";
 
 export type Locale = AppLocale;
 export type Project = (typeof projects)[number];
@@ -177,6 +178,20 @@ export function getPostSlugs(locale: Locale): string[] {
 /** The post with this translationKey in this locale, if any. */
 export function getPostByKey(locale: Locale, key: string): Post | undefined {
   return getPosts(locale).find((post) => post.translationKey === key);
+}
+
+/** Tags with at least one published post in this locale: the tag pages. */
+export function getPostTags(locale: Locale): string[] {
+  return tagsOf(getPosts(locale));
+}
+
+export function getPostsByTag(locale: Locale, tag: string): Post[] {
+  return getPosts(locale).filter((post) => post.tags.includes(tag));
+}
+
+/** Locales that have a page for this tag, for its hreflang set. */
+export function getPostTagLocales(tag: string): Locale[] {
+  return routing.locales.filter((locale) => getPostTags(locale).includes(tag));
 }
 
 /** See the comment on getProjectLocalesByKey; same rename, same reason. */

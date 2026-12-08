@@ -159,7 +159,22 @@
     "title": "Writing",
     "description": "Posts that come out of the systems I set up and the mistakes I run into. I write in Turkish first and translate some of them into English later.",
     "readingTime": "{minutes} min read",
-    "empty": "No posts yet."
+    "empty": "No posts yet.",
+    "tagTitle": "Tag: {tag}",
+    "tagDescription": "Posts tagged {tag}, newest first."
+  },
+  "tags": {
+    "guvenlik": "Security",
+    "security": "Security",
+    "devops": "DevOps",
+    "network": "Networking",
+    "docker": "Docker",
+    "sertifika": "Certification",
+    "certificate": "Certification",
+    "pentest": "Penetration testing",
+    "nextjs": "Next.js",
+    "coolify": "Coolify",
+    "ccna": "CCNA"
   },
   "setup": {
     "title": "Setup",

@@ -34,6 +34,10 @@ describe("i18n routing", () => {
       tr: "/degisiklikler",
       en: "/changelog",
     });
+    expect(routing.pathnames["/blog/tag/[tag]"]).toEqual({
+      tr: "/yazilar/etiket/[tag]",
+      en: "/blog/tag/[tag]",
+    });
     expect(routing.pathnames["/setup"]).toEqual({
       tr: "/kurulum",
       en: "/setup",

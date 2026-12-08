@@ -159,7 +159,22 @@
     "title": "Yazılar",
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
-    "empty": "Henüz yazı yok."
+    "empty": "Henüz yazı yok.",
+    "tagTitle": "Etiket: {tag}",
+    "tagDescription": "{tag} etiketli yazılar, yeniden eskiye."
+  },
+  "tags": {
+    "guvenlik": "Güvenlik",
+    "security": "Güvenlik",
+    "devops": "DevOps",
+    "network": "Ağ",
+    "docker": "Docker",
+    "sertifika": "Sertifika",
+    "certificate": "Sertifika",
+    "pentest": "Sızma testi",
+    "nextjs": "Next.js",
+    "coolify": "Coolify",
+    "ccna": "CCNA"
   },
   "setup": {
     "title": "Kurulum",

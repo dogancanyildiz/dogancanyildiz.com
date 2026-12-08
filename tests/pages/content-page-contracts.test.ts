@@ -58,7 +58,14 @@ describe("image alternative text", () => {
 
 describe("tags and stack render as the same component everywhere", () => {
   it("uses the tag pill on the blog detail page, like the listing does", () => {
-    expect(read(BLOG_DETAIL)).toContain("tag-pill");
+    // Both render their tags through one component, which prints the pill.
+    expect(read(BLOG_DETAIL)).toContain("<PostTagLinks");
+    expect(read("src/components/sections/post-list.tsx")).toContain(
+      "<PostTagLinks"
+    );
+    expect(read("src/components/sections/post-tag-links.tsx")).toContain(
+      "tag-pill"
+    );
   });
 
   it("uses SkillTag for the project stack instead of a joined string", () => {

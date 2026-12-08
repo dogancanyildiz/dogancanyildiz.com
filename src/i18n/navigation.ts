@@ -56,6 +56,14 @@ export function contentHref(
   });
 }
 
+/** Public path of one blog tag page. Same rule as contentHref. */
+export function tagHref(locale: AppLocale, tag: string): string {
+  return getPathname({
+    locale,
+    href: { pathname: "/blog/tag/[tag]", params: { tag } },
+  });
+}
+
 /** Public path of that page's own OpenGraph card. Same rule as contentHref. */
 export function ogImageHref(
   locale: AppLocale,

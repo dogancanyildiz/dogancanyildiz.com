@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { contentHref, pathnameForLocale } from "@/i18n/navigation";
+import { contentHref, pathnameForLocale, tagHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/env";
 import type { ContentKind, Locale } from "@/lib/content";
@@ -54,6 +54,11 @@ export function contentUrl(
   slug: string
 ): string {
   return `${siteUrl()}${contentHref(locale, kind, slug)}`;
+}
+
+/** Absolute url of one blog tag page, in one locale. */
+export function tagUrl(locale: Locale, tag: string): string {
+  return `${siteUrl()}${tagHref(locale, tag)}`;
 }
 
 /**

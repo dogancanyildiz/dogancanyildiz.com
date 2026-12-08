@@ -101,6 +101,8 @@ describe("scripts/assert-static-routes.mjs", () => {
     const dynamic = [
       "/projects/[slug]",
       "/blog/[slug]",
+      // Checked per tag against the posts, like the detail routes.
+      "/blog/tag/[tag]",
       "/projects/[slug]/opengraph-image/[id]",
       "/blog/[slug]/opengraph-image/[id]",
       "/notes/[slug]",

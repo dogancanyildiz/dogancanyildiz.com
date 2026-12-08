@@ -36,6 +36,10 @@ export const pathnames = {
     tr: "/yazilar/[slug]",
     en: "/blog/[slug]",
   },
+  "/blog/tag/[tag]": {
+    tr: "/yazilar/etiket/[tag]",
+    en: "/blog/tag/[tag]",
+  },
   "/blog/[slug]/opengraph-image/[id]": {
     tr: "/yazilar/[slug]/opengraph-image/[id]",
     en: "/blog/[slug]/opengraph-image/[id]",
