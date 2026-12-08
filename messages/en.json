@@ -105,6 +105,7 @@
     "role": "Role",
     "stack": "Stack",
     "year": "Year",
+    "yearCount": "{count, plural, one {# project} other {# projects}}",
     "outcome": "Outcome",
     "viewLive": "Live site",
     "viewSource": "Source",

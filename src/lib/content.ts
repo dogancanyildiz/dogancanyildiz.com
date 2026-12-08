@@ -79,6 +79,25 @@ export function getProjects(locale: Locale): Project[] {
     .sort(byProjectOrder);
 }
 
+/**
+ * Projects page bands: newest year first, and inside a year the order the
+ * list already has (the frontmatter `order`), so grouping never reshuffles a
+ * year's projects.
+ */
+export function groupProjectsByYear<T extends { year: number }>(
+  items: T[]
+): Array<{ year: number; projects: T[] }> {
+  const byYear = new Map<number, T[]>();
+  for (const item of items) {
+    const list = byYear.get(item.year);
+    if (list) list.push(item);
+    else byYear.set(item.year, [item]);
+  }
+  return [...byYear.entries()]
+    .sort(([a], [b]) => b - a)
+    .map(([year, projects]) => ({ year, projects }));
+}
+
 export function getFeaturedProjects(locale: Locale): Project[] {
   return getProjects(locale).filter((project) => project.featured);
 }

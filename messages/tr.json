@@ -105,6 +105,7 @@
     "role": "Rol",
     "stack": "Teknolojiler",
     "year": "Yıl",
+    "yearCount": "{count, plural, one {# proje} other {# proje}}",
     "outcome": "Sonuç",
     "viewLive": "Canlı site",
     "viewSource": "Kaynak kod",

@@ -11,6 +11,7 @@ import {
   getProjectLocalesByKey,
   getProjectSlugs,
   getProjects,
+  groupProjectsByYear,
   postSlugsByKey,
   readingMinutes,
   toPostCardData,
@@ -505,6 +506,42 @@ describe("home page project selection", () => {
           true
         );
       }
+    }
+  });
+});
+
+describe("projects grouped by year", () => {
+  const item = (slug: string, year: number) => ({ slug, year });
+
+  it("puts the newest year first and keeps list order inside a year", () => {
+    const groups = groupProjectsByYear([
+      item("a", 2024),
+      item("b", 2026),
+      item("c", 2024),
+      item("d", 2025),
+      item("e", 2026),
+    ]);
+
+    expect(groups.map((group) => group.year)).toEqual([2026, 2025, 2024]);
+    expect(groups.map((group) => group.projects.map((p) => p.slug))).toEqual([
+      ["b", "e"],
+      ["d"],
+      ["a", "c"],
+    ]);
+  });
+
+  it("returns no groups for an empty list", () => {
+    expect(groupProjectsByYear([])).toEqual([]);
+  });
+
+  it("covers every real project exactly once", () => {
+    for (const locale of routing.locales) {
+      const projects = getProjects(locale);
+      const flat = groupProjectsByYear(projects).flatMap(
+        (group) => group.projects
+      );
+      expect(flat).toHaveLength(projects.length);
+      expect(new Set(flat.map((p) => p.slug)).size).toBe(projects.length);
     }
   });
 });
