@@ -520,16 +520,9 @@
   /* Row link: title plus summary. Hover and keyboard focus get the same cue,
      a primary rule on the left and the title in the foreground colour; the
      hover half is gated like .content-entry so a tap does not stick. */
+  /* The hover and focus cue is the shared .entry-tick line on the <li>. */
   .note-row {
-    @apply -mx-3 flex flex-col gap-1 border-l-2 border-transparent px-3 py-4 text-foreground no-underline transition-colors;
-  }
-  .note-row:focus-visible {
-    @apply border-primary bg-accent/35;
-  }
-  @media (hover: hover) {
-    .note-row:hover {
-      @apply border-primary bg-accent/35;
-    }
+    @apply -mx-3 flex flex-col gap-1 px-3 py-4 text-foreground no-underline;
   }
 
   .note-row-title {
@@ -757,18 +750,10 @@
     outline-offset: -2px;
   }
 }
-@media (forced-colors: active) {
-  .note-row:focus-visible {
-    border-color: Highlight;
-  }
-}
 @media (forced-colors: active) and (hover: hover) {
   .content-entry:hover {
     outline: 2px solid Highlight;
     outline-offset: -2px;
-  }
-  .note-row:hover {
-    border-color: Highlight;
   }
 }
 

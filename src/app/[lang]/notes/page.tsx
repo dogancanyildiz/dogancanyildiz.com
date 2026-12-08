@@ -100,7 +100,7 @@ export default async function NotesPage({
               </div>
               <ul className="note-list">
                 {notes.map((note) => (
-                  <li key={note.slug}>
+                  <li key={note.slug} className="entry-tick relative">
                     <Link
                       href={{
                         pathname: "/notes/[slug]",
