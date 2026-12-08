@@ -114,20 +114,40 @@
       "stack": "Tech stack"
     },
     "techStack": {
-      "summary": "{projects} projede {techs} teknoloji. Bir teknolojiyi seç: onu kullanan projeler altta süzülür, aynı projelerde birlikte kullanıldığı teknolojiler çizgiyle bağlanır. Esc seçimi kaldırır.",
-      "layers": {
+      "summary": "{projects} projede {techs} teknoloji. Bir teknolojiye gel ya da dokun: kullanıldığı projeler açılır, aynı projelerde birlikte kullanıldığı teknolojiler yanar.",
+      "columns": {
         "frontend": "Frontend",
         "backend": "Backend",
+        "devops": "DevOps"
+      },
+      "columnTags": {
+        "frontend": "client",
+        "backend": "server",
+        "devops": "infra"
+      },
+      "edges": {
+        "http": "HTTP",
+        "deploy": "deploy"
+      },
+      "groups": {
+        "framework": "Framework",
+        "language": "Dil",
+        "mobile": "Mobil",
+        "ui": "UI ve i18n",
+        "graphics": "3D",
+        "runtime": "Runtime ve API",
         "data": "Veri",
-        "devops": "DevOps",
+        "ai": "AI",
+        "other": "Diğer",
+        "infra": "Altyapı",
+        "ci": "CI ve build",
         "tools": "Araçlar",
-        "other": "Diğer"
+        "docs": "Doküman"
       },
       "usedIn": "{count} projede",
       "selected": "{tech}: {count} projede kullanıldı.",
-      "usedAlongside": "Birlikte kullanılanlar",
-      "noneSelected": "Seçili teknoloji yok, tüm projeler listeleniyor.",
-      "allProjects": "Tüm projeler",
+      "usedAlongside": "Birlikte",
+      "noneSelected": "Seçili teknoloji yok.",
       "projectsUsing": "{tech} kullanan projeler",
       "clear": "Seçimi kaldır"
     }

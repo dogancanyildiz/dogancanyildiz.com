@@ -1,9 +1,11 @@
 import {
   skillIconFor,
-  TECH_LAYERS,
+  TECH_COLUMNS,
+  TECH_GROUPS,
   techAbbr,
-  techLayerFor,
-  type TechLayer,
+  techGroupFor,
+  type TechColumn,
+  type TechGroup,
 } from "@/lib/tech-icons";
 
 export interface TechStackProject {
@@ -15,27 +17,35 @@ export interface TechStackProject {
 
 export interface TechStackEntry {
   name: string;
-  layer: TechLayer;
+  group: TechGroup;
   /** Number of projects that list this technology. */
   count: number;
   /** Slugs of those projects, in the order the projects came in. */
   projects: string[];
   /** Technologies sharing at least one project, most shared first. */
-  related: string[];
+  related: { name: string; shared: number }[];
   /** Simple Icons path, or null when the mark falls back to `abbr`. */
   iconPath: string | null;
   abbr: string;
 }
 
-export interface TechStackLayer {
-  id: TechLayer;
+export interface TechStackGroup {
+  id: TechGroup;
   techs: TechStackEntry[];
+}
+
+export interface TechStackColumn {
+  id: TechColumn;
+  /** Technologies across all of the column's groups. */
+  count: number;
+  /** Only groups that hold at least one technology, in TECH_GROUPS order. */
+  groups: TechStackGroup[];
 }
 
 export interface TechStackData {
   projects: TechStackProject[];
-  /** Only layers that hold at least one technology, in TECH_LAYERS order. */
-  layers: TechStackLayer[];
+  /** Only columns that hold at least one technology, in TECH_COLUMNS order. */
+  columns: TechStackColumn[];
   techCount: number;
 }
 
@@ -68,21 +78,34 @@ export function buildTechStack(
 
   const entries: TechStackEntry[] = [...usedIn].map(([name, slugs]) => ({
     name,
-    layer: techLayerFor(name),
+    group: techGroupFor(name),
     count: slugs.length,
     projects: slugs,
     related: [...(together.get(name) ?? [])]
       .map(([other, count]) => ({ name: other, count }))
       .sort(byCountThenName)
-      .map((pair) => pair.name),
+      .map((pair) => ({ name: pair.name, shared: pair.count })),
     iconPath: skillIconFor(name)?.path ?? null,
     abbr: techAbbr(name),
   }));
 
-  const layers = TECH_LAYERS.map((id) => ({
-    id,
-    techs: entries.filter((entry) => entry.layer === id).sort(byCountThenName),
-  })).filter((layer) => layer.techs.length > 0);
+  const groupIds = Object.keys(TECH_GROUPS) as TechGroup[];
+  const columns = TECH_COLUMNS.map((id) => {
+    const groups = groupIds
+      .filter((group) => TECH_GROUPS[group] === id)
+      .map((group) => ({
+        id: group,
+        techs: entries
+          .filter((entry) => entry.group === group)
+          .sort(byCountThenName),
+      }))
+      .filter((group) => group.techs.length > 0);
+    return {
+      id,
+      count: groups.reduce((sum, group) => sum + group.techs.length, 0),
+      groups,
+    };
+  }).filter((column) => column.count > 0);
 
   return {
     projects: projects.map(({ slug, title, year, stack }) => ({
@@ -91,7 +114,7 @@ export function buildTechStack(
       year,
       stack,
     })),
-    layers,
+    columns,
     techCount: entries.length,
   };
 }
