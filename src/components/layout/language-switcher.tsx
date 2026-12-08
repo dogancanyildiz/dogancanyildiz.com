@@ -35,6 +35,8 @@ const SECTION_KIND: Record<string, ContentKind> = {
   yazilar: "post",
   projects: "project",
   projeler: "project",
+  notes: "note",
+  notlar: "note",
 };
 
 function sectionKind(pathname: string): ContentKind | null {

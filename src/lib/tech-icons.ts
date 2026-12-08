@@ -25,9 +25,11 @@ import {
   siPython,
   siQemu,
   siReact,
+  siShadcnui,
   siSqlite,
   siSwift,
   siTailwindcss,
+  siThreedotjs,
   siTraefikproxy,
   siTypescript,
 } from "simple-icons";
@@ -79,8 +81,108 @@ const SKILL_ICONS: Record<string, TechIconData> = {
   iCloud: siIcloud,
   Python: siPython,
   Shell: siGnubash,
+  "Three.js": siThreedotjs,
+  "shadcn/ui": siShadcnui,
 };
 
 export function skillIconFor(label: string): TechIconData | null {
   return SKILL_ICONS[label] ?? null;
+}
+
+/** Columns of the Tech stack view on the projects page, in display order. */
+export const TECH_COLUMNS = ["frontend", "backend", "devops"] as const;
+
+export type TechColumn = (typeof TECH_COLUMNS)[number];
+
+/**
+ * Groups inside the columns, in display order, each owned by one column.
+ * "other" catches a technology nobody placed yet.
+ */
+export const TECH_GROUPS = {
+  framework: "frontend",
+  language: "frontend",
+  mobile: "frontend",
+  ui: "frontend",
+  graphics: "frontend",
+  runtime: "backend",
+  data: "backend",
+  ai: "backend",
+  other: "backend",
+  infra: "devops",
+  ci: "devops",
+  tools: "devops",
+  docs: "devops",
+} as const satisfies Record<string, TechColumn>;
+
+export type TechGroup = keyof typeof TECH_GROUPS;
+
+/**
+ * Group of every technology a project lists. A stack entry missing here falls
+ * to "other"; tests/tech-stack.test.ts fails when a project does that, so a
+ * new technology is placed on purpose, not by accident.
+ */
+const TECH_GROUP_OF: Record<string, Exclude<TechGroup, "other">> = {
+  "Next.js": "framework",
+  React: "framework",
+  HTML: "language",
+  CSS: "language",
+  JavaScript: "language",
+  TypeScript: "language",
+  Swift: "mobile",
+  SwiftUI: "mobile",
+  WidgetKit: "mobile",
+  "App Intents": "mobile",
+  "Tailwind CSS": "ui",
+  Bootstrap: "ui",
+  "shadcn/ui": "ui",
+  "next-intl": "ui",
+  "Three.js": "graphics",
+  PHP: "runtime",
+  Python: "runtime",
+  QuickJS: "runtime",
+  "Node.js": "runtime",
+  Express: "runtime",
+  "Express.js": "runtime",
+  ".NET": "runtime",
+  Go: "runtime",
+  SQLite: "data",
+  MySQL: "data",
+  PostgreSQL: "data",
+  MongoDB: "data",
+  iCloud: "data",
+  "whisper.cpp": "ai",
+  Docker: "infra",
+  Coolify: "infra",
+  Linux: "infra",
+  Traefik: "infra",
+  QEMU: "infra",
+  "GitHub Actions": "ci",
+  Shell: "tools",
+  Git: "tools",
+  ClickUp: "tools",
+  Markdown: "docs",
+};
+
+export function techGroupFor(label: string): TechGroup {
+  return TECH_GROUP_OF[label] ?? "other";
+}
+
+/**
+ * Two or three letter mono stand-in for a technology without a logo:
+ * initials of a multi word name ("App Intents" AI, "whisper.cpp" WC), the
+ * capitals of a single CamelCase word ("WidgetKit" WK, "QuickJS" QJS), else
+ * the first two letters.
+ */
+export function techAbbr(label: string): string {
+  const words = label.split(/[\s./_-]+/).filter(Boolean);
+  if (words.length > 1) {
+    return words
+      .slice(0, 3)
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase();
+  }
+  const capitals = label.replace(/[^A-Z]/g, "");
+  if (capitals.length >= 2) return capitals.slice(0, 3);
+  return label.slice(0, 2).toUpperCase();
 }

@@ -59,8 +59,10 @@ export function Header({ translations }: HeaderProps) {
             edge (8px at 320px before the mark existed). The brand group on
             the left is the side that gives way. */}
         <div className="flex shrink-0 items-center gap-3">
-          <nav aria-label={t("nav.menu")} className="hidden md:block">
-            <ul className="flex items-center gap-3 lg:gap-5">
+          {/* lg like the icons above: with seven items the md nav squeezed the
+              lockup to "D." between 768 and 1023px. */}
+          <nav aria-label={t("nav.menu")} className="hidden lg:block">
+            <ul className="flex items-center gap-3 xl:gap-5">
               {navItems.map(({ href, key }) => {
                 const isActive = isNavItemActive(pathname, href);
                 return (

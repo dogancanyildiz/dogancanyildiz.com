@@ -8,8 +8,20 @@ import {
   ContentEntryIndex,
 } from "@/components/ui/content-entry";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
-import { SkillTag } from "@/components/ui/skill-tag";
+import { TechMark } from "@/components/ui/tech-mark";
 import type { ProjectCardData } from "@/lib/content";
+import { skillIconFor, techAbbr } from "@/lib/tech-icons";
+
+/** Mark boxes shown before the rest collapses into a "+N" box. */
+const MARK_LIMIT = 5;
+
+/**
+ * Cover slot: full width above the card below lg (first in the grid, spanning
+ * both columns), the 19rem right column from lg up. Shared by the image and the
+ * text cover so a project without a screenshot keeps the same footprint.
+ */
+const COVER_SLOT_CLASS =
+  "order-first col-span-full mb-4 aspect-[16/10] md:aspect-[2/1] lg:order-none lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mb-0 lg:aspect-[16/10] lg:self-start";
 
 /**
  * The pill typography alone is about 19px tall. min-h-6 lifts these badge links
@@ -27,7 +39,7 @@ interface ProjectListProps {
 
 /**
  * Server rendered on purpose: the card body pulls a simple-icons path per stack
- * entry through SkillTag, and none of it belongs in the browser bundle. Card
+ * entry, and none of it belongs in the browser bundle. Card
  * links opt out of prefetching, a listing page can hold a dozen of them and
  * each one would pull a full RSC payload on scroll.
  */
@@ -47,9 +59,7 @@ export async function ProjectList({
       {projects.map((project, index) => (
         <li
           key={project.slug}
-          className={`content-entry group ${
-            project.cover ? "lg:grid-cols-[3.5rem_minmax(0,1fr)_7rem]" : ""
-          }`}
+          className="content-entry entry-tick group lg:grid-cols-[3.5rem_minmax(0,1fr)_19rem]"
         >
           <ContentEntryIndex index={index} />
 
@@ -86,67 +96,96 @@ export async function ProjectList({
               {project.summary}
             </p>
 
-            <ul className="flex flex-wrap gap-2 pt-1">
-              {project.stack.slice(0, 5).map((item) => (
-                <li key={item}>
-                  <SkillTag label={item} />
-                </li>
-              ))}
-              {project.stack.length > 5 ? (
-                <li>
-                  <span className="tag-pill">+{project.stack.length - 5}</span>
-                </li>
-              ) : null}
-            </ul>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <span className="meta-label">{t("stack")}</span>{" "}
+              {project.stack.join(", ")}
+            </p>
 
-            {project.liveUrl || project.repoUrl ? (
-              <div className="relative z-10 flex flex-wrap gap-2 pt-1">
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={BADGE_LINK_CLASS}
-                  >
-                    <ExternalLink className="size-3" aria-hidden="true" />
-                    {t("viewLive")}
-                    {/* Every card carries the same two labels, so without
-                        the project name a screen reader's link list reads
-                        "Live site, Live site, Live site". */}
-                    <span className="sr-only">, {project.title}</span>
-                    <NewTabHint text={newTabHint} />
-                  </a>
-                ) : null}
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={BADGE_LINK_CLASS}
-                  >
-                    <GithubIcon className="size-3" aria-hidden="true" />
-                    {t("viewSource")}
-                    <span className="sr-only">, {project.title}</span>
-                    <NewTabHint text={newTabHint} />
-                  </a>
+            {/* Reversed so the marks come first in the source yet sit at the
+                bottom right, under the stretched title link like the rest. */}
+            <div className="flex flex-row-reverse flex-wrap items-end justify-between gap-3 pt-1">
+              {/* Decorative: the stack line above already names every item. */}
+              <div
+                className="flex flex-wrap justify-end gap-1.5"
+                aria-hidden="true"
+              >
+                {project.stack.slice(0, MARK_LIMIT).map((item) => (
+                  <TechMark
+                    key={item}
+                    iconPath={skillIconFor(item)?.path ?? null}
+                    abbr={techAbbr(item)}
+                  />
+                ))}
+                {project.stack.length > MARK_LIMIT ? (
+                  <span className="tech-mark">
+                    <span className="tech-mark-abbr">
+                      +{project.stack.length - MARK_LIMIT}
+                    </span>
+                  </span>
                 ) : null}
               </div>
-            ) : null}
+              {project.liveUrl || project.repoUrl ? (
+                <div className="relative z-10 flex flex-wrap gap-2">
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={BADGE_LINK_CLASS}
+                    >
+                      <ExternalLink className="size-3" aria-hidden="true" />
+                      {t("viewLive")}
+                      {/* Every card carries the same two labels, so without
+                        the project name a screen reader's link list reads
+                        "Live site, Live site, Live site". */}
+                      <span className="sr-only">, {project.title}</span>
+                      <NewTabHint text={newTabHint} />
+                    </a>
+                  ) : null}
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={BADGE_LINK_CLASS}
+                    >
+                      <GithubIcon className="size-3" aria-hidden="true" />
+                      {t("viewSource")}
+                      <span className="sr-only">, {project.title}</span>
+                      <NewTabHint text={newTabHint} />
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           </ContentEntryBody>
 
           {project.cover ? (
-            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg border border-border/70 lg:block">
+            <div
+              className={`relative overflow-hidden rounded-lg border border-border/70 ${COVER_SLOT_CLASS}`}
+            >
               <Image
                 src={project.cover.src}
                 alt=""
                 fill
-                sizes="112px"
-                className="object-cover"
+                sizes="(min-width: 1024px) 304px, (min-width: 640px) 688px, 100vw"
+                quality={75}
+                className="object-cover object-top"
                 placeholder={project.cover.blurDataURL ? "blur" : undefined}
                 blurDataURL={project.cover.blurDataURL}
               />
             </div>
-          ) : null}
+          ) : (
+            <div
+              className={`project-text-cover flex ${COVER_SLOT_CLASS}`}
+              aria-hidden="true"
+            >
+              <span className="project-text-cover-title">{project.title}</span>
+              <span className="project-text-cover-stack">
+                {project.stack.slice(0, 4).map(techAbbr).join(" ")}
+              </span>
+            </div>
+          )}
         </li>
       ))}
     </ul>

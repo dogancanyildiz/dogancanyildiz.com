@@ -1,0 +1,40 @@
+---
+title: "Sıkı CSP'yi önce report-only ile ölçüyorum"
+slug: csp-report-only-olcum-penceresi
+translationKey: csp-report-only-window
+category: security
+date: 2026-12-08
+summary: Uygulanan politikada 'unsafe-inline' kalıyor. Onsuz bir politikanın bedelini, yalnız bir derleme değişkeniyle açılan sınırlı bir ölçüm penceresinde görüyorum.
+takeaways:
+  - "'unsafe-inline' tembellikten değil, statik prerender'ı korumak için duruyor; gerekçesi kodda ve dokümanda yazılı."
+  - "Report-only başlığı kalıcı değil: CSP_REPORT_ONLY=1 ile bir deploy alınıyor, ölçüm bitince değişken kaldırılıyor."
+  - "Toplayıcının bütçesi ölçüm moduyla birlikte büyüyor; yoksa ölçüm en çok rapor gelen anda kendi raporlarını atar."
+terms:
+  - term: CSP
+    definition: "Content Security Policy. Tarayıcıya sayfanın hangi kaynaklardan script, stil ve görsel yükleyebileceğini söyleyen başlık."
+  - term: Report-only
+    definition: "Politikayı uygulamadan yalnız ihlalleri raporlayan başlık türü: Content-Security-Policy-Report-Only."
+  - term: Nonce
+    definition: "Her istekte yeniden üretilen rastgele değer. Inline script'e izin vermenin 'unsafe-inline'dan dar yolu, ama istek başına üretim ister."
+sources:
+  - title: "MDN: Content-Security-Policy-Report-Only"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy-Report-Only
+---
+
+Bu sitenin uyguladığı CSP'de `script-src` için `'unsafe-inline'` duruyor. Güvenlik başlıklarını tarayan biri bunu ilk bakışta eksik sayar, ben de sayardım. Ama bu bir unutkanlık değil, bir takas; takasın bedelini ölçmek için de ayrı bir yol kurdum.
+
+## Neden 'unsafe-inline' kalıyor
+
+App Router, RSC payload'ını sayfaya inline script etiketleriyle akıtıyor. Bunu `'unsafe-inline'` olmadan izinli hâle getirmenin desteklenen tek yolu istek başına bir nonce. Nonce'u da `src/proxy.ts` içinde üretmek gerekiyor ve bu, her rotayı statik prerender'dan çıkarıp dinamik üretime itiyor. Bu sitede `/api/*` dışındaki her sayfa derleme anında üretiliyor; korumak istediğim özellik bu. Gerekçe `next.config.ts`'teki yorumda ve güvenlik dokümanında yazılı, ki bir gün biri satırı "düzeltmeye" kalkarsa neyi bozacağını görsün.
+
+## Ölçüm nasıl çalışıyor
+
+Derleme `CSP_REPORT_ONLY=1` ile alınırsa uygulanan politikanın yanında ikinci bir başlık gidiyor: `Content-Security-Policy-Report-Only`. Bu politikada iki `'unsafe-inline'` değeri de yok. Tarayıcı sayfayı engellemiyor, yalnız sıkı politika uygulansaydı neyin kırılacağını `/api/csp-report`'a bildiriyor. Raporlar hem `report-to` hem de `report-uri` ile toplanıyor, çünkü Firefox ve Safari hâlâ eskisine dayanıyor.
+
+## Neden kalıcı değil
+
+Sıkı politikada prerender edilmiş bir sayfa, her inline script ve her inline stil için bir ihlal üretiyor. Bu sayfa görüntülemesi başına yaklaşık yirmi POST ve yirmi günlük satırı demek. Bunu her ziyaretçiye sonsuza kadar ödetmenin anlamı yok; sonucu okumak için kısa bir pencere yetiyor. Kalıcı açık kalsa da eksik kalırdı: toplayıcının istemci başına bütçesi birkaç görüntülemede doluyor.
+
+Bu yüzden toplayıcının sınırları modla birlikte değişiyor. Normalde istemci başına dakikada 30 rapor kabul ediyor; ölçüm penceresinde bu 600'e çıkıyor. İstek başına loglanan rapor sayısı da aynı şekilde büyüyor, yoksa tarayıcının tek pakette gönderdiği bir sayfa görüntülemesi tam ölçüm sırasında kırpılırdı. 64 KB üstü gövde her iki modda da 413 alıyor.
+
+Pencere kapanınca değişkeni kaldırıyorum ve başlık bir sonraki deploy'da kendiliğinden kayboluyor.

@@ -1,0 +1,42 @@
+---
+title: "Coolify health checks: 127.0.0.1, not localhost"
+slug: coolify-healthcheck-127-0-0-1
+translationKey: coolify-healthcheck-127-0-0-1
+category: devops
+date: 2026-12-08
+summary: The app said "Ready" while Coolify marked the container unhealthy and cancelled the rollout. The cause was Alpine resolving localhost to IPv6 first.
+takeaways:
+  - "With the health check enabled in the Coolify UI, the HEALTHCHECK in the Dockerfile is overridden, not the other way round."
+  - "On Alpine, localhost resolves to ::1 first, while Next standalone only listens on 0.0.0.0. Writing the address as 127.0.0.1 is enough."
+  - "The container's own health check relies on node's built-in fetch, which the image already has, instead of curl or wget."
+terms:
+  - term: Healthcheck
+    definition: "A command that runs inside the container at intervals and reports whether the application answers."
+  - term: Standalone output
+    definition: "The folder Next.js produces with output: standalone, carrying its own server.js and only the dependencies it needs."
+  - term: busybox
+    definition: "The package that bundles the basic Unix tools into one binary on Alpine images; a limited wget comes from it too."
+sources:
+  - title: "coollabsio/coolify #7500"
+    url: https://github.com/coollabsio/coolify/issues/7500
+---
+
+The first time I deployed the site with Coolify, the log showed the application saying "Ready". Coolify, meanwhile, marked the container "unhealthy" after three attempts and cancelled the rollout. The app was up; the check could not reach it.
+
+## Two separate health checks
+
+The first thing I learned was that there were two health checks. The Dockerfile had my own `HEALTHCHECK` line. When the health check is enabled in the Coolify UI, Coolify writes its own command as the container's health check and the Dockerfile line is overridden. Not the other way round. So the check I had written never ran.
+
+Coolify's command tries `curl` first and `wget` if that is missing. The `node:24-alpine` image has no curl. That leaves busybox's limited `wget`.
+
+## The real problem: localhost
+
+busybox `wget` got "connection refused" when it tried `localhost:3000`. The reason is that Alpine resolves `localhost` to `::1` first, the IPv6 address. The Next.js standalone server only listens on `0.0.0.0`, which is IPv4. The request goes out over IPv6 and nobody is listening there.
+
+The fix is a single field: I left the health check enabled in the Coolify UI and set its Host to `127.0.0.1`. The first successful production deploy went out with that setting.
+
+## The check in the Dockerfile
+
+I wrote my own `HEALTHCHECK` line with the same lesson. It does not rely on curl or wget; it calls `http://127.0.0.1:<PORT>/api/health` with node's built-in `fetch`, which the image already has. That way I do not add a package to the image just for a health check. The container also runs as the image's ready made `node` user, not as root, and the standalone output carries only the `.next/standalone`, `.next/static` and `public` folders.
+
+I described the whole pipeline and where I stumbled in the [Coolify post](/en/blog/self-hosting-with-coolify); this note is the short record of one rough edge from it.

@@ -154,6 +154,7 @@ async function contentWith(
   vi.doMock("#site/content", () => ({
     posts: fixture.posts ?? [],
     projects: fixture.projects ?? [],
+    notes: [],
   }));
   return import("@/lib/content");
 }

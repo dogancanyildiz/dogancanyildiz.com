@@ -10,6 +10,7 @@
     "about": "Hakkımda",
     "projects": "Projeler",
     "blog": "Yazılar",
+    "notes": "Notlar",
     "contact": "İletişim",
     "languageLabel": "Dil",
     "menu": "Menü",
@@ -105,13 +106,81 @@
     "outcome": "Sonuç",
     "viewLive": "Canlı site",
     "viewSource": "Kaynak kod",
-    "empty": "Henüz yayımlanmış proje yok."
+    "empty": "Henüz yayımlanmış proje yok.",
+    "view": {
+      "label": "Görünüm",
+      "param": "gorunum",
+      "list": "Liste",
+      "stack": "Tech stack"
+    },
+    "techStack": {
+      "summary": "{projects} projede {techs} teknoloji. Bir teknolojiye gel ya da dokun: kullanıldığı projeler açılır, aynı projelerde birlikte kullanıldığı teknolojiler yanar.",
+      "columns": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "devops": "DevOps"
+      },
+      "columnTags": {
+        "frontend": "client",
+        "backend": "server",
+        "devops": "infra"
+      },
+      "edges": {
+        "http": "HTTP",
+        "deploy": "deploy"
+      },
+      "groups": {
+        "framework": "Framework",
+        "language": "Dil",
+        "mobile": "Mobil",
+        "ui": "UI ve i18n",
+        "graphics": "3D",
+        "runtime": "Runtime ve API",
+        "data": "Veri",
+        "ai": "AI",
+        "other": "Diğer",
+        "infra": "Altyapı",
+        "ci": "CI ve build",
+        "tools": "Araçlar",
+        "docs": "Doküman"
+      },
+      "usedIn": "{count} projede",
+      "selected": "{tech}: {count} projede kullanıldı.",
+      "usedAlongside": "Birlikte",
+      "noneSelected": "Seçili teknoloji yok.",
+      "projectsUsing": "{tech} kullanan projeler",
+      "clear": "Seçimi kaldır"
+    }
   },
   "blog": {
     "title": "Yazılar",
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
     "empty": "Henüz yazı yok."
+  },
+  "notes": {
+    "title": "Notlar",
+    "description": "Bu siteyi kurarken verdiğim kısa teknik kararlar: neyi seçtim, neden seçtim, nerede durdum. Yazılardan kısa, her biri tek bir karara odaklı.",
+    "empty": "Henüz not yok.",
+    "count": "{count, plural, one {# not} other {# not}}",
+    "takeaways": "Aklında kalsın",
+    "terms": "Tanımlar ({count})",
+    "sources": "Kaynaklar",
+    "nextNote": "Sonraki not",
+    "categories": {
+      "security": {
+        "label": "Güvenlik",
+        "description": "Saldırı yüzeyini küçük tutan kararlar ve neyi bilerek açık bıraktığım."
+      },
+      "devops": {
+        "label": "DevOps",
+        "description": "Konteyner, yayın hattı ve sunucuda karşılaştığım pürüzler."
+      },
+      "web": {
+        "label": "Web ve SEO",
+        "description": "Sitenin arama motorlarına ve yanıt motorlarına nasıl göründüğü."
+      }
+    }
   },
   "share": {
     "title": "Paylaş",
@@ -321,15 +390,15 @@
     "step1Title": "Ne yapılacağını yazın",
     "step1Body": "Form ya da e-posta fark etmez, birkaç cümle yeter.",
     "step2Title": "Kapsamı konuşuruz",
-    "step2Body": "kaç sayfa veya ekran, kaç dil, hangi entegrasyonlar, yayın kimin sunucusunda duracak.",
+    "step2Body": "Kaç sayfa veya ekran, kaç dil, hangi entegrasyonlar, yayın kimin sunucusunda duracak.",
     "step3Title": "Kapsamı ve fiyatı yazılı veriyorum",
     "step3Body": "Onay gelmeden kod yazmıyorum.",
     "step4Title": "Geliştirme boyunca çalışan bir adres oluyor",
-    "step4Body": "ilerlemeyi ekrandan kendiniz görüyorsunuz.",
+    "step4Body": "İlerlemeyi ekrandan kendiniz görüyorsunuz.",
     "step5Title": "Yayına alma",
     "step5Body": "Docker imajı, yayın hattı, alan adı ve sertifika.",
     "step6Title": "Devir",
-    "step6Body": "kaynak kod, sunucu erişimi ve neyin nerede durduğunu anlatan bir not. Bakım bundan sonra konuşuluyor.",
+    "step6Body": "Kaynak kod, sunucu erişimi ve neyin nerede durduğunu anlatan bir not. Bakım bundan sonra konuşuluyor.",
     "processOutro": "Gelen mesajları genellikle iki ila üç iş günü içinde yanıtlıyorum.",
     "faqTitle": "Sık sorulanlar",
     "faqEyebrow": "SSS",
@@ -344,6 +413,38 @@
     "faq5Q": "Site nerede barınacak?",
     "faq5A": "Üç seçenek var: kendi sunucum, sizin sunucunuz ya da bir bulut sağlayıcı. Kendi tarafımda Coolify ve Docker çalışıyor; bu sitenin kendisi de orada duruyor, Köklü Hukuk da. Kendi sunucunuzu tercih ederseniz kurulumu ben yapıyorum, erişim ve fatura sizde kalıyor. Alan adının kimin adına kayıtlı olacağını da baştan yazıyoruz.",
     "faq6Q": "Bakım dahil mi?",
-    "faq6A": "Teslimden sonrası ayrı konuşuluyor, çünkü bakım tek seferlik bir kalem değil. Köklü Hukuk sitesini iki yıl güncel tuttum; küçük değişiklikler birikince mimari her yeni istekte biraz daha direndi ve sonunda yeniden kurmak yamaya devam etmekten ucuza geldi. Sizin işiniz için de aynı soruyu erken sormak gerekiyor: bu site iki yıl sonra ne kadar değişmiş olacak?"
+    "faq6A": "Teslimden sonrası ayrı konuşuluyor, çünkü bakım tek seferlik bir kalem değil. Köklü Hukuk sitesini iki yıl güncel tuttum; küçük değişiklikler birikince mimari her yeni istekte biraz daha direndi ve sonunda yeniden kurmak yamaya devam etmekten ucuza geldi. Sizin işiniz için de aynı soruyu erken sormak gerekiyor: bu site iki yıl sonra ne kadar değişmiş olacak?",
+    "intro": "Kurumsal site, Next.js uygulaması ve yayına alma: tasarımdan sunucuya tek elden, tek muhatapla.",
+    "overviewLabel": "Dört hizmet",
+    "detailsTitle": "Her hizmetin içinde ne var",
+    "getLabel": "Ne alırsınız",
+    "forLabel": "Kimin için",
+    "stackLabel": "Kullandığım teknolojiler",
+    "s1Summary": "Logodan yayına tek elden: tasarım, iki dilli yapı, kod ve sunucu.",
+    "s1Get1": "Logo ve arayüz tasarımı",
+    "s1Get2": "İki dilli yapı, her dile ayrı adres",
+    "s1Get3": "CMS'siz, statik render edilen sayfalar",
+    "s1Get4": "Yayına alma, alan adı ve sertifika",
+    "s1For": "İçeriği seyrek değişen, kendini doğru anlatmak isteyen işletmeler; örneğin bir hukuk bürosu.",
+    "s2Summary": "Girişi, verisi ve iş kuralları olan Next.js ve React uygulamaları.",
+    "s2Get1": "Next.js ve React ile ön yüz",
+    "s2Get2": "Node.js/Express ya da PHP ile API",
+    "s2Get3": "Verinin şekline göre seçilen veritabanı",
+    "s2Get4": "Yayın ve yayın sonrası bakım",
+    "s2For": "Sitenin ötesine geçen, kullanıcı girişi ve iş kuralları olan ürünler.",
+    "s3Summary": "Docker, GitHub Actions ve Coolify ile sizin ya da benim sunucumda yayın.",
+    "s3Get1": "Docker imajı",
+    "s3Get2": "GitHub Actions ile derleme ve yayın hattı",
+    "s3Get3": "Coolify kurulumu, sizin ya da benim sunucumda",
+    "s3Get4": "Traefik arkasında alan adı ve TLS sertifikası",
+    "s3Get5": "Deploy yolu kadar açık bir geri alma yolu",
+    "s3For": "Tek sunucuda ya da birkaç konteynerde duran uygulamalar.",
+    "s4Summary": "Ayrıca satılmaz: girdi doğrulaması, root'suz konteyner, küçük yüzey.",
+    "s4Get1": "Sınırda yapılan girdi doğrulaması",
+    "s4Get2": "Sunucuda tutulan güvenilen durum",
+    "s4Get3": "Root'tan çıkarılmış konteyner",
+    "s4Get4": "Küçük tutulan dış yüzey",
+    "s4Get5": "Proxy arkasında doğru başlıktan okunan hız sınırlayıcı",
+    "s4For": "Yukarıdaki üç hizmetin hepsi; ayrıca fiyatlanmaz."
   }
 }

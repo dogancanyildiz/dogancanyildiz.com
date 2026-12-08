@@ -9,6 +9,7 @@ const manifestUrl = new URL(
 
 const projectsUrl = new URL("../.velite/projects.json", import.meta.url);
 const postsUrl = new URL("../.velite/posts.json", import.meta.url);
+const notesUrl = new URL("../.velite/notes.json", import.meta.url);
 const routingUrl = new URL("../src/i18n/routing.ts", import.meta.url);
 
 /**
@@ -52,6 +53,7 @@ export const LOCALE_PAGES = [
   "/about",
   "/projects",
   "/blog",
+  "/notes",
   "/contact",
   "/services",
   "/privacy",
@@ -115,9 +117,11 @@ async function main() {
 
   let veliteProjects;
   let velitePosts;
+  let veliteNotes;
   try {
     veliteProjects = JSON.parse(await readFile(projectsUrl, "utf8"));
     velitePosts = JSON.parse(await readFile(postsUrl, "utf8"));
+    veliteNotes = JSON.parse(await readFile(notesUrl, "utf8"));
   } catch {
     console.error(
       ".velite content not found. Run `npm run build:content` first."
@@ -164,6 +168,15 @@ async function main() {
     ])
   );
 
+  const noteSlugsByLocale = Object.fromEntries(
+    locales.map((locale) => [
+      locale,
+      veliteNotes
+        .filter((note) => note.locale === locale && !note.draft)
+        .map((note) => note.slug),
+    ])
+  );
+
   const problems = [];
 
   if (missing.length > 0) {
@@ -190,6 +203,16 @@ async function main() {
           `expected=[${[...expectedPosts].sort().join(", ")}]`
       );
     }
+
+    const prerenderedNotes = prerenderedSlugs(locale, "notes");
+    const expectedNotes = noteSlugsByLocale[locale];
+    if (!setsEqual(prerenderedNotes, expectedNotes)) {
+      problems.push(
+        `${locale} note routes do not match content slugs: ` +
+          `prerendered=[${[...prerenderedNotes].sort().join(", ")}] ` +
+          `expected=[${[...expectedNotes].sort().join(", ")}]`
+      );
+    }
   }
 
   if (apiRoutes.length > 0) {
@@ -208,7 +231,8 @@ async function main() {
       (total, locale) =>
         total +
         projectSlugsByLocale[locale].length +
-        postSlugsByLocale[locale].length,
+        postSlugsByLocale[locale].length +
+        noteSlugsByLocale[locale].length,
       0
     );
 
@@ -216,7 +240,8 @@ async function main() {
     .map(
       (locale) =>
         `${locale}: ${projectSlugsByLocale[locale].length} projects, ` +
-        `${postSlugsByLocale[locale].length} posts`
+        `${postSlugsByLocale[locale].length} posts, ` +
+        `${noteSlugsByLocale[locale].length} notes`
     )
     .join("; ");
 

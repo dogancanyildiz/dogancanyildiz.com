@@ -76,9 +76,11 @@ describe("empty states", () => {
   ])(
     "%s has copy for an empty project list and an empty about list",
     (_l, m) => {
+      // projects also holds nested groups (view, techStack), so only the
+      // keys read here are typed.
       const messages = m as {
-        projects: Record<string, string>;
-        about: Record<string, string>;
+        projects: { empty?: string };
+        about: { emptyList?: string };
       };
 
       expect(messages.projects.empty?.trim().length ?? 0).toBeGreaterThan(0);
@@ -167,5 +169,42 @@ describe("mdx element overrides", () => {
     // client-side and stay locale-correct (see mdx-components.test.tsx). No
     // shortcode component is mapped, since no content file reaches for one.
     expect(Object.keys(mdxComponents)).toEqual(["table", "a"]);
+  });
+});
+
+describe("services page reads as a service menu, not a project list", () => {
+  const SERVICES = "src/app/[lang]/services/page.tsx";
+  const SUBNAV = "src/components/sections/services-subnav.tsx";
+
+  it("keeps every anchor the subnav and the overview cards point at", () => {
+    const page = read(SERVICES);
+    const subnavIds = [
+      ...read(SUBNAV).matchAll(/id: "(services-[a-z]+)"/g),
+    ].map((match) => match[1]);
+
+    expect(subnavIds).toHaveLength(6);
+    for (const id of subnavIds) {
+      expect(page).toContain(`"${id}"`);
+    }
+    // The overview cards link to the same ids the detail bands carry.
+    expect(page).toContain("href={`#${service.id}`}");
+    expect(page).toContain("id={service.id}");
+  });
+
+  it("does not reuse the project row classes", () => {
+    const page = read(SERVICES);
+
+    expect(page).not.toContain("content-entry");
+    expect(page).not.toContain("entry-tick");
+  });
+
+  it("feeds the visible FAQ and the FAQPage JSON-LD from one array", () => {
+    const page = read(SERVICES);
+
+    expect(page).toContain(
+      "faqs.map((item) => ({ question: item.q, answer: item.a }))"
+    );
+    expect(page).toContain("{faqs.map((item) => (");
+    expect(page).toContain("<details");
   });
 });

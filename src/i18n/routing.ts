@@ -40,6 +40,18 @@ export const pathnames = {
     tr: "/yazilar/[slug]/opengraph-image/[id]",
     en: "/blog/[slug]/opengraph-image/[id]",
   },
+  "/notes": {
+    tr: "/notlar",
+    en: "/notes",
+  },
+  "/notes/[slug]": {
+    tr: "/notlar/[slug]",
+    en: "/notes/[slug]",
+  },
+  "/notes/[slug]/opengraph-image/[id]": {
+    tr: "/notlar/[slug]/opengraph-image/[id]",
+    en: "/notes/[slug]/opengraph-image/[id]",
+  },
   "/contact": {
     tr: "/iletisim",
     en: "/contact",

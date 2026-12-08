@@ -263,6 +263,9 @@ const nextConfig: NextConfig = {
     // other value to the closest entry. 90 is for the About portrait; a
     // face shows compression long before a card cover does.
     qualities: [75, 90],
+    // AVIF first, WebP fallback. Encoding only: inputs stay local files (no
+    // remotePatterns), so the 2026-08 AVIF decode RCE surface stays closed.
+    formats: ["image/avif", "image/webp"],
   },
   experimental: {
     // Lets src/app/global-not-found.tsx handle requests that never reach the

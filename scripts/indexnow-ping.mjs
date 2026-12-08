@@ -12,9 +12,11 @@ const KEY = "828981823e501352aecca80aa31aca32";
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const TIMEOUT_MS = 15_000;
 
+// || not ??: the workflow passes an unset repo variable as "", which ?? keeps
+// and new URL("") then throws on.
 const siteUrl = (
-  process.env.INDEXNOW_SITE_URL ??
-  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.INDEXNOW_SITE_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.dogancanyildiz.com"
 ).replace(/\/+$/, "");
 

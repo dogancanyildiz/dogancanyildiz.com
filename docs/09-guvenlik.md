@@ -71,7 +71,9 @@ sertifikayla TLS sonlandırdığı doğrulanmalı
 
 ### 3. `remotePatterns` tanımlanmaz
 
-`next.config.ts`'te `images` bloğu yok. Bu doğrudan Ağustos 2026'daki kritik
+`next.config.ts`'teki `images` bloğu yalnız çıktı ayarlarını taşıyor
+(`formats`: AVIF ve WebP kodlaması, `qualities`); `remotePatterns` yok, girdi
+her zaman yerel dosya. Bu doğrudan Ağustos 2026'daki kritik
 açığın istismar yoluna karşılık geliyor: açık, saldırgan kontrolündeki bir
 görselin AVIF/libheif decode aşamasına ulaşmasından geliyordu. `next/image`
 yalnızca yerel dosyalarla çalıştığı sürece bu yüzey kapalı; harici bir host

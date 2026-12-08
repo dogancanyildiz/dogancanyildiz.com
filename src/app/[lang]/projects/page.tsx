@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { ProjectList } from "@/components/sections/project-list";
+import { ProjectsViews } from "@/components/sections/projects-views";
 import { PageSection } from "@/components/layout/page-section";
 import { PageHeader } from "@/components/ui/page-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { routing } from "@/i18n/routing";
 import { getProjects, toProjectCardData } from "@/lib/content";
+import { buildTechStack } from "@/lib/tech-stack";
 import { absoluteUrl, contentUrl } from "@/lib/seo/alternates";
 import { buildCollectionPage } from "@/lib/seo/jsonld";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -45,6 +47,7 @@ export default async function ProjectsPage({
 
   const t = await getTranslations({ locale, namespace: "projects" });
   const projects = getProjects(locale).map(toProjectCardData);
+  const stack = buildTechStack(projects);
 
   // Same order and titles the cards below render, each linking to its project.
   const collection = buildCollectionPage(locale, {
@@ -63,7 +66,69 @@ export default async function ProjectsPage({
       <Breadcrumb locale={locale} items={[{ name: t("title") }]} />
       <PageHeader as="h1" title={t("title")} description={t("description")} />
       {projects.length > 0 ? (
-        <ProjectList projects={projects} />
+        <ProjectsViews
+          list={<ProjectList projects={projects} />}
+          stack={stack}
+          labels={{
+            group: t("view.label"),
+            param: t("view.param"),
+            list: t("view.list"),
+            stack: t("view.stack"),
+            techStack: {
+              summary: t("techStack.summary", {
+                projects: projects.length,
+                techs: stack.techCount,
+              }),
+              // Spelled out, not built from TECH_COLUMNS and TECH_GROUPS: the
+              // catalog test looks for each key literally in the source.
+              columns: {
+                frontend: t("techStack.columns.frontend"),
+                backend: t("techStack.columns.backend"),
+                devops: t("techStack.columns.devops"),
+              },
+              columnTags: {
+                frontend: t("techStack.columnTags.frontend"),
+                backend: t("techStack.columnTags.backend"),
+                devops: t("techStack.columnTags.devops"),
+              },
+              edges: {
+                frontend: t("techStack.edges.http"),
+                backend: t("techStack.edges.deploy"),
+              },
+              groups: {
+                framework: t("techStack.groups.framework"),
+                language: t("techStack.groups.language"),
+                mobile: t("techStack.groups.mobile"),
+                ui: t("techStack.groups.ui"),
+                graphics: t("techStack.groups.graphics"),
+                runtime: t("techStack.groups.runtime"),
+                data: t("techStack.groups.data"),
+                ai: t("techStack.groups.ai"),
+                other: t("techStack.groups.other"),
+                infra: t("techStack.groups.infra"),
+                ci: t("techStack.groups.ci"),
+                tools: t("techStack.groups.tools"),
+                docs: t("techStack.groups.docs"),
+              },
+              usedAlongside: t("techStack.usedAlongside"),
+              noneSelected: t("techStack.noneSelected"),
+              clear: t("techStack.clear"),
+              perTech: Object.fromEntries(
+                stack.columns
+                  .flatMap((column) => column.groups)
+                  .flatMap((group) => group.techs)
+                  .map(({ name, count }) => [
+                    name,
+                    {
+                      usedIn: t("techStack.usedIn", { count }),
+                      selected: t("techStack.selected", { tech: name, count }),
+                      heading: t("techStack.projectsUsing", { tech: name }),
+                    },
+                  ])
+              ),
+            },
+          }}
+        />
       ) : (
         <p className="section-copy">{t("empty")}</p>
       )}

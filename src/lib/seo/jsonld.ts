@@ -2,7 +2,7 @@ import { certificates } from "@/content/profile";
 import { ogImageHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/env";
-import type { Locale, Post, Project } from "@/lib/content";
+import type { Locale, Note, Post, Project } from "@/lib/content";
 import { absoluteUrl, contentUrl } from "@/lib/seo/alternates";
 import { siteConfig } from "@/lib/site-config";
 
@@ -213,6 +213,44 @@ export function buildBlogPosting(
       "@type": "WebPage",
       "@id": contentUrl(locale, "post", post.slug),
     },
+    author,
+    publisher: author,
+  };
+}
+
+/**
+ * TechArticle for one note. Same author/publisher node and same card image
+ * rule as buildBlogPosting; `citation` carries the sources the page lists, so
+ * the structured references and the printed ones are one list.
+ */
+export function buildTechArticle(
+  locale: Locale,
+  note: Note
+): Record<string, unknown> {
+  const author = personRef();
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: note.title,
+    description: note.summary,
+    datePublished: note.date,
+    dateModified: note.updated ?? note.date,
+    inLanguage: locale,
+    image: `${siteUrl()}${ogImageHref(locale, "note", note.slug)}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": contentUrl(locale, "note", note.slug),
+    },
+    ...(note.sources.length
+      ? {
+          citation: note.sources.map((source) => ({
+            "@type": "CreativeWork",
+            name: source.title,
+            url: source.url,
+          })),
+        }
+      : {}),
     author,
     publisher: author,
   };

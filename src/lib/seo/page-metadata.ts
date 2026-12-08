@@ -24,6 +24,7 @@ export type StaticPathname =
   | "/about"
   | "/projects"
   | "/blog"
+  | "/notes"
   | "/contact"
   | "/services"
   | "/privacy"

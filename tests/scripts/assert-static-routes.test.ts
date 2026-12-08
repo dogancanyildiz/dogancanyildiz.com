@@ -99,6 +99,8 @@ describe("scripts/assert-static-routes.mjs", () => {
       "/blog/[slug]",
       "/projects/[slug]/opengraph-image/[id]",
       "/blog/[slug]/opengraph-image/[id]",
+      "/notes/[slug]",
+      "/notes/[slug]/opengraph-image/[id]",
     ];
     const expected = Object.keys(pathnames)
       .filter((pathname) => !dynamic.includes(pathname))

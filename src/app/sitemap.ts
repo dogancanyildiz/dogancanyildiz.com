@@ -5,8 +5,10 @@ import { profileImagePath } from "@/lib/profile-image";
 import { CV_PATHS } from "@/lib/site";
 import { routing } from "@/i18n/routing";
 import {
+  getNotes,
   getPosts,
   getProjects,
+  noteSlugsByKey,
   postSlugsByKey,
   projectSlugsByKey,
 } from "@/lib/content";
@@ -27,6 +29,7 @@ const STATIC_PAGES: Array<{
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.9, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/notes", priority: 0.8, changeFrequency: "weekly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
@@ -99,6 +102,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: buildLanguageAlternates(
             contentUrlsByKey("post", postSlugsByKey(post.translationKey))
+          ),
+        },
+      });
+    }
+
+    for (const note of getNotes(locale)) {
+      entries.push({
+        url: contentUrl(locale, "note", note.slug),
+        lastModified: new Date(note.updated ?? note.date),
+        changeFrequency: "yearly",
+        priority: 0.6,
+        alternates: {
+          languages: buildLanguageAlternates(
+            contentUrlsByKey("note", noteSlugsByKey(note.translationKey))
           ),
         },
       });
