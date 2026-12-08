@@ -14,22 +14,25 @@ export { useParams } from "next/navigation";
 
 export type AppHref = Parameters<typeof getPathname>[0]["href"];
 
-/** Internal templates of the two content sections, per kind. */
+/** Internal templates of the content sections, per kind. */
 const CONTENT_TEMPLATE = {
   post: "/blog/[slug]",
   project: "/projects/[slug]",
+  note: "/notes/[slug]",
 } as const;
 
 /** Internal templates of the per page OpenGraph cards, per kind. */
 const OG_TEMPLATE = {
   post: "/blog/[slug]/opengraph-image/[id]",
   project: "/projects/[slug]/opengraph-image/[id]",
+  note: "/notes/[slug]/opengraph-image/[id]",
 } as const;
 
 /** Internal section roots, for the language switcher's fallback. */
 export const SECTION_TEMPLATE = {
   post: "/blog",
   project: "/projects",
+  note: "/notes",
 } as const;
 
 /**

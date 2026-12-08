@@ -120,6 +120,23 @@ describe("velite content schema", () => {
     // The two dates stay independent: dateModified falling back to date is a
     // decision made in the schema builder, not something the parser blurs.
     expect(String(post.date).slice(0, 10)).toBe("2026-08-01");
+
+    // Notes: the optional lists compile into the shape the detail page reads,
+    // and the locale comes from the path like the other two collections.
+    const note = readFirst("notes.json");
+    expect(note.draft).toBe(true);
+    expect(note.locale).toBe("en");
+    expect(note.category).toBe("devops");
+    expect(note.takeaways).toEqual(["The first thing to keep in mind."]);
+    expect(note.terms).toEqual([
+      {
+        term: "Fixture",
+        definition: "A file that exists only so a test can compile it.",
+      },
+    ]);
+    expect(note.sources).toEqual([
+      { title: "Example source", url: "https://example.com/source" },
+    ]);
   }, 60_000);
 });
 

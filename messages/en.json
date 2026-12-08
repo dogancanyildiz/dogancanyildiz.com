@@ -10,6 +10,7 @@
     "about": "About",
     "projects": "Projects",
     "blog": "Writing",
+    "notes": "Notes",
     "contact": "Contact",
     "languageLabel": "Language",
     "menu": "Menu",
@@ -112,6 +113,30 @@
     "description": "Posts that come out of the systems I set up and the mistakes I run into. I write in Turkish first and translate some of them into English later.",
     "readingTime": "{minutes} min read",
     "empty": "No posts yet."
+  },
+  "notes": {
+    "title": "Notes",
+    "description": "Short technical decisions I made while building this site: what I picked, why, and where I stopped. Shorter than the posts, each one about a single decision.",
+    "empty": "No notes yet.",
+    "count": "{count, plural, one {# note} other {# notes}}",
+    "takeaways": "Keep in mind",
+    "terms": "Definitions ({count})",
+    "sources": "Sources",
+    "nextNote": "Next note",
+    "categories": {
+      "security": {
+        "label": "Security",
+        "description": "Decisions that keep the attack surface small, and what I leave open on purpose."
+      },
+      "devops": {
+        "label": "DevOps",
+        "description": "Rough edges I hit with the container, the deploy pipeline and the server."
+      },
+      "web": {
+        "label": "Web and SEO",
+        "description": "How the site shows up to search engines and answer engines."
+      }
+    }
   },
   "share": {
     "title": "Share",

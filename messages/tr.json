@@ -10,6 +10,7 @@
     "about": "Hakkımda",
     "projects": "Projeler",
     "blog": "Yazılar",
+    "notes": "Notlar",
     "contact": "İletişim",
     "languageLabel": "Dil",
     "menu": "Menü",
@@ -112,6 +113,30 @@
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
     "empty": "Henüz yazı yok."
+  },
+  "notes": {
+    "title": "Notlar",
+    "description": "Bu siteyi kurarken verdiğim kısa teknik kararlar: neyi seçtim, neden seçtim, nerede durdum. Yazılardan kısa, her biri tek bir karara odaklı.",
+    "empty": "Henüz not yok.",
+    "count": "{count, plural, one {# not} other {# not}}",
+    "takeaways": "Aklında kalsın",
+    "terms": "Tanımlar ({count})",
+    "sources": "Kaynaklar",
+    "nextNote": "Sonraki not",
+    "categories": {
+      "security": {
+        "label": "Güvenlik",
+        "description": "Saldırı yüzeyini küçük tutan kararlar ve neyi bilerek açık bıraktığım."
+      },
+      "devops": {
+        "label": "DevOps",
+        "description": "Konteyner, yayın hattı ve sunucuda karşılaştığım pürüzler."
+      },
+      "web": {
+        "label": "Web ve SEO",
+        "description": "Sitenin arama motorlarına ve yanıt motorlarına nasıl göründüğü."
+      }
+    }
   },
   "share": {
     "title": "Paylaş",

@@ -399,6 +399,49 @@
     @apply sm:px-6 first:sm:pl-0 last:sm:pr-0;
   }
 
+  /* Notes page: one band per category. From md the category column sticks
+     beside its own list, top-24 clears the 4rem sticky header; below md the
+     heading simply sits above the list. scroll-mt does the same for the
+     /notlar#category anchor. */
+  .note-group {
+    @apply grid scroll-mt-20 gap-4 border-b border-border py-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)];
+  }
+
+  .note-group-aside {
+    @apply space-y-2 self-start md:sticky md:top-24;
+  }
+
+  .note-list {
+    @apply flex flex-col divide-y divide-border;
+  }
+
+  /* Row link: title plus summary. Hover and keyboard focus get the same cue,
+     a primary rule on the left and the title in the foreground colour; the
+     hover half is gated like .content-entry so a tap does not stick. */
+  .note-row {
+    @apply -mx-3 flex flex-col gap-1 border-l-2 border-transparent px-3 py-4 text-foreground no-underline transition-colors;
+  }
+  .note-row:focus-visible {
+    @apply border-primary bg-accent/35;
+  }
+  @media (hover: hover) {
+    .note-row:hover {
+      @apply border-primary bg-accent/35;
+    }
+  }
+
+  .note-row-title {
+    @apply text-base font-semibold leading-snug tracking-tight sm:text-lg;
+  }
+
+  .note-takeaways {
+    @apply space-y-3 rounded-xl border border-border bg-accent/35 p-5 sm:p-6;
+  }
+
+  .note-details {
+    @apply rounded-xl border border-border p-5 sm:p-6;
+  }
+
   .skill-category-list {
     @apply grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2;
   }
@@ -611,10 +654,18 @@
     outline-offset: -2px;
   }
 }
+@media (forced-colors: active) {
+  .note-row:focus-visible {
+    border-color: Highlight;
+  }
+}
 @media (forced-colors: active) and (hover: hover) {
   .content-entry:hover {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+  .note-row:hover {
+    border-color: Highlight;
   }
 }
 

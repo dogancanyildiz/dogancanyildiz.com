@@ -4,6 +4,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeShiki from "@shikijs/rehype";
 import { defineCollection, defineConfig, s } from "velite";
 import type { MdxOptions } from "velite";
+import { NOTE_CATEGORIES } from "./src/lib/note-categories";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -142,12 +143,49 @@ const posts = defineCollection({
     })),
 });
 
+const notes = defineCollection({
+  name: "Note",
+  pattern: "notes/**/*.mdx",
+  schema: s
+    .object({
+      title: s.string().min(1).max(140),
+      slug: s.string().regex(SLUG_PATTERN),
+      // See the matching comment on the project schema above.
+      translationKey: s.string().regex(TRANSLATION_KEY_PATTERN),
+      // One line under the title on the notes list, and the lead on the page.
+      summary: s.string().min(1).max(300),
+      category: s.enum(NOTE_CATEGORIES),
+      date: s.isodate(),
+      // Same contract as posts: dateModified falls back to date.
+      updated: s.isodate().optional(),
+      // The "keep in mind" box. A note without one is a short blog post.
+      takeaways: s.array(s.string().min(1).max(300)).min(1),
+      terms: s
+        .array(
+          s.object({
+            term: s.string().min(1).max(80),
+            definition: s.string().min(1).max(400),
+          })
+        )
+        .default([]),
+      // Rendered as links and published as the TechArticle citation, so the
+      // same https-only rule as project links applies.
+      sources: s
+        .array(s.object({ title: s.string().min(1).max(200), url: httpsUrl() }))
+        .default([]),
+      draft: s.boolean().default(false),
+      path: s.path(),
+      code: s.mdx(),
+    })
+    .transform((data) => ({ ...data, locale: localeFromPath(data.path) })),
+});
+
 // Exported so the test fixtures (tests/fixtures/velite.invalid.config.ts,
 // velite.invalid-links.config.ts, velite.schema-fields.config.ts) can reuse
 // the real collections and mdx pipeline without duplicating the schema. Each
 // fixture writes to its own output directory, so the real .velite output is
 // never touched by a test run.
-export const collections = { projects, posts };
+export const collections = { projects, posts, notes };
 
 export const mdx: MdxOptions = {
   rehypePlugins: [
@@ -265,18 +303,29 @@ interface CheckableEntry {
 export function prepareContent(data: {
   projects: CheckableEntry[];
   posts: CheckableEntry[];
+  // Notes carry no slug history, so only the two duplicate checks apply.
+  notes?: Array<Pick<CheckableEntry, "locale" | "slug" | "translationKey">>;
 }): void {
   const errors: string[] = [];
+  const notes = data.notes ?? [];
 
   const duplicateProjectSlugs = findDuplicateLocaleSlugPairs(data.projects);
   const duplicatePostSlugs = findDuplicateLocaleSlugPairs(data.posts);
-  if (duplicateProjectSlugs.length > 0 || duplicatePostSlugs.length > 0) {
+  const duplicateNoteSlugs = findDuplicateLocaleSlugPairs(notes);
+  if (
+    duplicateProjectSlugs.length > 0 ||
+    duplicatePostSlugs.length > 0 ||
+    duplicateNoteSlugs.length > 0
+  ) {
     const parts: string[] = [];
     if (duplicateProjectSlugs.length > 0) {
       parts.push(`projects: ${duplicateProjectSlugs.join(", ")}`);
     }
     if (duplicatePostSlugs.length > 0) {
       parts.push(`posts: ${duplicatePostSlugs.join(", ")}`);
+    }
+    if (duplicateNoteSlugs.length > 0) {
+      parts.push(`notes: ${duplicateNoteSlugs.join(", ")}`);
     }
     errors.push(
       `Duplicate locale/slug pairs found in content collections - ${parts.join("; ")}`
@@ -285,13 +334,21 @@ export function prepareContent(data: {
 
   const duplicateProjectKeys = findDuplicateLocaleKeyPairs(data.projects);
   const duplicatePostKeys = findDuplicateLocaleKeyPairs(data.posts);
-  if (duplicateProjectKeys.length > 0 || duplicatePostKeys.length > 0) {
+  const duplicateNoteKeys = findDuplicateLocaleKeyPairs(notes);
+  if (
+    duplicateProjectKeys.length > 0 ||
+    duplicatePostKeys.length > 0 ||
+    duplicateNoteKeys.length > 0
+  ) {
     const parts: string[] = [];
     if (duplicateProjectKeys.length > 0) {
       parts.push(`projects: ${duplicateProjectKeys.join(", ")}`);
     }
     if (duplicatePostKeys.length > 0) {
       parts.push(`posts: ${duplicatePostKeys.join(", ")}`);
+    }
+    if (duplicateNoteKeys.length > 0) {
+      parts.push(`notes: ${duplicateNoteKeys.join(", ")}`);
     }
     errors.push(
       `Duplicate locale/translationKey pairs found in content collections - ${parts.join("; ")}`

@@ -1,12 +1,15 @@
-import { posts, projects } from "#site/content";
+import { notes, posts, projects } from "#site/content";
 import { contentHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/i18n/routing";
+import { NOTE_CATEGORIES } from "@/lib/note-categories";
+import type { NoteCategory } from "@/lib/note-categories";
 
 export type Locale = AppLocale;
 export type Project = (typeof projects)[number];
 export type Post = (typeof posts)[number];
-export type ContentKind = "post" | "project";
+export type Note = (typeof notes)[number];
+export type ContentKind = "post" | "project" | "note";
 
 export interface CoverImage {
   src: string;
@@ -166,6 +169,68 @@ export function getPostLocalesByKey(key: string): Locale[] {
   return locales;
 }
 
+/**
+ * Notes in list order: grouped by category in NOTE_CATEGORIES order, newest
+ * first inside a group. The notes page renders them in this order and the
+ * "next note" link walks it, so the two cannot disagree.
+ */
+function byNoteOrder(a: Note, b: Note): number {
+  const category =
+    NOTE_CATEGORIES.indexOf(a.category) - NOTE_CATEGORIES.indexOf(b.category);
+  if (category !== 0) return category;
+  // Same day notes keep a stable order, so "next note" never flips between builds.
+  return b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "en");
+}
+
+export function getNotes(locale: Locale): Note[] {
+  return notes
+    .filter(
+      (note) => note.locale === locale && (includeDrafts() || !note.draft)
+    )
+    .sort(byNoteOrder);
+}
+
+export function getNote(locale: Locale, slug: string): Note | undefined {
+  return getNotes(locale).find((note) => note.slug === slug);
+}
+
+export function getNoteSlugs(locale: Locale): string[] {
+  return getNotes(locale).map((note) => note.slug);
+}
+
+export function getNoteByKey(locale: Locale, key: string): Note | undefined {
+  return getNotes(locale).find((note) => note.translationKey === key);
+}
+
+/** Categories that hold at least one note, in display order, with their notes. */
+export function getNotesByCategory(
+  locale: Locale
+): Array<{ category: NoteCategory; notes: Note[] }> {
+  const all = getNotes(locale);
+  return NOTE_CATEGORIES.map((category) => ({
+    category,
+    notes: all.filter((note) => note.category === category),
+  })).filter((group) => group.notes.length > 0);
+}
+
+/**
+ * The note the "next note" link points at: the following note in the same
+ * category, otherwise the note after this one in the overall list order,
+ * wrapping to the start. Null when the note is the only one in its locale.
+ */
+export function nextNote<T extends { slug: string; category: string }>(
+  ordered: T[],
+  slug: string
+): T | null {
+  const index = ordered.findIndex((note) => note.slug === slug);
+  const current = ordered[index];
+  if (!current || ordered.length < 2) return null;
+  const sameCategory = ordered
+    .slice(index + 1)
+    .find((note) => note.category === current.category);
+  return sameCategory ?? ordered[(index + 1) % ordered.length] ?? null;
+}
+
 /** Every locale's slug for a translationKey; a locale with no translation is absent. */
 export function slugsByKey(
   kind: ContentKind,
@@ -176,10 +241,16 @@ export function slugsByKey(
     const item =
       kind === "post"
         ? getPostByKey(locale, key)
-        : getProjectByKey(locale, key);
+        : kind === "note"
+          ? getNoteByKey(locale, key)
+          : getProjectByKey(locale, key);
     if (item) result[locale] = item.slug;
   }
   return result;
+}
+
+export function noteSlugsByKey(key: string): Partial<Record<Locale, string>> {
+  return slugsByKey("note", key);
 }
 
 export function postSlugsByKey(key: string): Partial<Record<Locale, string>> {
@@ -217,10 +288,15 @@ export type TranslationMap = Record<
 >;
 
 export function buildTranslationMap(locale: Locale): TranslationMap {
-  const map: TranslationMap = { post: {}, project: {} };
+  const map: TranslationMap = { post: {}, project: {}, note: {} };
 
-  for (const kind of ["post", "project"] as const) {
-    const entries = kind === "post" ? getPosts(locale) : getProjects(locale);
+  for (const kind of ["post", "project", "note"] as const) {
+    const entries =
+      kind === "post"
+        ? getPosts(locale)
+        : kind === "note"
+          ? getNotes(locale)
+          : getProjects(locale);
     for (const entry of entries) {
       const slugs = slugsByKey(kind, entry.translationKey);
       const targets: Record<string, string> = {};
