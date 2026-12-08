@@ -171,3 +171,40 @@ describe("mdx element overrides", () => {
     expect(Object.keys(mdxComponents)).toEqual(["table", "a"]);
   });
 });
+
+describe("services page reads as a service menu, not a project list", () => {
+  const SERVICES = "src/app/[lang]/services/page.tsx";
+  const SUBNAV = "src/components/sections/services-subnav.tsx";
+
+  it("keeps every anchor the subnav and the overview cards point at", () => {
+    const page = read(SERVICES);
+    const subnavIds = [
+      ...read(SUBNAV).matchAll(/id: "(services-[a-z]+)"/g),
+    ].map((match) => match[1]);
+
+    expect(subnavIds).toHaveLength(6);
+    for (const id of subnavIds) {
+      expect(page).toContain(`"${id}"`);
+    }
+    // The overview cards link to the same ids the detail bands carry.
+    expect(page).toContain("href={`#${service.id}`}");
+    expect(page).toContain("id={service.id}");
+  });
+
+  it("does not reuse the project row classes", () => {
+    const page = read(SERVICES);
+
+    expect(page).not.toContain("content-entry");
+    expect(page).not.toContain("entry-tick");
+  });
+
+  it("feeds the visible FAQ and the FAQPage JSON-LD from one array", () => {
+    const page = read(SERVICES);
+
+    expect(page).toContain(
+      "faqs.map((item) => ({ question: item.q, answer: item.a }))"
+    );
+    expect(page).toContain("{faqs.map((item) => (");
+    expect(page).toContain("<details");
+  });
+});
