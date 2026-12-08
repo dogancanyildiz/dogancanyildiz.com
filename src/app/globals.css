@@ -475,6 +475,24 @@
     @apply font-mono text-[0.625rem] leading-none tracking-wide text-muted-foreground;
   }
 
+  /* Lines between technologies used together in the Tech stack view. The
+     path carries pathLength="1", so one dash covers it whatever its length;
+     with motion reduced the line is simply there. */
+  .stack-line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.75;
+    stroke-dasharray: 1;
+    animation: stack-line-draw 500ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-line {
+      animation: none;
+    }
+  }
+
   .metric-strip {
     @apply grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border;
   }
@@ -751,6 +769,15 @@
   }
   .note-row:hover {
     border-color: Highlight;
+  }
+}
+
+@keyframes stack-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

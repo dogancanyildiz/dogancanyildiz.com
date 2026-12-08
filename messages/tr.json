@@ -106,7 +106,31 @@
     "outcome": "Sonuç",
     "viewLive": "Canlı site",
     "viewSource": "Kaynak kod",
-    "empty": "Henüz yayımlanmış proje yok."
+    "empty": "Henüz yayımlanmış proje yok.",
+    "view": {
+      "label": "Görünüm",
+      "param": "gorunum",
+      "list": "Liste",
+      "stack": "Tech stack"
+    },
+    "techStack": {
+      "summary": "{projects} projede {techs} teknoloji. Bir teknolojiyi seç: onu kullanan projeler altta süzülür, aynı projelerde birlikte kullanıldığı teknolojiler çizgiyle bağlanır. Esc seçimi kaldırır.",
+      "layers": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "data": "Veri",
+        "devops": "DevOps",
+        "tools": "Araçlar",
+        "other": "Diğer"
+      },
+      "usedIn": "{count} projede",
+      "selected": "{tech}: {count} projede kullanıldı.",
+      "usedAlongside": "Birlikte kullanılanlar",
+      "noneSelected": "Seçili teknoloji yok, tüm projeler listeleniyor.",
+      "allProjects": "Tüm projeler",
+      "projectsUsing": "{tech} kullanan projeler",
+      "clear": "Seçimi kaldır"
+    }
   },
   "blog": {
     "title": "Yazılar",
