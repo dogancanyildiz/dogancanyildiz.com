@@ -10,6 +10,18 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-08
+
+### Features
+
+- `7c889ba` changelog, kurulum, yıla göre projeler ve yazı etiketleri (#179)
+
+### Other
+
+- `44f8c89` **release**: sync version v0.16.1 (#178)
+
+**Tam değişiklik listesi**: [v0.16.1...v0.17.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...v0.17.0)
+
 ## [0.16.1] - 2026-12-08
 
 ### Fixes
@@ -403,7 +415,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...v0.15.0
