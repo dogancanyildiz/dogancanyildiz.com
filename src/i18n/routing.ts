@@ -68,6 +68,10 @@ export const pathnames = {
     tr: "/degisiklikler",
     en: "/changelog",
   },
+  "/setup": {
+    tr: "/kurulum",
+    en: "/setup",
+  },
   "/coming-soon": "/coming-soon",
   "/updating": "/updating",
   "/feed.xml": "/feed.xml",

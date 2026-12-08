@@ -122,6 +122,11 @@ export async function Footer() {
                   {t("footer.changelog")}
                 </Link>
               </li>
+              <li>
+                <Link href="/setup" className={footerTextLinkClass}>
+                  {t("footer.setup")}
+                </Link>
+              </li>
             </ul>
           </nav>
 

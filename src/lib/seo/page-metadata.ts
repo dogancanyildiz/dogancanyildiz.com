@@ -29,6 +29,7 @@ export type StaticPathname =
   | "/services"
   | "/privacy"
   | "/changelog"
+  | "/setup"
   | "/coming-soon"
   | "/updating";
 

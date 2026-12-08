@@ -34,6 +34,10 @@ describe("i18n routing", () => {
       tr: "/degisiklikler",
       en: "/changelog",
     });
+    expect(routing.pathnames["/setup"]).toEqual({
+      tr: "/kurulum",
+      en: "/setup",
+    });
   });
 
   it("localizes the section roots and the detail templates too", () => {

@@ -59,7 +59,8 @@
     "selfHosted": "Bu sayfayı kendi sunucum servis ediyor.",
     "lastUpdated": "Son güncelleme {date}",
     "privacy": "Gizlilik",
-    "changelog": "Değişiklikler"
+    "changelog": "Değişiklikler",
+    "setup": "Kurulum"
   },
   "about": {
     "title": "Hakkımda",
@@ -158,6 +159,36 @@
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
     "empty": "Henüz yazı yok."
+  },
+  "setup": {
+    "title": "Kurulum",
+    "description": "Bu siteyi yapmak, yayınlamak ve her gün çalışmak için kullandığım yazılımlar. Her satırda neden orada olduğunu yazdım.",
+    "groups": {
+      "site": "Bu site",
+      "delivery": "Yayın",
+      "dev": "Geliştirme ve yapay zeka"
+    },
+    "items": {
+      "nextjs": "Sitenin çatısı. App Router kullanıyorum, sayfaların çoğu derleme anında statik üretiliyor.",
+      "react": "Arayüzün tamamı. Ağırlık sunucu bileşenlerinde, tarayıcıya az JavaScript iniyor.",
+      "nextIntl": "İki dil için: Türkçe kökte, İngilizce /en altında, sayfa yolları da dile göre değişiyor.",
+      "tailwind": "Stil katmanı. Renkler, aralıklar ve iki tema tek bir token dosyasından geliyor.",
+      "shadcn": "Buton, form alanı ve menü gibi temel bileşenleri buradan alıp kendi tasarımıma uyarladım.",
+      "velite": "Yazıları, notları ve projeleri MDX'ten okuyor; derleme anında şemaya göre doğruluyor.",
+      "vitest": "Birim ve bileşen testleri. Her çekme isteğinde CI'da koşuyor.",
+      "coolify": "Kendi sunucumda main dalını derleyip yayına alan panel.",
+      "docker": "Çok aşamalı imaj; uygulama root olmayan bir kullanıcıyla çalışıyor.",
+      "cloudflare": "DNS ve önbellek katmanı, sunucunun önünde duruyor.",
+      "githubActions": "Kalite kapıları, CodeQL taraması, sürüm ve etiket otomasyonu, yeni sayfalar için IndexNow bildirimi.",
+      "umami": "Kendi sunucumda çerezsiz ziyaret sayımı; bu yüzden izin penceresi yok.",
+      "macos": "Her gün çalıştığım işletim sistemi.",
+      "zsh": "Kabuğum; betiklerin ve komutların çoğu burada koşuyor.",
+      "claudeCode": "Kod yazarken, incelerken ve çok adımlı işlerde ana yardımcım.",
+      "herdr": "Aynı anda çalışan terminal ajanlarını tek ekrandan izlediğim araç. Üstüne bir mod yazdım:",
+      "antigravity": "Tarifi belli, mekanik işleri devrettiğim ajan.",
+      "copilot": "GitHub tarafındaki işler ve kısa araştırmalar için kullandığım ajan."
+    },
+    "herdrProject": "Herdr Agent HQ."
   },
   "changelog": {
     "title": "Değişiklikler",

@@ -58,6 +58,7 @@ export const LOCALE_PAGES = [
   "/services",
   "/privacy",
   "/changelog",
+  "/setup",
   "/coming-soon",
   "/updating",
   "/feed.xml",
