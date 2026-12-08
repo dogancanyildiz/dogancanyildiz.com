@@ -13,6 +13,8 @@ describe("SkillTag", () => {
     // The mark carries no accessible name of its own: the visible text beside
     // it is the label, so the icon must never be exposed as its own image.
     expect(svg).not.toHaveAttribute("role", "img");
+    // One colour everywhere: the mark follows the text, never a brand hex.
+    expect(svg?.querySelector("path")).toHaveAttribute("fill", "currentColor");
   });
 
   it("renders text only, with no svg, for a label with no matching icon", () => {
