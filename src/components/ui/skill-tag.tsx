@@ -14,7 +14,7 @@ export function TechIcon({ icon, className }: TechIconProps) {
       aria-hidden="true"
       className={cn("size-3.5 shrink-0", className)}
     >
-      <path d={icon.path} fill={`#${icon.hex}`} />
+      <path d={icon.path} fill="currentColor" />
     </svg>
   );
 }
