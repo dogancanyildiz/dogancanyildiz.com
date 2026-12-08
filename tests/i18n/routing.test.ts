@@ -30,6 +30,10 @@ describe("i18n routing", () => {
       tr: "/gizlilik",
       en: "/privacy",
     });
+    expect(routing.pathnames["/changelog"]).toEqual({
+      tr: "/degisiklikler",
+      en: "/changelog",
+    });
   });
 
   it("localizes the section roots and the detail templates too", () => {

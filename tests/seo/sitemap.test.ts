@@ -23,6 +23,8 @@ describe("sitemap", () => {
     expect(urls).toContain("https://dogancanyildiz.com/en/services");
     expect(urls).toContain("https://dogancanyildiz.com/gizlilik");
     expect(urls).toContain("https://dogancanyildiz.com/en/privacy");
+    expect(urls).toContain("https://dogancanyildiz.com/degisiklikler");
+    expect(urls).toContain("https://dogancanyildiz.com/en/changelog");
     expect(urls).not.toContain("https://dogancanyildiz.com/coming-soon");
     expect(urls).not.toContain("https://dogancanyildiz.com/en/coming-soon");
     expect(urls).not.toContain("https://dogancanyildiz.com/updating");
@@ -196,10 +198,10 @@ describe("sitemap", () => {
   // 7 x 2 + 7 x 2 + 5 x 2 + 2 = 40. An eighth (herdr-agent-hq, 2026-12-01)
   // makes it 7 x 2 + 8 x 2 + 5 x 2 + 2 = 42. The notes section (2026-12-08)
   // adds an eighth static page and four notes: 8 x 2 + 8 x 2 + 5 x 2 +
-  // 4 x 2 + 2 = 52. A wrong count here is the cheapest place to catch
-  // a miscounted STATIC_PAGES entry or a project silently dropped from one
-  // locale.
-  it("lists exactly 52 urls: 8 static, 8 projects, 5 posts and 4 notes in both locales, plus 2 cv pdfs", async () => {
+  // 4 x 2 + 2 = 52. The changelog page (2026-12-08) makes it 54. A wrong
+  // count here is the cheapest place to catch a miscounted STATIC_PAGES
+  // entry or a project silently dropped from one locale.
+  it("lists exactly 54 urls: 9 static, 8 projects, 5 posts and 4 notes in both locales, plus 2 cv pdfs", async () => {
     const sitemap = (await import("@/app/sitemap")).default;
     const { getNotes, getPosts, getProjects } = await import("@/lib/content");
 
@@ -209,7 +211,7 @@ describe("sitemap", () => {
     expect(getPosts("en")).toHaveLength(5);
     expect(getNotes("tr")).toHaveLength(4);
     expect(getNotes("en")).toHaveLength(4);
-    expect(sitemap()).toHaveLength(52);
+    expect(sitemap()).toHaveLength(54);
   });
 
   it("lists every note with its translation as hreflang", async () => {

@@ -32,6 +32,8 @@ audit
 docs
 *.md
 !README.md
+# The changelog page parses it while it is prerendered.
+!CHANGELOG.md
 LICENSE
 
 # Local verification helper, Coolify builds straight from the Dockerfile

@@ -33,6 +33,7 @@ const STATIC_PAGES: Array<{
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/changelog", priority: 0.3, changeFrequency: "weekly" },
 ];
 
 /**

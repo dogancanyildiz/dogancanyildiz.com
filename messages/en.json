@@ -58,7 +58,8 @@
     "rss": "RSS",
     "selfHosted": "Served from a machine I run.",
     "lastUpdated": "Last updated {date}",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "changelog": "Changelog"
   },
   "about": {
     "title": "About",
@@ -157,6 +158,14 @@
     "description": "Posts that come out of the systems I set up and the mistakes I run into. I write in Turkish first and translate some of them into English later.",
     "readingTime": "{minutes} min read",
     "empty": "No posts yet."
+  },
+  "changelog": {
+    "title": "Changelog",
+    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, which I write in Turkish and leave untranslated. Dependency bumps and version syncs are left out.",
+    "features": "New",
+    "fixes": "Fixes",
+    "maintenance": "Only dependency and maintenance updates in this release.",
+    "older": "{count, plural, one {# earlier release} other {# earlier releases}}"
   },
   "notes": {
     "title": "Notes",

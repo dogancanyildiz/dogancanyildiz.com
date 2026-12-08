@@ -58,7 +58,8 @@
     "rss": "RSS",
     "selfHosted": "Bu sayfayı kendi sunucum servis ediyor.",
     "lastUpdated": "Son güncelleme {date}",
-    "privacy": "Gizlilik"
+    "privacy": "Gizlilik",
+    "changelog": "Değişiklikler"
   },
   "about": {
     "title": "Hakkımda",
@@ -157,6 +158,14 @@
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
     "empty": "Henüz yazı yok."
+  },
+  "changelog": {
+    "title": "Değişiklikler",
+    "description": "Sitede sürüm sürüm neyin değiştiği. Her satır main dalına giren bir commit'ten otomatik üretiliyor; bağımlılık güncellemeleri ve sürüm eşitlemeleri listede yok.",
+    "features": "Yeni",
+    "fixes": "Düzeltme",
+    "maintenance": "Bu sürümde yalnız bağımlılık ve bakım güncellemeleri var.",
+    "older": "{count, plural, one {Önceki # sürüm} other {Önceki # sürüm}}"
   },
   "notes": {
     "title": "Notlar",

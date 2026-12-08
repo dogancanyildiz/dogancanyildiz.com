@@ -64,6 +64,10 @@ export const pathnames = {
     tr: "/gizlilik",
     en: "/privacy",
   },
+  "/changelog": {
+    tr: "/degisiklikler",
+    en: "/changelog",
+  },
   "/coming-soon": "/coming-soon",
   "/updating": "/updating",
   "/feed.xml": "/feed.xml",

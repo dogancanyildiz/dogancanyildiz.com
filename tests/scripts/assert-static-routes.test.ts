@@ -56,6 +56,8 @@ describe("scripts/assert-static-routes.mjs", () => {
       "/tr/contact",
       "/en/privacy",
       "/tr/privacy",
+      "/en/changelog",
+      "/tr/changelog",
       "/en/coming-soon",
       "/tr/coming-soon",
       "/en/updating",

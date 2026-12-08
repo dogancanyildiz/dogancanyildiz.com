@@ -80,9 +80,14 @@ export async function Footer() {
             <p>{t("footer.selfHosted")}</p>
             {buildDate || buildSha ? (
               <p>
-                {buildDate
-                  ? t("footer.lastUpdated", { date: buildDate })
-                  : null}
+                {buildDate ? (
+                  <Link
+                    href="/changelog"
+                    className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    {t("footer.lastUpdated", { date: buildDate })}
+                  </Link>
+                ) : null}
                 {buildDate && buildSha ? (
                   <span aria-hidden="true"> · </span>
                 ) : null}
@@ -110,6 +115,11 @@ export async function Footer() {
               <li>
                 <Link href="/privacy" className={footerTextLinkClass}>
                   {t("footer.privacy")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/changelog" className={footerTextLinkClass}>
+                  {t("footer.changelog")}
                 </Link>
               </li>
             </ul>
