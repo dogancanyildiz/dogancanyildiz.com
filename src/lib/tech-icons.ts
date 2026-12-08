@@ -25,9 +25,11 @@ import {
   siPython,
   siQemu,
   siReact,
+  siShadcnui,
   siSqlite,
   siSwift,
   siTailwindcss,
+  siThreedotjs,
   siTraefikproxy,
   siTypescript,
 } from "simple-icons";
@@ -79,8 +81,93 @@ const SKILL_ICONS: Record<string, TechIconData> = {
   iCloud: siIcloud,
   Python: siPython,
   Shell: siGnubash,
+  "Three.js": siThreedotjs,
+  "shadcn/ui": siShadcnui,
 };
 
 export function skillIconFor(label: string): TechIconData | null {
   return SKILL_ICONS[label] ?? null;
+}
+
+/** Layers of the Tech stack view on the projects page, in display order. */
+export const TECH_LAYERS = [
+  "frontend",
+  "backend",
+  "data",
+  "devops",
+  "tools",
+  "other",
+] as const;
+
+export type TechLayer = (typeof TECH_LAYERS)[number];
+
+/**
+ * Layer of every technology a project lists. A stack entry missing here falls
+ * to "other"; tests/tech-stack.test.ts fails when a project does that, so a
+ * new technology is placed on purpose, not by accident.
+ */
+const TECH_LAYER_OF: Record<string, Exclude<TechLayer, "other">> = {
+  HTML: "frontend",
+  CSS: "frontend",
+  JavaScript: "frontend",
+  TypeScript: "frontend",
+  React: "frontend",
+  "Next.js": "frontend",
+  "Tailwind CSS": "frontend",
+  Bootstrap: "frontend",
+  "next-intl": "frontend",
+  "shadcn/ui": "frontend",
+  "Three.js": "frontend",
+  Swift: "frontend",
+  SwiftUI: "frontend",
+  WidgetKit: "frontend",
+  "App Intents": "frontend",
+  PHP: "backend",
+  Python: "backend",
+  QuickJS: "backend",
+  "whisper.cpp": "backend",
+  "Node.js": "backend",
+  Express: "backend",
+  "Express.js": "backend",
+  ".NET": "backend",
+  Go: "backend",
+  SQLite: "data",
+  MySQL: "data",
+  PostgreSQL: "data",
+  MongoDB: "data",
+  iCloud: "data",
+  Docker: "devops",
+  "GitHub Actions": "devops",
+  Linux: "devops",
+  Coolify: "devops",
+  Traefik: "devops",
+  QEMU: "devops",
+  Shell: "devops",
+  Git: "tools",
+  Markdown: "tools",
+  ClickUp: "tools",
+};
+
+export function techLayerFor(label: string): TechLayer {
+  return TECH_LAYER_OF[label] ?? "other";
+}
+
+/**
+ * Two or three letter mono stand-in for a technology without a logo:
+ * initials of a multi word name ("App Intents" AI, "whisper.cpp" WC), the
+ * capitals of a single CamelCase word ("WidgetKit" WK, "QuickJS" QJS), else
+ * the first two letters.
+ */
+export function techAbbr(label: string): string {
+  const words = label.split(/[\s./_-]+/).filter(Boolean);
+  if (words.length > 1) {
+    return words
+      .slice(0, 3)
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase();
+  }
+  const capitals = label.replace(/[^A-Z]/g, "");
+  if (capitals.length >= 2) return capitals.slice(0, 3);
+  return label.slice(0, 2).toUpperCase();
 }

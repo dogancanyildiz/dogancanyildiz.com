@@ -89,6 +89,14 @@ Ortalaması Hesaplayıcı. Üç blog yazısı, iki dilde: Coolify ile self-host,
 sınavına hazırlık, CCNA'dan web güvenliğine. On üç sertifika kaydı, on ikisi
 doğrulama linkli.
 
+Notlar bölümü (2026-12-08, `/notlar`, `/en/notes`): yazıdan kısa, her biri
+tek bir karara odaklı teknik notlar; kategoriye göre gruplanıyor (güvenlik,
+DevOps, web ve SEO). Not yalnız depoda belgelenmiş bir karardan çıkıyor
+(`docs/`, yapılandırma yorumları); uydurma deneyim yok. Her not bir
+"Aklında kalsın" listesi taşıyor, varsa kavram tanımları ve kaynaklarla.
+Konusu bir yazıyla örtüşüyorsa o yazıya bağlanıyor. Başlangıçta dört not, iki
+dilde.
+
 Proje seçiminde plandan bir sapma var: Sportlink yerine GPA hesaplayıcı
 seçildi, çünkü GPA'nın public linki ve deposu var, Sportlink'in canlı linki
 yok. Cargo Pilot ve Bilet Satın Alma'nın öncelikli kalması kararı aynen

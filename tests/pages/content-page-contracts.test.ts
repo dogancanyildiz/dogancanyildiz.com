@@ -76,9 +76,11 @@ describe("empty states", () => {
   ])(
     "%s has copy for an empty project list and an empty about list",
     (_l, m) => {
+      // projects also holds nested groups (view, techStack), so only the
+      // keys read here are typed.
       const messages = m as {
-        projects: Record<string, string>;
-        about: Record<string, string>;
+        projects: { empty?: string };
+        about: { emptyList?: string };
       };
 
       expect(messages.projects.empty?.trim().length ?? 0).toBeGreaterThan(0);

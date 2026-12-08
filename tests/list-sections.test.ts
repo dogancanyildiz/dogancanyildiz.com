@@ -54,6 +54,28 @@ describe("project card outcome", () => {
   });
 });
 
+describe("project card stack", () => {
+  it("keeps the stack secondary: a text line plus decorative marks", () => {
+    const source = read(PROJECT_LIST);
+    // The coloured pills are gone; names live in one readable text line.
+    expect(source).not.toContain("SkillTag");
+    expect(source).toContain(
+      '<span className="meta-label">{t("stack")}</span>'
+    );
+    expect(source).toContain('project.stack.join(", ")');
+    // The mark boxes repeat that line, so screen readers skip them.
+    expect(source).toMatch(
+      /<div[^>]*aria-hidden="true"[^>]*>\s*\{project\.stack\.slice/
+    );
+  });
+
+  it("draws the row tick and a text cover for projects without one", () => {
+    const source = read(PROJECT_LIST);
+    expect(source).toContain("entry-tick");
+    expect(source).toContain("project-text-cover");
+  });
+});
+
 describe("home page section order", () => {
   it("puts the live systems panel after the writing and before the cta", () => {
     // The funnel is: work, experience, capabilities, writing, systems, cta.

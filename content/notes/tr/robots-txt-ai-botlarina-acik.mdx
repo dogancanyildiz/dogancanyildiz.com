@@ -1,0 +1,42 @@
+---
+title: "robots.txt'te AI botlarını engellemiyorum"
+slug: robots-txt-ai-botlarina-acik
+translationKey: robots-ai-crawlers
+category: web
+date: 2026-12-08
+summary: Tek kural var, bütün tarayıcılar için. GPTBot, ClaudeBot ve PerplexityBot da o kuralın içinde ve bilerek serbest.
+takeaways:
+  - "Bu sitede bir yanıt motorunda alıntılanabilir olmak, botları engellemekle korunacak sayfalardan daha değerli."
+  - "Bot bazında Disallow yok; tek kural / açık, /api/ kapalı."
+  - "Karar kalıcı değil: takas değiştiği gün yeniden açılacak, gerekçesi kodda yazılı."
+terms:
+  - term: robots.txt
+    definition: "Sitenin kökünde duran ve tarayıcılara hangi yolları gezebileceklerini söyleyen dosya. Bir rica, bir erişim kontrolü değil."
+  - term: GEO
+    definition: "Generative Engine Optimization. İçeriğin yapay zeka yanıtlarında bulunup kaynak olarak gösterilmesine yönelik çalışma."
+  - term: User-agent
+    definition: "robots.txt'te bir kuralın hangi tarayıcıya uygulandığını belirten satır; * hepsi demek."
+sources:
+  - title: "Google Search Central: robots.txt'e giriş"
+    url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+---
+
+Son bir yılda birçok sitenin `robots.txt` dosyası uzadı: GPTBot, ClaudeBot, PerplexityBot ve benzerleri için ayrı ayrı `Disallow` satırları eklendi. Bu sitede böyle bir satır yok ve bu bir unutkanlık değil.
+
+## Dosya ne söylüyor
+
+`src/app/robots.ts` tek bir kural üretiyor: her tarayıcı için `/` açık, `/api/` kapalı. Altında da site haritasının adresi ve kanonik host var. Yapay zeka tarayıcıları `*` kuralının içine düşüyor ve geri kalan her tarayıcı gibi siteyi gezebiliyor.
+
+`/api/` kapalı, çünkü orada okunacak bir sayfa yok: iletişim formu, sağlık kontrolü ve CSP rapor toplayıcısı. Bunlar bir arama sonucunda görünmesi anlamlı olmayan uç noktalar.
+
+## Neden açık bırakıyorum
+
+Bu bir GEO kararı. Biri bir yapay zeka asistanına "Next.js'i Docker'da root olmadan nasıl çalıştırırım" diye sorduğunda yanıtın [bu sitedeki yazıdan](/yazilar/nextjs-docker-multi-stage-non-root) alıntı yapması, o tarayıcıyı engelleyerek koruyacağım her şeyden daha değerli. Sitede bir modelden saklanacak bir şey de yok: buradaki her sayfa zaten bir arama dizinine açık. Bir arama motorunun okuyabildiği metni bir modelden saklamaya çalışmak bana bir şey kazandırmıyor.
+
+Aynı düşünce yapılandırılmış veride de var. Sayfaların JSON-LD çıktısı her makalenin yazarını ve yayıncısını aynı `Person` düğümüne bağlıyor. Hizmetler sayfasındaki `FAQPage` de Google'da artık zengin sonuç üretmese bile duruyor, çünkü grafiği doğrudan okuyan yanıt motorları ve asistanlar için hâlâ işe yarıyor.
+
+## Ne zaman değişir
+
+Kodun içindeki yorum bunu açıkça söylüyor: takas değiştiği gün karar yeniden açılacak. Örneğin bir tarayıcı sunucuyu yoracak kadar sık gelmeye başlarsa ya da sitede yalnız insanlara açık kalması gereken bir içerik olursa. O güne kadar bota özel bir `Disallow` eklemiyorum.
+
+Bir not daha: `robots.txt` bir erişim kontrolü değil, bir rica. Kurala uymayan bir tarayıcıyı durdurmaz. Gerçekten korunması gereken bir şey olsaydı yeri bu dosya olmazdı.

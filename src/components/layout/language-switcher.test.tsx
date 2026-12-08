@@ -36,9 +36,16 @@ const TRANSLATIONS = {
       en: "/en/projects/gpa-calculator",
     },
   },
+  note: {
+    "next-image-remotepatterns-kapali": {
+      tr: "/notlar/next-image-remotepatterns-kapali",
+      en: "/en/notes/next-image-without-remote-patterns",
+    },
+    "sadece-turkce-not": { tr: "/notlar/sadece-turkce-not" },
+  },
 };
 
-const EMPTY = { post: {}, project: {} };
+const EMPTY = { post: {}, project: {}, note: {} };
 
 function hrefs() {
   return {
@@ -182,6 +189,39 @@ describe("LanguageSwitcher", () => {
     expect(hrefs()).toEqual({
       en: "/en/blog",
       tr: "/yazilar/sadece-turkce",
+    });
+  });
+
+  // The localized path shape (/notlar/<slug>) is the one that depends on the
+  // notlar entry in SECTION_KIND; the template shape only covers /notes.
+  it.each([
+    ["template", "/notes/[slug]"],
+    ["localized path", "/notlar/next-image-remotepatterns-kapali"],
+  ])("points a note at its translation from the %s shape", (_label, shape) => {
+    currentTemplate = shape;
+    currentParams = { slug: "next-image-remotepatterns-kapali" };
+
+    renderWithIntl(<LanguageSwitcher translations={TRANSLATIONS} />, {
+      locale: "tr",
+    });
+
+    expect(hrefs()).toEqual({
+      en: "/en/notes/next-image-without-remote-patterns",
+      tr: "/notlar/next-image-remotepatterns-kapali",
+    });
+  });
+
+  it("falls back to the notes root for an untranslated note", () => {
+    currentTemplate = "/notlar/sadece-turkce-not";
+    currentParams = { slug: "sadece-turkce-not" };
+
+    renderWithIntl(<LanguageSwitcher translations={TRANSLATIONS} />, {
+      locale: "tr",
+    });
+
+    expect(hrefs()).toEqual({
+      en: "/en/notes",
+      tr: "/notlar/sadece-turkce-not",
     });
   });
 

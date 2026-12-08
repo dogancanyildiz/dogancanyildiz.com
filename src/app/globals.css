@@ -391,12 +391,151 @@
     @apply ml-auto size-4 shrink-0 translate-x-0 text-muted-foreground opacity-100 transition-all duration-200 sm:opacity-0 sm:group-hover:translate-x-0.5 sm:group-hover:text-primary sm:group-hover:opacity-100 sm:group-focus-within:translate-x-0.5 sm:group-focus-within:text-primary sm:group-focus-within:opacity-100;
   }
 
+  /* Row tick: a short rule under a list row that runs to full width and takes
+     the accent on hover and keyboard focus. Reusable on any positioned row
+     (project cards, notes); --tick-inset lines it up with the row padding. */
+  .entry-tick {
+    --tick-inset: 0.5rem;
+  }
+  @media (width >= 40rem) {
+    .entry-tick {
+      --tick-inset: 1rem;
+    }
+  }
+  .entry-tick::after {
+    content: "";
+    position: absolute;
+    left: var(--tick-inset);
+    bottom: 0;
+    height: 2px;
+    width: 1.5rem;
+    border-radius: 1px;
+    background-color: var(--border-strong);
+    pointer-events: none;
+    transition:
+      width 300ms ease-out,
+      background-color 300ms ease-out;
+  }
+  /* :focus-visible only: a mouse click focuses the link too and should not
+     leave the rule lit after the pointer moves away. */
+  .entry-tick:has(:focus-visible)::after {
+    width: calc(100% - 2 * var(--tick-inset));
+    background-color: var(--primary);
+  }
+  @media (hover: hover) {
+    .entry-tick:hover::after {
+      width: calc(100% - 2 * var(--tick-inset));
+      background-color: var(--primary);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry-tick::after {
+      transition: none;
+    }
+  }
+
+  /* Single colour technology box on project cards and the Tech stack view.
+     The stack is secondary information, so it stays muted until the row is
+     hovered or focused. */
+  .tech-mark {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground transition-colors;
+  }
+  .tech-mark-abbr {
+    @apply font-mono text-[0.625rem] leading-none font-semibold tracking-tight;
+  }
+  .content-entry:focus-within .tech-mark {
+    @apply border-border-strong text-foreground;
+  }
+  @media (hover: hover) {
+    .content-entry:hover .tech-mark {
+      @apply border-border-strong text-foreground;
+    }
+  }
+
+  /* Cover for a project without a screenshot: the name and its stack on a
+     fine grid, drawn from the tokens so it follows the theme. */
+  .project-text-cover {
+    @apply aspect-[4/3] flex-col justify-between overflow-hidden rounded-lg border border-border/70 bg-card/60 p-2.5;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 12px 12px;
+  }
+  .project-text-cover-title {
+    @apply line-clamp-3 text-xs leading-tight font-semibold text-foreground;
+  }
+  .project-text-cover-stack {
+    @apply font-mono text-[0.625rem] leading-none tracking-wide text-muted-foreground;
+  }
+
+  /* Lines between technologies used together in the Tech stack view. The
+     path carries pathLength="1", so one dash covers it whatever its length;
+     with motion reduced the line is simply there. */
+  .stack-line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    opacity: 0.75;
+    stroke-dasharray: 1;
+    animation: stack-line-draw 500ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-line {
+      animation: none;
+    }
+  }
+
   .metric-strip {
     @apply grid gap-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border;
   }
 
   .metric-cell {
     @apply sm:px-6 first:sm:pl-0 last:sm:pr-0;
+  }
+
+  /* Notes page: one band per category. From md the category column sticks
+     beside its own list, top-24 clears the 4rem sticky header; below md the
+     heading simply sits above the list. scroll-mt does the same for the
+     /notlar#category anchor. */
+  .note-group {
+    @apply grid scroll-mt-20 gap-4 border-b border-border py-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)];
+  }
+
+  .note-group-aside {
+    @apply space-y-2 self-start md:sticky md:top-24;
+  }
+
+  .note-list {
+    @apply flex flex-col divide-y divide-border;
+  }
+
+  /* Row link: title plus summary. Hover and keyboard focus get the same cue,
+     a primary rule on the left and the title in the foreground colour; the
+     hover half is gated like .content-entry so a tap does not stick. */
+  /* The hover and focus cue is the shared .entry-tick line on the <li>. */
+  .note-row {
+    @apply -mx-3 flex flex-col gap-1 px-3 py-4 text-foreground no-underline;
+  }
+
+  .note-row-title {
+    @apply text-base font-semibold leading-snug tracking-tight sm:text-lg;
+  }
+
+  .note-takeaways {
+    @apply space-y-3 rounded-xl border border-border bg-accent/35 p-5 sm:p-6;
+  }
+
+  .note-details {
+    @apply rounded-xl border border-border p-5 sm:p-6;
   }
 
   .skill-category-list {
@@ -592,6 +731,7 @@
   select,
   .surface-panel,
   .tag-pill,
+  .tech-mark,
   .skip-link,
   .prose-content pre,
   .prose-content blockquote,
@@ -615,6 +755,15 @@
   .content-entry:hover {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+
+@keyframes stack-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 

@@ -1,0 +1,42 @@
+---
+title: "I do not block AI crawlers in robots.txt"
+slug: robots-txt-open-to-ai-crawlers
+translationKey: robots-ai-crawlers
+category: web
+date: 2026-12-08
+summary: There is one rule, for every crawler. GPTBot, ClaudeBot and PerplexityBot fall under it and are left free on purpose.
+takeaways:
+  - "For this site, being quotable in an answer engine is worth more than the pages blocking the bots would protect."
+  - "No per bot Disallow; the single rule opens / and closes /api/."
+  - "The decision is not permanent: it gets reopened the day the trade changes, and the reason is written in the code."
+terms:
+  - term: robots.txt
+    definition: "The file at the site root that tells crawlers which paths they may visit. A request, not an access control."
+  - term: GEO
+    definition: "Generative Engine Optimization. Work aimed at content being found and cited as a source in AI answers."
+  - term: User-agent
+    definition: "The line in robots.txt that says which crawler a rule applies to; * means all of them."
+sources:
+  - title: "Google Search Central: Introduction to robots.txt"
+    url: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+---
+
+Over the past year a lot of `robots.txt` files grew longer: separate `Disallow` lines for GPTBot, ClaudeBot, PerplexityBot and the like. This site has no such line, and that is not an oversight.
+
+## What the file says
+
+`src/app/robots.ts` produces a single rule: `/` open and `/api/` closed for every crawler. Below it sit the sitemap address and the canonical host. The AI crawlers fall under the `*` rule and can crawl the site like any other crawler.
+
+`/api/` is closed because there is no page to read there: the contact form, the health check and the CSP report collector. Those are endpoints that make no sense in a search result.
+
+## Why I leave it open
+
+This is a GEO decision. When someone asks an AI assistant "how do I run Next.js in Docker without root", an answer that quotes [the post on this site](/en/blog/nextjs-docker-multi-stage-non-root) is worth more than anything I would protect by blocking that crawler. There is also nothing on the site to hide from a model: every page here is already open to a search index. Trying to keep text that a search engine can read away from a model gains me nothing.
+
+The same thinking runs through the structured data. The JSON-LD on the pages ties the author and the publisher of every article to the same `Person` node. The `FAQPage` on the services page stays even though Google no longer shows a rich result for it, because answer engines and assistants that read the graph directly still use it.
+
+## When it changes
+
+The comment in the code says so plainly: the decision gets reopened the day the trade changes. For example, if a crawler starts coming often enough to strain the server, or if the site ever carries content that should stay open to people only. Until then I add no bot specific `Disallow`.
+
+One more point: `robots.txt` is a request, not an access control. It does not stop a crawler that ignores the rule. If something really needed protecting, this file would not be the place for it.

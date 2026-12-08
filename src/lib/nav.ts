@@ -4,6 +4,7 @@ export const navItems = [
   { href: "/services", key: "nav.services" },
   { href: "/projects", key: "nav.projects" },
   { href: "/blog", key: "nav.blog" },
+  { href: "/notes", key: "nav.notes" },
   { href: "/contact", key: "nav.contact" },
 ] as const;
 
