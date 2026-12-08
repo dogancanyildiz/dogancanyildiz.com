@@ -14,6 +14,7 @@ import type { ContentKind, Locale } from "@/lib/content";
 const SECTION: Record<ContentKind, string> = {
   post: "/blog",
   project: "/projects",
+  note: "/notes",
 };
 
 /** Static internal pathnames that resolve to a real page in every locale. */
@@ -22,6 +23,7 @@ const STATIC_PAGES = [
   "/about",
   "/projects",
   "/blog",
+  "/notes",
   "/contact",
   "/services",
   "/privacy",

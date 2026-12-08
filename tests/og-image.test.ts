@@ -209,6 +209,12 @@ describe("per page opengraph images", () => {
       load: () => import("@/app/[lang]/projects/[slug]/opengraph-image"),
       slugs: async () => (await import("@/lib/content")).getProjectSlugs("tr"),
     },
+    {
+      section: "notes",
+      file: "src/app/[lang]/notes/[slug]/opengraph-image.tsx",
+      load: () => import("@/app/[lang]/notes/[slug]/opengraph-image"),
+      slugs: async () => (await import("@/lib/content")).getNoteSlugs("tr"),
+    },
   ] as const;
 
   it.each(ROUTES)(
@@ -273,7 +279,7 @@ describe("per page opengraph images", () => {
       expect(source).toContain(`$ cat ${section}/`);
       // The optional chain was what let an unknown slug through with an empty
       // title band instead of a 404.
-      expect(source).not.toMatch(/title=\{(post|project)\?\./);
+      expect(source).not.toMatch(/title=\{(post|project|note)\?\./);
     }
   );
 });

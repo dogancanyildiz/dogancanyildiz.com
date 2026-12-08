@@ -1,0 +1,40 @@
+---
+title: "I measure a strict CSP in report-only mode first"
+slug: csp-report-only-measurement-window
+translationKey: csp-report-only-window
+category: security
+date: 2026-12-08
+summary: The enforced policy keeps 'unsafe-inline'. I see what a policy without it would cost in a bounded measurement window that one build variable opens.
+takeaways:
+  - "'unsafe-inline' stays to protect static prerendering, not out of laziness; the reason is written in the code and in the docs."
+  - "The report-only header is not permanent: one deploy goes out with CSP_REPORT_ONLY=1, and the variable is removed when the measurement is done."
+  - "The collector's budget grows with the measurement mode; otherwise the measurement would drop its own reports exactly when most of them arrive."
+terms:
+  - term: CSP
+    definition: "Content Security Policy. A header that tells the browser which sources a page may load scripts, styles and images from."
+  - term: Report-only
+    definition: "A header that reports violations without enforcing the policy: Content-Security-Policy-Report-Only."
+  - term: Nonce
+    definition: "A random value minted anew on every request. A narrower way than 'unsafe-inline' to allow inline scripts, but it needs per request rendering."
+sources:
+  - title: "MDN: Content-Security-Policy-Report-Only"
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy-Report-Only
+---
+
+The CSP this site enforces keeps `'unsafe-inline'` in `script-src`. Anyone scanning security headers would count that as a gap at first sight, and so would I. It is not an oversight but a trade, and I built a separate path to measure what the trade costs.
+
+## Why 'unsafe-inline' stays
+
+The App Router streams its RSC payload into the page through inline script tags. The only supported way to allow those without `'unsafe-inline'` is a per request nonce. The nonce has to be minted in `src/proxy.ts`, and that pushes every route out of static prerendering into dynamic rendering. Every page here except `/api/*` is generated at build time, and that is the property I keep. The reason is written in a comment in `next.config.ts` and in the security doc, so that whoever tries to "fix" the line one day can see what it would break.
+
+## How the measurement works
+
+When the build runs with `CSP_REPORT_ONLY=1`, a second header goes out next to the enforced policy: `Content-Security-Policy-Report-Only`. Both `'unsafe-inline'` values are missing from it. The browser does not block anything; it only tells `/api/csp-report` what would break if the strict policy were enforced. Reports are collected through both `report-to` and `report-uri`, because Firefox and Safari still rely on the older one.
+
+## Why it is not permanent
+
+Under the strict policy a prerendered page produces one violation per inline script and per inline style. That is roughly twenty POSTs and twenty log lines per page view. There is no point in charging every visitor that forever when a short window is enough to read the result. Left on permanently it would also be incomplete: the collector's per client budget runs out after a couple of page views.
+
+So the collector's limits move with the mode. Normally it accepts 30 reports per client per minute; during the measurement window that goes up to 600. The number of reports logged from a single request grows the same way, otherwise a page view that the browser delivers as one batch would be cut short exactly while the measurement runs. A body over 64 KB gets a 413 in both modes.
+
+When the window closes I remove the variable, and the header disappears with the next deploy.

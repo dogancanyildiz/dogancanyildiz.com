@@ -1,0 +1,40 @@
+---
+title: "next/image'de remotePatterns açmıyorum"
+slug: next-image-remotepatterns-kapali
+translationKey: next-image-remote-patterns
+category: security
+date: 2026-12-08
+summary: Görsel optimizasyonu yalnız yerel dosyalarla çalışıyor. Harici host listesi boş kaldıkça Ağustos 2026'daki AVIF açığının istismar yolu da kapalı kalıyor.
+takeaways:
+  - "remotePatterns boş kaldıkça next/image yalnız depodaki dosyaları işliyor; saldırganın seçtiği bir görsel decode aşamasına ulaşamıyor."
+  - "AVIF'i çıktı biçimi olarak açmak ile AVIF girdiyi kabul etmek ayrı şeyler; ben yalnız ilkini yaptım."
+  - "Harici bir host eklemek tek satırlık değişiklik ama ayrı bir güvenlik incelemesi ister."
+terms:
+  - term: remotePatterns
+    definition: "next.config.ts'te next/image'in hangi harici adreslerden görsel çekip işleyebileceğini belirleyen izin listesi."
+  - term: libheif
+    definition: "HEIF ve AVIF görsellerini çözen kütüphane. sharp, AVIF işlerken bunu kullanıyor."
+  - term: AVIF
+    definition: "AV1 tabanlı görsel biçimi. Aynı kalitede WebP'den genelde daha küçük dosya üretiyor."
+sources:
+  - title: "Next.js belgeleri: Image bileşeni, remotePatterns"
+    url: https://nextjs.org/docs/app/api-reference/components/image#remotepatterns
+---
+
+Ağustos 2026'da `next/image` üzerinden kimlik doğrulaması gerektirmeyen bir uzaktan kod çalıştırma açığı çıktı. Zincir şöyleydi: saldırganın kontrol ettiği bir görsel sharp'a, oradan da libheif'in AVIF decode aşamasına ulaşıyordu. Depoyu o sırada 16.1.6'dan 16.3.3'e çıkardım; açık bu yamayla kapandı. Asıl kararı ise yamanın yanına yazdım: `remotePatterns` tanımlamıyorum.
+
+## Neden bu kadar önemli
+
+`next/image` iki türlü görsel işleyebiliyor: depodaki yerel dosyalar ve izin listesindeki harici adresler. İzin listesi boşsa optimizer'a girebilecek her görseli ben koymuş oluyorum. Saldırganın seçtiği bir dosyanın decode aşamasına ulaşması için önce o listeye bir host girmesi gerekiyor. Yani bu tek ayar, açığın istismar yolunu yapısal olarak kapatıyor; bir sonraki benzer açıkta da aynı şekilde çalışacak.
+
+Bu sitede her görsel zaten yerel: proje kapakları velite ile derleniyor, profil fotoğrafı `public/` altında. Harici görsele bir ihtiyacım yok, dolayısıyla bu kararın bana bir bedeli de yok.
+
+## AVIF'i yine de açtım
+
+Yakın zamanda `next.config.ts`'e bir `images` bloğu ekledim ve `formats` listesine `image/avif`'i koydum. İlk bakışta çelişkili görünüyor ama değil. Bu ayar yalnız çıktı biçimini belirliyor: optimizer yerel bir PNG'yi okuyup ziyaretçiye AVIF olarak kodluyor. Girdi tarafı değişmedi; dışarıdan bir dosya hâlâ içeri giremiyor. Yapılandırmadaki yorum satırı da bunu söylüyor, çünkü altı ay sonra bu bloğa bakan birinin (büyük olasılıkla benim) iki ayarı karıştırmaması gerekiyor.
+
+## Kendi sunucunda barındırmanın payı
+
+Yönetilen bir platformda böyle bir açık çıktığında platform, yamayı almamış müşterileri için kenarda bir koruma kuralı devreye alabiliyor. Coolify ile kendi sunucumda çalışan bir kutuya kimse böyle bir şey göndermiyor. Bu yüzden iki şeye dayanıyorum: Dependabot ile düzenli yama ve saldırı yüzeyini baştan küçük tutan böyle kararlar.
+
+Güvenlik dokümanında bunu bir tetikleyici olarak da yazdım: `remotePatterns` ekleyen bir PR, inceleme sırasında özel dikkat istiyor. Bir gün harici bir görsel kaynağına gerçekten ihtiyacım olursa önce o host'un neden güvenilir olduğunu yazacağım, ardından ayarı açacağım.

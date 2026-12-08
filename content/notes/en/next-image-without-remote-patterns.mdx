@@ -1,0 +1,40 @@
+---
+title: "I keep remotePatterns closed in next/image"
+slug: next-image-without-remote-patterns
+translationKey: next-image-remote-patterns
+category: security
+date: 2026-12-08
+summary: Image optimization only works on local files. As long as the external host list stays empty, the exploit path of the August 2026 AVIF flaw stays closed too.
+takeaways:
+  - "With remotePatterns empty, next/image only processes files from the repository; an image an attacker picks never reaches the decoder."
+  - "Serving AVIF as an output format and accepting AVIF as input are two different things; I only did the first."
+  - "Adding an external host is a one line change, and it still needs its own security review."
+terms:
+  - term: remotePatterns
+    definition: "The allowlist in next.config.ts that decides which external addresses next/image may fetch and process images from."
+  - term: libheif
+    definition: "The library that decodes HEIF and AVIF images. sharp uses it when it handles AVIF."
+  - term: AVIF
+    definition: "An image format based on AV1. At the same quality it usually produces smaller files than WebP."
+sources:
+  - title: "Next.js docs: Image component, remotePatterns"
+    url: https://nextjs.org/docs/app/api-reference/components/image#remotepatterns
+---
+
+In August 2026 an unauthenticated remote code execution flaw turned up in `next/image`. The chain went like this: an image the attacker controlled reached sharp, and from there the AVIF decode step in libheif. I moved the repository from 16.1.6 to 16.3.3 at the time, and that patch closed it. The real decision went in next to the patch: I do not define `remotePatterns`.
+
+## Why that one setting matters
+
+`next/image` can process two kinds of images: local files in the repository and external addresses on an allowlist. With the allowlist empty, every image that can enter the optimizer is one I put there. For a file the attacker chose to reach the decoder, a host would first have to be added to that list. So this single setting closes the exploit path by construction, and it will do the same for the next flaw of this kind.
+
+Every image on this site is local already: project covers are compiled by velite and the profile photo sits under `public/`. I have no need for external images, so the decision costs me nothing.
+
+## I still turned AVIF on
+
+I recently added an `images` block to `next.config.ts` and put `image/avif` in its `formats` list. That looks like a contradiction and is not one. The setting only decides the output format: the optimizer reads a local PNG and encodes it as AVIF for the visitor. The input side did not change; a file from outside still cannot get in. The comment in the config says exactly that, because whoever reads that block six months from now (most likely me) must not confuse the two settings.
+
+## The self-hosting part of it
+
+When a flaw like this lands on a managed platform, the platform can switch on an edge mitigation for customers who have not patched yet. Nobody sends anything like that to a box I run myself with Coolify. So I rely on two things: regular patching through Dependabot, and decisions like this one that keep the attack surface small from the start.
+
+The security doc also lists this as a tripwire: a pull request that adds `remotePatterns` needs extra attention in review. If I ever really need an external image source, I will first write down why that host is trustworthy, and only then open the setting.

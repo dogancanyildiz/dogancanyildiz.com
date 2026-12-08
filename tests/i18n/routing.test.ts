@@ -45,6 +45,18 @@ describe("i18n routing", () => {
       tr: "/projeler/[slug]",
       en: "/projects/[slug]",
     });
+    expect(routing.pathnames["/notes"]).toEqual({
+      tr: "/notlar",
+      en: "/notes",
+    });
+    expect(routing.pathnames["/notes/[slug]"]).toEqual({
+      tr: "/notlar/[slug]",
+      en: "/notes/[slug]",
+    });
+    expect(routing.pathnames["/notes/[slug]/opengraph-image/[id]"]).toEqual({
+      tr: "/notlar/[slug]/opengraph-image/[id]",
+      en: "/notes/[slug]/opengraph-image/[id]",
+    });
   });
 
   it("maps the per page opengraph routes as well", () => {

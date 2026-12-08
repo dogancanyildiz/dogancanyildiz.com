@@ -12,8 +12,20 @@ Hiçbiri ayrı veritabanı veya CMS gerektirmiyor.
 
 Proje ve blog içeriği git tabanlı MDX dosyalarından build-time'da Velite ile
 derleniyor (exact pin `0.4.0`, `^` yok). Klasör düzeni
-`content/{projects,blog}/{en,tr}/<slug>.mdx`; `locale` ayrı bir frontmatter
-alanı değil, dosya yolundan türetiliyor.
+`content/{projects,blog,notes}/{en,tr}/<slug>.mdx`; `locale` ayrı bir
+frontmatter alanı değil, dosya yolundan türetiliyor.
+
+**Notlar koleksiyonu (2026-12-08).** `notes` tek bir teknik karara odaklı kısa
+içerik için: `title`, `slug`, `translationKey`, `summary`, `category`
+(`src/lib/note-categories.ts`'teki sabit liste, etiketleri
+`notes.categories` mesajlarında), `date`, isteğe bağlı `updated`, en az bir
+madde `takeaways` ("Aklında kalsın" kutusu), isteğe bağlı `terms`
+(`{term, definition}`) ve `sources` (`{title, url}`, yalnız `https://`),
+`draft`. `legacySlugs` yok; `prepare` notlarda yalnız `(locale, slug)` ve
+`(locale, translationKey)` benzersizliğini denetliyor. Rotalar `/notlar` ve
+`/en/notes`; detay sayfası `TechArticle` JSON-LD'si yayınlıyor, `citation`
+alanı `sources` listesinin kendisi. Notlar RSS akışına girmiyor: akış yazılar
+için, notlar sitemap ve liste sayfasıyla keşfediliyor.
 
 **Neden Velite.** Next.js'in Turbopack derleyicisinde `@next/mdx`'e
 remark/rehype eklentileri yalnızca string paket adı ve serializable option ile
