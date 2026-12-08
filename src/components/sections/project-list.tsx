@@ -16,6 +16,14 @@ import { skillIconFor, techAbbr } from "@/lib/tech-icons";
 const MARK_LIMIT = 5;
 
 /**
+ * Cover slot: full width above the card below lg (first in the grid, spanning
+ * both columns), the 19rem right column from lg up. Shared by the image and the
+ * text cover so a project without a screenshot keeps the same footprint.
+ */
+const COVER_SLOT_CLASS =
+  "order-first col-span-full mb-4 aspect-[16/10] md:aspect-[2/1] lg:order-none lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:mb-0 lg:aspect-[16/10] lg:self-start";
+
+/**
  * The pill typography alone is about 19px tall. min-h-6 lifts these badge links
  * to the 24x24 CSS px floor WCAG 2.2 SC 2.5.8 asks for without stretching them
  * to the 44px .tap-target used for standalone controls.
@@ -51,7 +59,7 @@ export async function ProjectList({
       {projects.map((project, index) => (
         <li
           key={project.slug}
-          className="content-entry entry-tick group lg:grid-cols-[3.5rem_minmax(0,1fr)_7rem]"
+          className="content-entry entry-tick group lg:grid-cols-[3.5rem_minmax(0,1fr)_19rem]"
         >
           <ContentEntryIndex index={index} />
 
@@ -153,20 +161,23 @@ export async function ProjectList({
           </ContentEntryBody>
 
           {project.cover ? (
-            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-lg border border-border/70 lg:block">
+            <div
+              className={`relative overflow-hidden rounded-lg border border-border/70 ${COVER_SLOT_CLASS}`}
+            >
               <Image
                 src={project.cover.src}
                 alt=""
                 fill
-                sizes="112px"
-                className="object-cover"
+                sizes="(min-width: 1024px) 304px, (min-width: 640px) 688px, 100vw"
+                quality={75}
+                className="object-cover object-top"
                 placeholder={project.cover.blurDataURL ? "blur" : undefined}
                 blurDataURL={project.cover.blurDataURL}
               />
             </div>
           ) : (
             <div
-              className="project-text-cover hidden lg:flex"
+              className={`project-text-cover flex ${COVER_SLOT_CLASS}`}
               aria-hidden="true"
             >
               <span className="project-text-cover-title">{project.title}</span>
