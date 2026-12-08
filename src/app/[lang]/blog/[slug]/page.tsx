@@ -11,6 +11,7 @@ import { mdxComponents } from "@/components/content/mdx-components";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { PageSection } from "@/components/layout/page-section";
+import { PostTagLinks } from "@/components/sections/post-tag-links";
 import { ShareCard } from "@/components/sections/share-card";
 import { routing } from "@/i18n/routing";
 import {
@@ -99,17 +100,7 @@ export default async function PostPage({ params }: PostPageProps) {
         </p>
         <h1 className="page-title">{post.title}</h1>
         <p className="section-copy">{post.summary}</p>
-        {post.tags.length > 0 ? (
-          <ul className="flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <li key={tag}>
-                <span className="tag-pill normal-case tracking-normal">
-                  {tag}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <PostTagLinks tags={post.tags} />
       </header>
 
       <div className="prose-content">

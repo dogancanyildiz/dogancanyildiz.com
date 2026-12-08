@@ -80,9 +80,14 @@ export async function Footer() {
             <p>{t("footer.selfHosted")}</p>
             {buildDate || buildSha ? (
               <p>
-                {buildDate
-                  ? t("footer.lastUpdated", { date: buildDate })
-                  : null}
+                {buildDate ? (
+                  <Link
+                    href="/changelog"
+                    className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    {t("footer.lastUpdated", { date: buildDate })}
+                  </Link>
+                ) : null}
                 {buildDate && buildSha ? (
                   <span aria-hidden="true"> · </span>
                 ) : null}
@@ -92,8 +97,8 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* Phone: pages and profiles side by side (seven and eight rows,
-            about even), contact on its own full width row so the email
+        {/* Phone: pages and profiles side by side (ten and eight rows),
+            contact on its own full width row so the email
             never breaks mid-word in a half column. From sm up the three
             columns sit in reading order: pages, contact, profiles. */}
         <div className="grid min-w-0 grid-cols-2 gap-8 sm:grid-cols-3">
@@ -110,6 +115,16 @@ export async function Footer() {
               <li>
                 <Link href="/privacy" className={footerTextLinkClass}>
                   {t("footer.privacy")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/changelog" className={footerTextLinkClass}>
+                  {t("footer.changelog")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/setup" className={footerTextLinkClass}>
+                  {t("footer.setup")}
                 </Link>
               </li>
             </ul>

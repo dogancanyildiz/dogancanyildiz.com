@@ -5,6 +5,7 @@ import {
   ContentEntryBody,
   ContentEntryIndex,
 } from "@/components/ui/content-entry";
+import { PostTagLinks } from "@/components/sections/post-tag-links";
 import type { PostCardData } from "@/lib/content";
 
 interface PostListProps {
@@ -65,17 +66,7 @@ export async function PostList({ posts, headingLevel = "h2" }: PostListProps) {
               {post.summary}
             </p>
 
-            {post.tags.length > 0 ? (
-              <ul className="flex flex-wrap gap-2 pt-1">
-                {post.tags.map((tag) => (
-                  <li key={tag}>
-                    <span className="tag-pill normal-case tracking-normal">
-                      {tag}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <PostTagLinks tags={post.tags} className="pt-1" />
           </ContentEntryBody>
         </li>
       ))}

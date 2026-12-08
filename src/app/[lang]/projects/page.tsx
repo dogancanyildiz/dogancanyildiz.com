@@ -8,7 +8,11 @@ import { PageHeader } from "@/components/ui/page-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { routing } from "@/i18n/routing";
-import { getProjects, toProjectCardData } from "@/lib/content";
+import {
+  getProjects,
+  groupProjectsByYear,
+  toProjectCardData,
+} from "@/lib/content";
 import { buildTechStack } from "@/lib/tech-stack";
 import { absoluteUrl, contentUrl } from "@/lib/seo/alternates";
 import { buildCollectionPage } from "@/lib/seo/jsonld";
@@ -48,17 +52,62 @@ export default async function ProjectsPage({
   const t = await getTranslations({ locale, namespace: "projects" });
   const projects = getProjects(locale).map(toProjectCardData);
   const stack = buildTechStack(projects);
+  const years = groupProjectsByYear(projects);
 
-  // Same order and titles the cards below render, each linking to its project.
+  // Same order and titles the cards below render (year by year, list order
+  // inside a year), each linking to its project.
   const collection = buildCollectionPage(locale, {
     name: t("title"),
     description: t("description"),
     url: absoluteUrl(locale, "/projects"),
-    items: projects.map((project) => ({
-      name: project.title,
-      url: contentUrl(locale, "project", project.slug),
-    })),
+    items: years.flatMap((group) =>
+      group.projects.map((project) => ({
+        name: project.title,
+        url: contentUrl(locale, "project", project.slug),
+      }))
+    ),
   });
+
+  // Year bands in the notes page layout: the year sticks beside its cards
+  // from md up, below md it is a plain heading. The row numbers keep running
+  // across bands.
+  const list = (
+    <div className="border-t border-border">
+      {years.map((group, groupIndex) => {
+        const startIndex = years
+          .slice(0, groupIndex)
+          .reduce((count, earlier) => count + earlier.projects.length, 0);
+        const id = `y${group.year}`;
+        return (
+          <section
+            key={group.year}
+            id={id}
+            aria-labelledby={`${id}-heading`}
+            className="narrow-group"
+          >
+            <div className="note-group-aside">
+              <h2
+                id={`${id}-heading`}
+                className="font-mono text-lg font-semibold tracking-tight"
+              >
+                <a href={`#${id}`} className="no-underline">
+                  {group.year}
+                </a>
+              </h2>
+              <p className="meta-label">
+                {t("yearCount", { count: group.projects.length })}
+              </p>
+            </div>
+            <ProjectList
+              projects={group.projects}
+              headingLevel="h3"
+              startIndex={startIndex}
+            />
+          </section>
+        );
+      })}
+    </div>
+  );
 
   return (
     <PageSection>
@@ -67,7 +116,7 @@ export default async function ProjectsPage({
       <PageHeader as="h1" title={t("title")} description={t("description")} />
       {projects.length > 0 ? (
         <ProjectsViews
-          list={<ProjectList projects={projects} />}
+          list={list}
           stack={stack}
           labels={{
             group: t("view.label"),

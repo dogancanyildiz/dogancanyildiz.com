@@ -10,6 +10,22 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-08
+
+### Fixes
+
+- `e654100` **projects**: mobilde tech stack kartı grubun altında açılır (#176)
+
+### Other
+
+- `0dfd404` **deps-dev**: bump terser from 5.51.2 to 5.51.4 (#165)
+- `7596d66` **deps**: bump the actions group with 3 updates (#160)
+- `dd5bf04` **deps-dev**: bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#162)
+- `e82caeb` **deps**: bump the npm-minor-patch group across 1 directory with 10 updates (#173)
+- `aca4451` **release**: sync version v0.16.0 (#175)
+
+**Tam değişiklik listesi**: [v0.16.0...v0.16.1](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...v0.16.1)
+
 ## [0.16.0] - 2026-12-08
 
 ### Features
@@ -387,7 +403,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...v0.15.0
 [0.14.2]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.1...v0.14.2
