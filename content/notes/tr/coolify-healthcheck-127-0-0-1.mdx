@@ -1,0 +1,42 @@
+---
+title: "Coolify sağlık kontrolünde localhost değil 127.0.0.1"
+slug: coolify-healthcheck-127-0-0-1
+translationKey: coolify-healthcheck-127-0-0-1
+category: devops
+date: 2026-12-08
+summary: Uygulama "Ready" diyordu, Coolify ise konteyneri sağlıksız sayıp yayını iptal ediyordu. Sorun Alpine'da localhost'un önce IPv6'ya çözülmesiydi.
+takeaways:
+  - "Coolify arayüzünde sağlık kontrolü açıksa Dockerfile'daki HEALTHCHECK eziliyor; tersi değil."
+  - "Alpine'da localhost önce ::1'e çözülüyor, Next standalone ise yalnız 0.0.0.0'ı dinliyor. Adresi 127.0.0.1 olarak yazmak yetiyor."
+  - "Konteynerin kendi sağlık kontrolü curl ya da wget'e değil, imajda zaten olan node'un fetch'ine dayanıyor."
+terms:
+  - term: Healthcheck
+    definition: "Konteynerin içinde belli aralıklarla çalışan ve uygulamanın yanıt verip vermediğini söyleyen komut."
+  - term: Standalone çıktı
+    definition: "Next.js'in output: standalone ayarıyla ürettiği, kendi server.js'i ve yalnız gereken bağımlılıklarıyla gelen klasör."
+  - term: busybox
+    definition: "Alpine imajlarında temel Unix araçlarını tek ikilide toplayan paket; wget'in kısıtlı bir sürümü de buradan geliyor."
+sources:
+  - title: "coollabsio/coolify #7500"
+    url: https://github.com/coollabsio/coolify/issues/7500
+---
+
+Siteyi ilk kez Coolify ile yayına alırken günlükte uygulamanın "Ready" dediğini görüyordum. Coolify ise üç denemeden sonra konteyneri "unhealthy" sayıp yayını iptal ediyordu. Uygulama ayaktaydı, kontrol ona ulaşamıyordu.
+
+## İki ayrı sağlık kontrolü
+
+İlk öğrendiğim şey, ortada iki sağlık kontrolü olduğuydu. Dockerfile'da kendi `HEALTHCHECK` satırım vardı. Coolify arayüzünde sağlık kontrolü açıksa Coolify kendi komutunu konteynerin sağlık kontrolü olarak yazıyor ve Dockerfile'daki satır eziliyor. Tersi değil. Yani benim yazdığım kontrol hiç çalışmıyordu.
+
+Coolify'ın komutu önce `curl`, o yoksa `wget` deniyor. `node:24-alpine` imajında curl yok. Geriye busybox'ın kısıtlı `wget`'i kalıyor.
+
+## Asıl sorun: localhost
+
+busybox `wget` `localhost:3000`'e bağlanmaya çalıştığında "connection refused" alıyordu. Sebep Alpine'ın `localhost`'u önce `::1`'e, yani IPv6 adresine çözmesi. Next.js'in standalone sunucusu ise yalnız `0.0.0.0`'ı, yani IPv4'ü dinliyor. İstek IPv6'dan gidiyor, karşıda dinleyen kimse yok.
+
+Çözüm tek alanlık: Coolify arayüzünde sağlık kontrolünü açık bıraktım ve Host alanına `127.0.0.1` yazdım. İlk başarılı canlı deploy bu ayarla alındı.
+
+## Dockerfile'daki kontrol
+
+Kendi `HEALTHCHECK` satırımı da aynı dersle yazdım. curl ya da wget'e dayanmıyor; imajda zaten olan node'un yerleşik `fetch`'iyle `http://127.0.0.1:<PORT>/api/health` adresini çağırıyor. Böylece imaja sırf sağlık kontrolü için yeni bir paket eklemem gerekmiyor. Konteyner de imajın hazır `node` kullanıcısıyla, root olmadan çalışıyor; standalone çıktı yalnız `.next/standalone`, `.next/static` ve `public` klasörlerini taşıyor.
+
+Yayın hattının tamamını ve nerede tökezlediğimi [Coolify yazısında](/yazilar/coolify-ile-kendi-sunucumda) anlattım; bu not oradaki tek bir pürüzün kısa kaydı.
