@@ -10,6 +10,33 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-08
+
+### Features
+
+- `96a77d6` **projects**: tech stack görünümü ofd düzenine geçer (#168)
+- `88c5615` ofd.works esinli proje kartı, Tech stack görünümü ve Notlar bölümü (#167)
+- `ddb46a1` **seo**: web manifest eklenir, görseller AVIF olarak sunulur (#166)
+
+### Other
+
+- `ab5d839` **projects**: Kenet ve Herdr kapakları yüksek çözünürlüğe çıkar (#163)
+- `950b2fb` **readme**: README kısalır, ekran görüntüleri ve diyagramlarla görselleşir (#158)
+- `fc9432e` **deps**: bump minimatch and typescript-eslint (#157)
+- `04823a3` **deps-dev**: bump cross-spawn from 7.0.6 to 7.1.2 (#156)
+- `b1d3172` **deps-dev**: bump jsdom from 30.1.3 to 31.0.1 (#151)
+- `577a2fd` **deps**: bump the npm-minor-patch group across 1 directory with 15 updates (#154)
+- `03488db` **deps**: bump the actions group across 1 directory with 3 updates (#152)
+- `951ad07` **deps**: bump node from `8a32c8c` to `116b800` (#148)
+- `8ea9357` **projects**: Herdr Agent HQ projesi ikinci sırada eklenir
+- `14fc88e` **projects**: Kenet projesi birinci sırada eklenir (#146)
+- `a3a2fbd` **deps**: bump the npm-minor-patch group across 1 directory with 10 updates (#145)
+- `c1ff4e5` **deps**: bump node from `ebfe2f9` to `8a32c8c` (#142)
+- `6c6001e` **deps**: bump the actions group with 2 updates (#144)
+- `66a614d` **release**: sync version v0.14.2 (#141)
+
+**Tam değişiklik listesi**: [v0.14.2...v0.15.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...v0.15.0)
+
 ## [0.14.2] - 2026-10-27
 
 ### Fixes
@@ -344,7 +371,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.2...v0.15.0
 [0.14.2]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.1...v0.14.2
 [0.14.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.14.0...v0.14.1
 [0.14.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.13.1...v0.14.0
