@@ -530,6 +530,24 @@
     @apply text-base font-semibold leading-snug tracking-tight sm:text-lg;
   }
 
+  /* Changelog and the projects year bands: the .note-group layout with a
+     narrow aside, since a version or a year is a few characters. */
+  .narrow-group {
+    @apply grid scroll-mt-20 gap-4 border-b border-border py-8 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-10;
+  }
+
+  .changelog-list {
+    @apply flex flex-col gap-2.5;
+  }
+
+  .changelog-entry {
+    @apply flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-sm leading-relaxed text-foreground/90;
+  }
+
+  .changelog-entry code {
+    @apply rounded border border-border px-1 font-mono text-[0.85em];
+  }
+
   .note-takeaways {
     @apply space-y-3 rounded-xl border border-border bg-accent/35 p-5 sm:p-6;
   }

@@ -6,6 +6,8 @@ import { CV_PATHS } from "@/lib/site";
 import { routing } from "@/i18n/routing";
 import {
   getNotes,
+  getPostTagLocales,
+  getPostTags,
   getPosts,
   getProjects,
   noteSlugsByKey,
@@ -18,6 +20,7 @@ import {
   contentUrl,
   contentUrlsByKey,
   staticLanguageUrls,
+  tagUrl,
 } from "@/lib/seo/alternates";
 
 const STATIC_PAGES: Array<{
@@ -33,6 +36,8 @@ const STATIC_PAGES: Array<{
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/changelog", priority: 0.3, changeFrequency: "weekly" },
+  { path: "/setup", priority: 0.4, changeFrequency: "monthly" },
 ];
 
 /**
@@ -102,6 +107,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: buildLanguageAlternates(
             contentUrlsByKey("post", postSlugsByKey(post.translationKey))
+          ),
+        },
+      });
+    }
+
+    // Tag pages carry the hreflang pair only when the other locale has a
+    // page for the same tag; the page head reads the same locale list.
+    for (const tag of getPostTags(locale)) {
+      entries.push({
+        url: tagUrl(locale, tag),
+        changeFrequency: "monthly",
+        priority: 0.4,
+        alternates: {
+          languages: buildLanguageAlternates(
+            Object.fromEntries(
+              getPostTagLocales(tag).map((candidate) => [
+                candidate,
+                tagUrl(candidate, tag),
+              ])
+            )
           ),
         },
       });

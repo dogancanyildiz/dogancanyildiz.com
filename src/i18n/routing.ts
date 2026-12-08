@@ -36,6 +36,10 @@ export const pathnames = {
     tr: "/yazilar/[slug]",
     en: "/blog/[slug]",
   },
+  "/blog/tag/[tag]": {
+    tr: "/yazilar/etiket/[tag]",
+    en: "/blog/tag/[tag]",
+  },
   "/blog/[slug]/opengraph-image/[id]": {
     tr: "/yazilar/[slug]/opengraph-image/[id]",
     en: "/blog/[slug]/opengraph-image/[id]",
@@ -63,6 +67,14 @@ export const pathnames = {
   "/privacy": {
     tr: "/gizlilik",
     en: "/privacy",
+  },
+  "/changelog": {
+    tr: "/degisiklikler",
+    en: "/changelog",
+  },
+  "/setup": {
+    tr: "/kurulum",
+    en: "/setup",
   },
   "/coming-soon": "/coming-soon",
   "/updating": "/updating",

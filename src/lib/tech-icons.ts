@@ -1,7 +1,9 @@
 import type { SimpleIcon } from "simple-icons";
 import {
   siBootstrap,
+  siClaude,
   siClickup,
+  siCloudflare,
   siCoolify,
   siCss,
   siDocker,
@@ -9,7 +11,12 @@ import {
   siExpress,
   siGit,
   siGithubactions,
+  siGithubcopilot,
   siGnubash,
+  siMacos,
+  siUmami,
+  siVitest,
+  siZsh,
   siGo,
   siHtml5,
   siIcloud,
@@ -83,6 +90,14 @@ const SKILL_ICONS: Record<string, TechIconData> = {
   Shell: siGnubash,
   "Three.js": siThreedotjs,
   "shadcn/ui": siShadcnui,
+  // Tools of the setup page, not project stack entries.
+  Vitest: siVitest,
+  Cloudflare: siCloudflare,
+  Umami: siUmami,
+  macOS: siMacos,
+  zsh: siZsh,
+  "Claude Code": siClaude,
+  "GitHub Copilot": siGithubcopilot,
 };
 
 export function skillIconFor(label: string): TechIconData | null {

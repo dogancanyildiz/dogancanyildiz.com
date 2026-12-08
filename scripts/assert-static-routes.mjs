@@ -57,6 +57,8 @@ export const LOCALE_PAGES = [
   "/contact",
   "/services",
   "/privacy",
+  "/changelog",
+  "/setup",
   "/coming-soon",
   "/updating",
   "/feed.xml",
@@ -177,6 +179,20 @@ async function main() {
     ])
   );
 
+  // One tag page per tag that has a published post in that locale.
+  const tagsByLocale = Object.fromEntries(
+    locales.map((locale) => [
+      locale,
+      [
+        ...new Set(
+          velitePosts
+            .filter((post) => post.locale === locale && !post.draft)
+            .flatMap((post) => post.tags ?? [])
+        ),
+      ],
+    ])
+  );
+
   const problems = [];
 
   if (missing.length > 0) {
@@ -201,6 +217,16 @@ async function main() {
         `${locale} blog routes do not match content slugs: ` +
           `prerendered=[${[...prerenderedPosts].sort().join(", ")}] ` +
           `expected=[${[...expectedPosts].sort().join(", ")}]`
+      );
+    }
+
+    const prerenderedTags = prerenderedSlugs(locale, "blog/tag");
+    const expectedTags = tagsByLocale[locale];
+    if (!setsEqual(prerenderedTags, expectedTags)) {
+      problems.push(
+        `${locale} blog tag routes do not match post tags: ` +
+          `prerendered=[${[...prerenderedTags].sort().join(", ")}] ` +
+          `expected=[${[...expectedTags].sort().join(", ")}]`
       );
     }
 
@@ -232,6 +258,7 @@ async function main() {
         total +
         projectSlugsByLocale[locale].length +
         postSlugsByLocale[locale].length +
+        tagsByLocale[locale].length +
         noteSlugsByLocale[locale].length,
       0
     );
@@ -241,6 +268,7 @@ async function main() {
       (locale) =>
         `${locale}: ${projectSlugsByLocale[locale].length} projects, ` +
         `${postSlugsByLocale[locale].length} posts, ` +
+        `${tagsByLocale[locale].length} tags, ` +
         `${noteSlugsByLocale[locale].length} notes`
     )
     .join("; ");

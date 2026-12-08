@@ -11,6 +11,7 @@ import {
   feedTitle,
   siteUrl,
   staticLanguageUrls,
+  tagUrl,
 } from "@/lib/seo/alternates";
 import { OG_IMAGE_PATH } from "@/lib/seo/og-image";
 
@@ -28,6 +29,8 @@ export type StaticPathname =
   | "/contact"
   | "/services"
   | "/privacy"
+  | "/changelog"
+  | "/setup"
   | "/coming-soon"
   | "/updating";
 
@@ -44,6 +47,12 @@ export type PageRoute =
       content: ContentKind;
       /** This content's slug per locale; a locale with no translation is absent. */
       slugs: Partial<Record<Locale, string>>;
+    }
+  | {
+      kind: "tag";
+      tag: string;
+      /** Locales with a page for this tag; hreflang lists only these. */
+      locales: Locale[];
     };
 
 /**
@@ -100,6 +109,15 @@ export async function buildPageMetadata(
   if (route.kind === "static") {
     canonical = absoluteUrl(locale, route.path);
     urlsByLocale = staticLanguageUrls(route.path);
+    imageUrl = absoluteUrl(locale, OG_IMAGE_PATH);
+  } else if (route.kind === "tag") {
+    canonical = tagUrl(locale, route.tag);
+    urlsByLocale = Object.fromEntries(
+      route.locales.map((candidate) => [
+        candidate,
+        tagUrl(candidate, route.tag),
+      ])
+    );
     imageUrl = absoluteUrl(locale, OG_IMAGE_PATH);
   } else {
     const slug = route.slugs[locale];

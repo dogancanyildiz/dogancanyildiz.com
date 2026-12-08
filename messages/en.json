@@ -58,7 +58,9 @@
     "rss": "RSS",
     "selfHosted": "Served from a machine I run.",
     "lastUpdated": "Last updated {date}",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "changelog": "Changelog",
+    "setup": "Setup"
   },
   "about": {
     "title": "About",
@@ -103,6 +105,7 @@
     "role": "Role",
     "stack": "Stack",
     "year": "Year",
+    "yearCount": "{count, plural, one {# project} other {# projects}}",
     "outcome": "Outcome",
     "viewLive": "Live site",
     "viewSource": "Source",
@@ -156,7 +159,62 @@
     "title": "Writing",
     "description": "Posts that come out of the systems I set up and the mistakes I run into. I write in Turkish first and translate some of them into English later.",
     "readingTime": "{minutes} min read",
-    "empty": "No posts yet."
+    "empty": "No posts yet.",
+    "tagTitle": "Tag: {tag}",
+    "tagDescription": "Posts tagged {tag}, newest first."
+  },
+  "tags": {
+    "guvenlik": "Security",
+    "security": "Security",
+    "devops": "DevOps",
+    "network": "Networking",
+    "docker": "Docker",
+    "sertifika": "Certification",
+    "certificate": "Certification",
+    "pentest": "Penetration testing",
+    "nextjs": "Next.js",
+    "coolify": "Coolify",
+    "ccna": "CCNA"
+  },
+  "setup": {
+    "title": "Setup",
+    "description": "The software I use to build this site, ship it and get through a working day. Each row says why it is there.",
+    "groups": {
+      "site": "This site",
+      "delivery": "Hosting and delivery",
+      "dev": "Development and AI"
+    },
+    "items": {
+      "nextjs": "The framework under the site. I use the App Router, and most pages are prerendered at build time.",
+      "react": "The whole interface. Most of it runs as server components, so little JavaScript reaches the browser.",
+      "nextIntl": "Two languages: Turkish on the root, English under /en, with page paths that change per language.",
+      "tailwind": "The styling layer. Colours, spacing and both themes come from one token file.",
+      "shadcn": "Where the basic components (buttons, form fields, menus) started before I adapted them to my design.",
+      "velite": "Reads the posts, notes and projects from MDX and validates them against a schema at build time.",
+      "vitest": "Unit and component tests. They run in CI on every pull request.",
+      "coolify": "The panel on my own server that builds the main branch and puts it live.",
+      "docker": "A multi-stage image; the app runs as a non-root user.",
+      "cloudflare": "DNS and the caching layer in front of the server.",
+      "githubActions": "Quality gates, CodeQL scanning, release and tag automation, and IndexNow pings for new pages.",
+      "umami": "Cookieless visit counting on my own server, which is why there is no consent banner.",
+      "macos": "The operating system I work on every day.",
+      "zsh": "My shell; most scripts and commands run here.",
+      "claudeCode": "My main assistant for writing code, reviewing it and multi-step work.",
+      "herdr": "The tool I watch several terminal agents from at once. I wrote a mod for it:",
+      "antigravity": "The agent I hand well specified, mechanical work to.",
+      "copilot": "The agent I use for GitHub side chores and short research."
+    },
+    "herdrProject": "Herdr Agent HQ."
+  },
+  "changelog": {
+    "title": "Changelog",
+    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, left untranslated, mostly in Turkish. Dependency bumps and version syncs are left out.",
+    "features": "New",
+    "fixes": "Fixes",
+    "breaking": "Breaking",
+    "pullRequest": "Pull request",
+    "maintenance": "Only dependency and maintenance updates in this release.",
+    "older": "{count, plural, one {# earlier release} other {# earlier releases}}"
   },
   "notes": {
     "title": "Notes",

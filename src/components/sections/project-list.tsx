@@ -35,6 +35,8 @@ interface ProjectListProps {
   projects: ProjectCardData[];
   /** h2 when the list sits directly under the page h1, h3 under a section h2. */
   headingLevel?: "h2" | "h3";
+  /** Row number of the first card, so year bands keep one running count. */
+  startIndex?: number;
 }
 
 /**
@@ -46,6 +48,7 @@ interface ProjectListProps {
 export async function ProjectList({
   projects,
   headingLevel = "h2",
+  startIndex = 0,
 }: ProjectListProps) {
   const Heading = headingLevel;
   const [t, tA11y] = await Promise.all([
@@ -61,7 +64,7 @@ export async function ProjectList({
           key={project.slug}
           className="content-entry entry-tick group lg:grid-cols-[3.5rem_minmax(0,1fr)_19rem]"
         >
-          <ContentEntryIndex index={index} />
+          <ContentEntryIndex index={startIndex + index} />
 
           <ContentEntryBody>
             <div className="flex flex-wrap items-center gap-2">
