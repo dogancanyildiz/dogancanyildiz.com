@@ -33,7 +33,7 @@ Derleme `CSP_REPORT_ONLY=1` ile alınırsa uygulanan politikanın yanında ikinc
 
 ## Neden kalıcı değil
 
-Sıkı politikada prerender edilmiş bir sayfa, her inline script ve her inline stil için bir ihlal üretiyor. Bu sayfa görüntülemesi başına yaklaşık yirmi POST ve yirmi günlük satırı demek. Bunu her ziyaretçiye sonsuza kadar ödetmenin anlamı yok; sonucu bir saatte okuyabiliyorum. Kalıcı açık kalsa da eksik kalırdı: toplayıcının istemci başına bütçesi birkaç görüntülemede doluyor.
+Sıkı politikada prerender edilmiş bir sayfa, her inline script ve her inline stil için bir ihlal üretiyor. Bu sayfa görüntülemesi başına yaklaşık yirmi POST ve yirmi günlük satırı demek. Bunu her ziyaretçiye sonsuza kadar ödetmenin anlamı yok; sonucu okumak için kısa bir pencere yetiyor. Kalıcı açık kalsa da eksik kalırdı: toplayıcının istemci başına bütçesi birkaç görüntülemede doluyor.
 
 Bu yüzden toplayıcının sınırları modla birlikte değişiyor. Normalde istemci başına dakikada 30 rapor kabul ediyor; ölçüm penceresinde bu 600'e çıkıyor. İstek başına loglanan rapor sayısı da aynı şekilde büyüyor, yoksa tarayıcının tek pakette gönderdiği bir sayfa görüntülemesi tam ölçüm sırasında kırpılırdı. 64 KB üstü gövde her iki modda da 413 alıyor.
 

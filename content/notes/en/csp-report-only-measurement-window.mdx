@@ -33,7 +33,7 @@ When the build runs with `CSP_REPORT_ONLY=1`, a second header goes out next to t
 
 ## Why it is not permanent
 
-Under the strict policy a prerendered page produces one violation per inline script and per inline style. That is roughly twenty POSTs and twenty log lines per page view. There is no point in charging every visitor that forever when I can read the result in an hour. Left on permanently it would also be incomplete: the collector's per client budget runs out after a couple of page views.
+Under the strict policy a prerendered page produces one violation per inline script and per inline style. That is roughly twenty POSTs and twenty log lines per page view. There is no point in charging every visitor that forever when a short window is enough to read the result. Left on permanently it would also be incomplete: the collector's per client budget runs out after a couple of page views.
 
 So the collector's limits move with the mode. Normally it accepts 30 reports per client per minute; during the measurement window that goes up to 600. The number of reports logged from a single request grows the same way, otherwise a page view that the browser delivers as one batch would be cut short exactly while the measurement runs. A body over 64 KB gets a 413 in both modes.
 

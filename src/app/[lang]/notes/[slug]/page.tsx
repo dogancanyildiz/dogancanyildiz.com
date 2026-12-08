@@ -182,7 +182,7 @@ export default async function NotePage({ params }: NotePageProps) {
           </p>
           <Link
             href={{ pathname: "/notes/[slug]", params: { slug: next.slug } }}
-            className="mt-2 inline-block text-lg font-semibold tracking-tight"
+            className="mt-2 inline-block text-lg font-semibold tracking-tight text-foreground underline underline-offset-4 hover:text-primary"
           >
             {next.title}
           </Link>
