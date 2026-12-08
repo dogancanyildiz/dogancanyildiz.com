@@ -205,6 +205,29 @@ describe("TechStackView", () => {
     expect(item.querySelectorAll("a")).toHaveLength(2);
   });
 
+  it("puts the card under its group on a narrow screen, so the pick stays in view", () => {
+    vi.stubGlobal(
+      "matchMedia",
+      (query: string) =>
+        ({
+          matches: query.includes("max-width"),
+          addEventListener() {},
+          removeEventListener() {},
+        }) as unknown as MediaQueryList
+    );
+    try {
+      renderView();
+      fireEvent.click(techButton("React"));
+      const card = screen.getByRole("region", { name: "Using React" });
+      expect(techButton("React").closest("li")!.contains(card)).toBe(false);
+      // Same group box, right after the list of buttons.
+      expect(card.closest("div")!.previousElementSibling?.tagName).toBe("UL");
+      expect(projectTitles()).toEqual(["Alpha", "Beta"]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("leaves an Escape that something else already handled alone", () => {
     renderView();
     fireEvent.click(techButton("React"));
