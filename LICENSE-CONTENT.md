@@ -6,9 +6,9 @@
 Aşağıdakiler MIT kapsamında değildir, tüm hakları saklıdır,
 Copyright (c) 2026 Doğan Can Yıldız:
 
-- Yazılı içerik ve kişisel veriler: `content/` (blog yazıları, proje vaka
-  çalışmaları), `messages/*.json` (site metni), `src/content/` (profil,
-  deneyim, referanslar), `public/cv/`, `public/images/`, `docs/` ve sitede
+- Yazılı içerik ve kişisel veriler: `content/` (blog yazıları, notlar, proje
+  vaka çalışmaları), `messages/*.json` (site metni), `src/content/` (profil,
+  referanslar), `public/cv/`, `public/images/`, `docs/` ve sitede
   kullanılan kişisel ad, fotoğraf ve marka.
 
 Kodu kendi siteni kurmak için kullanabilirsin. Lütfen metinleri, vaka
@@ -26,8 +26,8 @@ Scope of the MIT license in `LICENSE`: the source code of the site
 
 Not covered, all rights reserved, Copyright (c) 2026 Doğan Can Yıldız:
 
-- Written content and personal data: content/ (blog posts, project case
-  studies), messages/*.json (site copy), src/content/ (profile, experience,
+- Written content and personal data: content/ (blog posts, notes, project
+  case studies), messages/*.json (site copy), src/content/ (profile,
   testimonials), public/cv/, public/images/, docs/ and the personal name,
   photo and branding used on the site.
 

@@ -1,51 +1,42 @@
 # dogancanyildiz.com Dokümanları
 
-Durum: Site 2026-09-03'te yayında (v0.5.0) · Güncelleme: 2026-09-03 · Kapsam: dogancanyildiz.com
+Durum: v0.17.0 canlıda · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 
-Bu klasör sitenin mimari kararlarını, panel kurulum checklist'lerini ve
-kapanmamış işleri tutar. Başlangıç noktası
-[00-ozet-ve-karar.md](00-ozet-ve-karar.md).
+Sitenin kararları, panel checklist'leri ve açık işler. Başlangıç noktası
+[00-ozet-ve-karar.md](00-ozet-ve-karar.md). Sürüm geçmişi kökteki
+[`CHANGELOG.md`](../CHANGELOG.md)'de.
 
-Site içeriği (biyografi, projeler, sertifikalar) `.local/content/portfolio-content.md`
-dosyasında durur ve gitignored'dır; kod ve dokümanlar bu dosyaya referans verir,
-kopyalamaz. Sürüm geçmişi kökteki [`CHANGELOG.md`](../CHANGELOG.md)'de.
+İçeriğin tek kaynağı depodur: `content/` (projeler, yazılar, notlar),
+`src/content/profile.ts` (biyografi, deneyim, sertifikalar) ve
+`messages/*.json` (arayüz metinleri).
 
 ## Dosyalar
 
 | Dosya | Konu |
 | --- | --- |
-| [00-ozet-ve-karar.md](00-ozet-ve-karar.md) | Nereden başlandı, bugünkü durum, kararlar tablosu, stack gerekçesi, fazlar, karar geçmişi, kapsam dışı bırakılanlar |
+| [00-ozet-ve-karar.md](00-ozet-ve-karar.md) | Bugünkü durum, ana kararlar, stack, karar geçmişi, kapsam dışı bırakılanlar |
 | [03-tasarim-ui-ux.md](03-tasarim-ui-ux.md) | Terminal Editorial yönü, tipografi, nötr palet, token sözleşmesi, marka paketi, erişilebilirlik |
-| [04-i18n.md](04-i18n.md) | `app/[lang]` + next-intl, TR varsayılan ve yerelleştirilmiş yollar, `translationKey`, 308 tabloları |
-| [05-backend-icerik-ve-servisler.md](05-backend-icerik-ve-servisler.md) | Velite içerik pipeline'ı, contact formu savunması, Mailcow SMTP, Systems paneli, merkezi Umami |
+| [04-i18n.md](04-i18n.md) | `app/[lang]` + next-intl, yol tablosu, `translationKey`, 308 tabloları |
+| [05-backend-icerik-ve-servisler.md](05-backend-icerik-ve-servisler.md) | Velite içerik modeli, contact formu savunması, Mailcow SMTP, Systems paneli, Umami |
 | [06-devops-ve-deploy.md](06-devops-ve-deploy.md) | Dockerfile, CI, Coolify, Cloudflare ve Traefik kararları, env katmanları, dallanma ve sürüm akışı |
 | [07-seo-ve-metadata.md](07-seo-ve-metadata.md) | `generateMetadata`, canonical/hreflang/x-default, sitemap, robots, JSON-LD, OG kartları, RSS |
-| [08-icerik-stratejisi.md](08-icerik-stratejisi.md) | Case study formatı, blog dil politikası, sertifika ve eğitim sunumu, içerik kontrol listesi |
-| [09-guvenlik.md](09-guvenlik.md) | CVE hattı, güvenlik başlıkları ve CSP, env sırları, Cloudflare güven sınırı, bakım otomasyonu |
+| [08-icerik-stratejisi.md](08-icerik-stratejisi.md) | Case study formatı, blog ve not politikası, sertifika sunumu, içerik kontrol listesi |
+| [09-guvenlik.md](09-guvenlik.md) | Güvenlik başlıkları ve CSP, env sırları, Cloudflare güven sınırı, bakım otomasyonu |
 | [11-acik-isler.md](11-acik-isler.md) | Kapanmamış işler: teslimatlar, panel adımları, canlı doğrulamalar, kabul edilmiş teknik borç |
-| [gelistirici-rehberi.md](gelistirici-rehberi.md) | Betikler, ortam değişkenleri, i18n, güvenlik duruşu, dağıtım, sürüm akışı, içerik ekleme (kök README'den taşındı) |
-| [trust-maintenance-checklist.md](trust-maintenance-checklist.md) | Güven sinyallerinin bakım ritmi (linkler, JSON-LD, Search Console) |
+| [gelistirici-rehberi.md](gelistirici-rehberi.md) | Betikler, ortam değişkenleri, dağıtım, sürüm akışı, içerik ekleme |
+| [trust-maintenance-checklist.md](trust-maintenance-checklist.md) | Güven sinyallerinin bakım ritmi |
 | [deploy/](deploy/) | Panel checklist'leri: Coolify, Cloudflare, Traefik/origin, Mailcow SMTP |
-| [runbooks/infrastructure.md](runbooks/infrastructure.md) | Uptime Kuma, merkezi Umami, ortam değişkenleri, bakım ritmi |
-| [plans/README.md](plans/README.md) | Faz planlarının arşiv özeti ve git geçmişindeki tam metinlere erişim |
+| [runbooks/infrastructure.md](runbooks/infrastructure.md) | Uptime Kuma, Umami, ortam değişkenleri, bakım ritmi |
 
-Numaralar dosya kimliği, sıra değil: 01, 02, 10 ve 12 numaralı dokümanlar
-2026-09-03'te 00'a katıldı veya kaldırıldı, kalanların numarası kaynak
-kodundaki referanslarla uyumlu kalsın diye korundu. Kaldırılan dosyaların tam
-metinleri `git show v0.5.0:docs/<dosya>` ile okunur.
+Numaralar dosya kimliğidir, sıra değil; kaynak koddaki referanslar bu adları
+kullandığı için boşluklar (01, 02, 10) doldurulmaz.
 
 ## Nasıl güncellenir
 
-- Bir karar değişirse ilgili dosyanın "Durum" satırı ve
-  `00-ozet-ve-karar.md`'deki kararlar tablosu birlikte güncellenir; yön
-  değiştiren kararlar ayrıca oradaki "Karar geçmişi" tablosuna bir satır
-  ekler.
-- Kapanan bir iş `11-acik-isler.md`'den çıkarılır, ilgili dokümanda tek
-  cümleyle "yapıldı" olarak kaydedilir.
-- Gövde metinleri güncel durumu anlatır. Tarihsel karar metni gövdede
-  tutulmaz, "Karar geçmişi" tablosuna taşınır; ayrıntısı gerekiyorsa git
-  geçmişinden okunur.
-- `npm run verify:docs` bu klasörle deploy checklist'leri arasındaki birkaç
-  yapısal tutarlılığı (domain yönü, locale şeması, deploy adımlarının
-  yayınlanan davranışla uyumu) CI'da denetler; bir dosyayı yeniden
-  adlandırırken `scripts/verify-docs.mjs` de güncellenmeli.
+- Karar değişirse ilgili dosya ve `00-ozet-ve-karar.md`'deki kararlar tablosu
+  birlikte güncellenir; yön değiştiren karar "Karar geçmişi" tablosuna bir
+  satır ekler. Gövde metni yalnızca güncel durumu anlatır.
+- Kapanan iş `11-acik-isler.md`'den silinir.
+- `npm run verify:docs` domain yönü, locale şeması ve deploy checklist'lerinin
+  yayınlanan davranışla uyumunu CI'da denetler; dosya yeniden adlandırılırken
+  `scripts/verify-docs.mjs` de güncellenir.

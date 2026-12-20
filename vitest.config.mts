@@ -54,7 +54,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**"],
       exclude: ["src/**/*.test.ts", "src/**/*.test.tsx"],
-      // Set a little below the measured baseline (see docs/plans/handoffs or
+      // Set a little below the measured baseline (see
       // `npm run test -- --coverage` for the current numbers), so the gate
       // catches a real regression without chasing 100% on files nobody has
       // reached to test yet.

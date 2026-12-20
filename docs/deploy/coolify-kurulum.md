@@ -1,6 +1,6 @@
 # Coolify kurulumu (el ile checklist)
 
-Hedef Coolify sürümü: v4.3.1. Bu adımlar Coolify panelinde el ile yürütülür, repoda otomatikleştirilmez. Kaynak kararlar: `docs/06-devops-ve-deploy.md` bölüm 1, 2, 6 ve 9.
+Hedef Coolify sürümü: v4.3.x (health check davranışı v4.3.14'te doğrulandı). Bu adımlar Coolify panelinde el ile yürütülür, repoda otomatikleştirilmez. Kaynak kararlar: `docs/06-devops-ve-deploy.md` bölüm 1, 2, 6 ve 9.
 
 ## 1. GitHub App kaynağı
 
@@ -39,12 +39,12 @@ Coolify'da her değişkenin yanındaki "Build Variable?" kutusu, o değişkenin 
 | `SMTP_HOST` + `SMTP_PORT` + `SMTP_USER` + `SMTP_PASSWORD` | Hayır (Runtime) | Mailcow submission bilgileri, uygulama parolası (`docs/deploy/mailcow-smtp.md`) | Sır. Build variable image katmanlarına ve build loglarına sızabilir. |
 | `CONTACT_EMAIL` | Hayır (Runtime) | `me@dogancanyildiz.com` | Yalnızca sunucu tarafındaki contact route okuyor. |
 | `FROM_EMAIL` | Hayır (Runtime) | `contact@dogancanyildiz.com` | Aynı gerekçe. Mailcow'da tanımlı, DKIM imzalı adres olmalı, bkz. `docs/deploy/mailcow-smtp.md`. |
-| `TRUST_CF_CONNECTING_IP` | Hayır (Runtime) | Origin kilidi tamamlandı (2026-09-05, Hetzner Cloud Firewall); `false`'tan `true`'ya çekilebilir | Faz 0'ın `trustsCloudflareHeaders()` kapısı. Traefik `forwardedHeaders.trustedIPs` set edilmeden ve origin yalnızca Cloudflare adreslerine kısıtlanmadan `true` yapılırsa rate limit anahtarı istemcinin uydurduğu başlıktan türer ve limit tamamen atlanabilir. Bkz. `docs/deploy/traefik-ve-origin.md` bölüm 2 ve 5. |
+| `TRUST_CF_CONNECTING_IP` | Hayır (Runtime) | Origin kilidi tamamlandı (2026-09-05, Hetzner Cloud Firewall); `false`'tan `true`'ya çekilebilir | `trustsCloudflareHeaders()` kapısı (`src/lib/env.ts`). Traefik `forwardedHeaders.trustedIPs` set edilmeden ve origin yalnızca Cloudflare adreslerine kısıtlanmadan `true` yapılırsa rate limit anahtarı istemcinin uydurduğu başlıktan türer ve limit tamamen atlanabilir. Bkz. `docs/deploy/traefik-ve-origin.md` bölüm 2 ve 5. |
 
 - [ ] Doğrulama: deploy sonrası Coolify build logunda `SMTP_PASSWORD` değeri geçmiyor (Runtime sırlar build'e hiç girmemeli, Build Variable işaretli tek değerler `NEXT_PUBLIC_*` ve `UMAMI_*`).
 - [ ] Doğrulama: canlı sayfanın HTML kaynağında `https://www.dogancanyildiz.com` geçiyor (`NEXT_PUBLIC_SITE_URL` gerçekten gömülmüş).
 - [ ] Doğrulama: `TRUST_CF_CONNECTING_IP` yalnızca origin kilidi (Hetzner Cloud Firewall, `docs/deploy/traefik-ve-origin.md` bölüm 5) tamamlandıktan sonra `true` yapılır. Cloudflare'ın arkasında olmayan bir ortama deploy edilirse `false` kalmalı.
-- [ ] Build değişkenleri `NEXT_PUBLIC_BUILD_SHA` (Coolify `SOURCE_COMMIT`) ve `NEXT_PUBLIC_BUILD_DATE` (deploy zamanı, ISO) set; boşsa Systems paneli "son yayın" alanını gizler ve footer yıl basmaz. Faz 5 değişkenleri (`NEXT_PUBLIC_STATUS_URL`, `UMAMI_SCRIPT_URL` ve `UMAMI_WEBSITE_ID`, üçü de Build) `docs/runbooks/infrastructure.md`'de. `CSP_REPORT_ONLY=1` yalnızca tek bir ölçüm deploy'u için Build değişkeni olarak eklenir ve sonra kaldırılır.
+- [ ] `NEXT_PUBLIC_BUILD_SHA` ve `NEXT_PUBLIC_BUILD_DATE` Coolify'da elle girilmez: boşsa Dockerfile sırasıyla `SOURCE_COMMIT`'e ve build anındaki UTC saate düşer. Diğer Build değişkenleri (`NEXT_PUBLIC_STATUS_URL`, `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID`) `docs/runbooks/infrastructure.md`'de. `CSP_REPORT_ONLY=1` yalnızca tek bir ölçüm deploy'u için Build değişkeni olarak eklenir ve sonra kaldırılır.
 - [ ] Doğrulama: container açılış logunda `SMTP_*`, `CONTACT_EMAIL`, `FROM_EMAIL` için hata satırı yok ve `curl -s https://www.dogancanyildiz.com/api/health` gövdesinde `"status":"ok"` (eksik mail değişkeni `"degraded"` üretir, HTTP yine 200).
 
 ## 5. Auto deploy

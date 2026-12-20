@@ -12,7 +12,7 @@ tanımlı.
 - [ ] Bu kutu için bir **uygulama parolası** üret (hesap parolası env'e girmez).
 - [ ] `dogancanyildiz.com` domain'inin DKIM anahtarı yayında ve SPF kaydı
       Mailcow'u yetkilendiriyor (Mailcow > Configuration > ARC/DKIM keys).
-- [ ] DMARC sertleştirmesi (öneri, E-02): raporlar temizken `p=quarantine; pct=10`,
+- [ ] DMARC sertleştirmesi (öneri): raporlar temizken `p=quarantine; pct=10`,
       sonra `p=reject`.
 
 ## 2. Ağ
@@ -33,7 +33,7 @@ tanımlı.
 | `CONTACT_EMAIL` | `me@dogancanyildiz.com` |
 | `FROM_EMAIL` | `contact@dogancanyildiz.com` |
 
-Beşi de Runtime only; Build işaretlenirse imaj katmanına sızar. Eksik değişken
+Hepsi Runtime only; Build işaretlenirse imaj katmanına sızar. Eksik değişken
 container açılış logunda hata satırı üretir ve `/api/health` `"degraded"` döner.
 
 ## 4. Uçtan uca test
