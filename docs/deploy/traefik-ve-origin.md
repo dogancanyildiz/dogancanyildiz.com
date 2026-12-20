@@ -65,7 +65,7 @@ docker inspect coolify-proxy --format '{{range .Config.Cmd}}{{println .}}{{end}}
 
 Beklenen: yukarıdaki iki satırın karşılığı çıktıda görünür.
 
-- [ ] **Ancak bu doğrulama geçtikten VE bölüm 5'teki origin kısıtı uygulandıktan sonra**: Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `false`'tan `true`'ya çevrilir ve uygulama redeploy edilir. Bu, Faz 0'ın `trustsCloudflareHeaders()` kapısını açar ve contact rate limit anahtarı `CF-Connecting-IP`'den türemeye başlar. Sıra ters çevrilirse (`true` önce, `trustedIPs` veya origin kısıtı sonra) herhangi bir peer uydurma bir başlıkla istek başına yeni kova açabilir ve rate limit tamamen atlanabilir hale gelir; `trustedIPs` yalnızca `X-Forwarded-*` ailesini yönetir, `CF-Connecting-IP`'yi korumaz.
+- [ ] **Ancak bu doğrulama geçtikten VE bölüm 5'teki origin kısıtı uygulandıktan sonra**: Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `false`'tan `true`'ya çevrilir ve uygulama redeploy edilir. Bu, `trustsCloudflareHeaders()` kapısını (`src/lib/env.ts`) açar ve contact rate limit anahtarı `CF-Connecting-IP`'den türemeye başlar. Sıra ters çevrilirse (`true` önce, `trustedIPs` veya origin kısıtı sonra) herhangi bir peer uydurma bir başlıkla istek başına yeni kova açabilir ve rate limit tamamen atlanabilir hale gelir; `trustedIPs` yalnızca `X-Forwarded-*` ailesini yönetir, `CF-Connecting-IP`'yi korumaz.
 - [ ] Doğrulama üç ayrı kanıttan oluşur ve hiçbiri diğerinin yerine geçmez. Cloudflare üzerinden atılan `CF-Connecting-IP` başlıklı bir döngü bu kanıtlardan biri **değildir**: edge, istemcinin gönderdiği başlığı kendi değeriyle ezer, üstelik `docs/deploy/cloudflare-kurulum.md` bölüm 5'teki rate limiting kuralı (10 saniyede 3 istek) dördüncü istekten itibaren zaten `429` döndürür. Böyle bir döngü `trustedIPs` de origin kısıtı da hiç yapılandırılmamışken bile "geçti" verir.
 
 **Kanıt 1, origin kısıtı.** Bölüm 5b'deki `--resolve` testi. Cloudflare'ı baypas ettiği için edge kuralları sonucu etkileyemez; `CF-Connecting-IP`'nin taklit edilemez olduğunun tek dayanağı budur.
@@ -102,8 +102,9 @@ Beklenen: ilk beş istek `400` (geçersiz gövde, limit tüketildi), altıncı `
 ```yaml
 http:
   middlewares:
-    # HSTS. Single source of truth for this header. It is deliberately not
-    # set in Cloudflare and not in next.config.ts headers().
+    # HSTS. Not set in Cloudflare. Until this middleware is attached to the
+    # routers (section 4) next.config.ts headers() sends it; once attached,
+    # remove that entry so a single layer sends the header.
     security-headers:
       headers:
         stsSeconds: 31536000

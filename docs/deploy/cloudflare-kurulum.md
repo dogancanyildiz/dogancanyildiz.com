@@ -6,29 +6,29 @@ Kaynak kararlar: `docs/06-devops-ve-deploy.md` bölüm 8, `docs/09-guvenlik.md` 
 
 **Karar (2026-09-03):** tek zone var, `dogancanyildiz.com`. İkinci alan adı kapsam dışı bırakıldı, hiç kaydedilmedi; bu dokümanda ikinci bir zone ve ona ait Redirect Rule aranmamalı.
 
-`ORIGIN_IPV4` yerine sunucunun statik IPv4 adresi yazılır.
+`<ORIGIN_IPV4>` yerine sunucunun statik IPv4 adresi yazılır.
 
 ### Zone: dogancanyildiz.com (ana domain, origin'e işaret eder)
 
 | Tip | Ad | İçerik | Proxy |
 |---|---|---|---|
-| A | `@` | `ORIGIN_IPV4` | Proxied (turuncu bulut) |
+| A | `@` | `<ORIGIN_IPV4>` | Proxied (turuncu bulut) |
 | CNAME | `www` | `dogancanyildiz.com` | Proxied (turuncu bulut) |
 
 - [ ] Posta DNS kayıtları (MX, DKIM, SPF, DMARC) Mailcow kurulumuna aittir ve proxy'lenmez (gri bulut); 2026-08-31 kararıyla Resend kaldırıldı, gönderim `contact@dogancanyildiz.com` üzerinden Mailcow SMTP ile yapılır, bkz. `docs/deploy/mailcow-smtp.md`.
 - [ ] **Uyarı:** `me@dogancanyildiz.com` alıcı adresini taşıyan MX kayıtlarına dokunulmaz; A/CNAME kayıtlarının eklenmesi mevcut postayı etkilemez.
-- [ ] `dogancanyildiz.com -> www.dogancanyildiz.com` yönlendirmesi (kanonik host www) **2026-09-03'ten beri Coolify'ın dahili "Redirect to www" ayarıyla** yapılıyor (`docs/deploy/coolify-kurulum.md` bölüm 3). Bölüm 3b'deki Redirect Rule isteğe bağlı bir edge katmanı, eklenirse aynı yönde olduğu için çakışmaz.
+- [x] `dogancanyildiz.com -> www.dogancanyildiz.com` yönlendirmesi (kanonik host www) Cloudflare'da 301 ile yapılıyor (2026-12-21 ölçümü: apex `301`, `server: cloudflare`). Coolify'ın "Redirect to www" ayarı (`docs/deploy/coolify-kurulum.md` bölüm 3) aynı yönde yedek katmandır, bkz. bölüm 3b.
 
-- [ ] **CAA kaydı** (2026-08-28 denetimi, yoktu): `CAA 0 issue "letsencrypt.org"`, `CAA 0 issue "pki.goog"`, `CAA 0 iodef "mailto:me@dogancanyildiz.com"`. Origin CA'ya geçilirse `letsencrypt.org` satırı kaldırılabilir.
+- [x] **CAA kaydı** var (2026-12-21 `dig CAA`): letsencrypt.org, pki.goog, digicert.com, comodoca.com, ssl.com için `issue`/`issuewild` ve `iodef`. Origin CA'ya geçilirse liste gözden geçirilir.
 - [ ] Wildcard alt alan kaydı yok ve gerekmiyor: Preview Deployments kapalı (karar 2026-09-03), bkz. `docs/deploy/coolify-kurulum.md` bölüm 5.
 
 ## 2. SSL/TLS
 
 - [ ] SSL/TLS -> Overview -> Encryption mode: **Full (strict)**. Flexible seçilirse Cloudflare ile origin arası düz HTTP'ye düşer.
 - [ ] SSL/TLS -> Edge Certificates -> "Always Use HTTPS": açık. 2026-08-28 denetimi: `http://` istekler 301 almıyordu, ayar kapalıydı. Doğrulama: `curl -sI http://dogancanyildiz.com/ | grep -i -E '^(HTTP|location)'` -> `301` ve `https://` hedef.
-- [ ] SSL/TLS -> Edge Certificates -> "Minimum TLS Version": **1.2** (2026-08-28 denetimi: edge TLS 1.0/1.1 kabul ediyordu). Doğrulama: `curl -sI --tls-max 1.1 https://dogancanyildiz.com/` başarısız olmalı.
-- [ ] Origin sertifikası Traefik'in Let's Encrypt HTTP-01 akışıyla kalır. Cloudflare proxied modda `/.well-known/acme-challenge` yolunu geçirir, "Always Use HTTPS" bu yolu engellemez. **Kesinti notu (2026-08-28):** site her HTTPS yolda 526 (Invalid SSL certificate) veriyor ve origin'de port 80 Traefik router'sız 404 dönüyor; Coolify'da uygulamanın çalıştığı ve Custom Labels'taki router satırları doğrulanmalı, kalıcı çözüm olarak Cloudflare Origin CA sertifikası (15 yıl, yalnızca Cloudflare güvenir) değerlendirilmeli.
-- [ ] HSTS Cloudflare'da **açılmaz**. Şu an uygulama (`next.config.ts`, production) `max-age=31536000; includeSubDomains` gönderiyor; Traefik'teki `security-headers` middleware'i devreye alınınca uygulama satırı kaldırılır ve tek kaynak Traefik olur, bkz. `docs/deploy/traefik-ve-origin.md`. Yayında olan tüm alt alanların (ör. dev, send, Kuma status sayfası hangi alt alandaysa o) TLS sonlandırdığı doğrulanmalı, `includeSubDomains` hepsini bir yıl https'e kilitler.
+- [x] SSL/TLS -> Edge Certificates -> "Minimum TLS Version": **1.2** (2026-12-21: TLS 1.1 el sıkışması reddediliyor). Doğrulama: `curl -sI --tls-max 1.1 https://dogancanyildiz.com/` başarısız olmalı.
+- [ ] Origin sertifikası Traefik'in Let's Encrypt HTTP-01 akışıyla kalır. Cloudflare proxied modda `/.well-known/acme-challenge` yolunu geçirir, "Always Use HTTPS" bu yolu engellemez. HTTPS yollarda 526 (Invalid SSL certificate) görülürse önce Coolify'da uygulamanın çalıştığı ve Custom Labels'taki router satırları kontrol edilir; kalıcı alternatif Cloudflare Origin CA sertifikasıdır (15 yıl, yalnızca Cloudflare güvenir).
+- [ ] HSTS Cloudflare'da **açılmaz**. Uygulama (`next.config.ts`, production) `max-age=31536000; includeSubDomains` gönderiyor, ama 2026-12-21'de canlı başlık `max-age=31536000` (includeSubDomains yok): edge bu değeri eziyor, Cloudflare panelindeki HSTS ayarı kontrol edilmeli (açık iş, `docs/11-acik-isler.md`); Traefik'teki `security-headers` middleware'i henüz bağlı değil, bağlanınca uygulama satırı kaldırılır ve tek kaynak Traefik olur, bkz. `docs/deploy/traefik-ve-origin.md`. Yayında olan tüm alt alanların (ör. dev, send, Kuma status sayfası hangi alt alandaysa o) TLS sonlandırdığı doğrulanmalı, `includeSubDomains` hepsini bir yıl https'e kilitler.
 
 ## 3b. Redirect Rule: `apex to www` (dogancanyildiz.com zone'u)
 

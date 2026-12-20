@@ -1,8 +1,7 @@
 import type { AppLocale } from "@/i18n/routing";
 
 /**
- * Real identity data, sourced from .local/content/portfolio-content.md.
- * Used by structured data today and by the page copy from Faz 4 on.
+ * Real identity data, used by structured data and the page copy.
  */
 export const siteConfig = {
   person: {

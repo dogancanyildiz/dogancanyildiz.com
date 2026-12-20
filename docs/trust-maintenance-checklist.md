@@ -33,8 +33,8 @@ merge kapısı değil); geri kalanı elle.
 
 ## Sahip içeriği (teslim edilince)
 
-- [ ] `public/images/profile.jpg` (veya `.webp`) Hero ve Hakkımda'da görünür;
-      Person şeması `image` kendiliğinden dolar.
+- [x] `public/images/profile.webp` Hero ve Hakkımda'da görünür; Person
+      şeması `image` kendiliğinden dolar.
 - [ ] Proje kapakları `content/images/<slug>-cover.png`, MDX ön maddesinde
       `cover:` ve `coverAlt:`.
 - [ ] Yeni CV aynı yollara gider (`public/cv/dogancanyildiz-cv-tr.pdf`,
@@ -43,7 +43,8 @@ merge kapısı değil); geri kalanı elle.
       ile sunulur, adı sürümlenmez).
 - [ ] `src/content/profile.ts` içinde konuşma kayıtları (`speaking.en` /
       `speaking.tr`).
-- [ ] Referanslar onaylandıktan sonra `src/content/testimonials.ts`.
+- [ ] Referanslar onaylandıktan sonra `src/content/testimonials.ts` (şu an iki
+      dilde de boş).
 - [x] `public/cv/dogancanyildiz-cv-tr.pdf` ve `-en.pdf` (2026-09-08; dosyası
       olan dilin indirme düğmesi görünür).
 

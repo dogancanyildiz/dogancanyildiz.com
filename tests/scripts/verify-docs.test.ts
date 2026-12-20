@@ -36,8 +36,8 @@ describe("scripts/verify-docs.mjs", () => {
     const content = script();
     expect(content).toContain("STALE_LOCALE_SCHEME");
     expect(content).toContain("checkLocaleScheme");
-    // Same exception the domain check reuses: a marked historical note, or
-    // docs/plans/**, is allowed to still describe the old scheme.
+    // Same exception the domain check reuses: a marked historical note is
+    // allowed to still describe the old scheme.
     expect(content).toContain("HISTORICAL_MARKER");
   });
 

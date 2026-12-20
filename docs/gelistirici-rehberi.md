@@ -1,6 +1,6 @@
 # Geliştirici rehberi
 
-Durum: Güncel · Güncelleme: 2026-12-01 · Kapsam: dogancanyildiz.com
+Durum: Güncel · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 
 Kökteki README kısa bir tanıtım; betikler, ortam değişkenleri, i18n, güvenlik,
 dağıtım, sürüm akışı ve içerik ekleme kuralları burada.
@@ -52,10 +52,12 @@ katmanlarına ve derleme loglarına sızdırır.
 
 ## Uluslararasılaştırma
 
-- Türkçe kökte ve Türkçe (`/`, `/hakkimda`, `/iletisim`, `/projeler`,
-  `/projeler/<slug>`, `/yazilar`, `/yazilar/<slug>`), İngilizce `/en` altında
-  (`/en`, `/en/about`, `/en/contact`, `/en/projects/<slug>`, `/en/blog/<slug>`).
-  Bölüm ve detay yolları `src/i18n/routing.ts`'teki `pathnames` haritasında
+- Türkçe kökte (`/`, `/hakkimda`, `/iletisim`, `/projeler`, `/projeler/<slug>`,
+  `/yazilar`, `/yazilar/<slug>`, `/yazilar/etiket/<etiket>`, `/notlar`,
+  `/hizmetler`, `/gizlilik`, `/degisiklikler`, `/kurulum`), İngilizce `/en`
+  altında (`/en`, `/en/about`, `/en/contact`, `/en/projects/<slug>`,
+  `/en/blog/<slug>`, `/en/blog/tag/<tag>`, `/en/notes`, `/en/services`,
+  `/en/privacy`, `/en/changelog`, `/en/setup`). Bölüm ve detay yolları `src/i18n/routing.ts`'teki `pathnames` haritasında
   dil başına ayrı şablon: her çeviri kendi dilindeki slug'ı taşır
   (`translationKey` eşler, `slug` değil).
 - Dil yönlendirmesi `src/i18n/routing.ts`; `src/proxy.ts` uygular. Accept-Language
@@ -133,7 +135,7 @@ katmanlarına ve derleme loglarına sızdırır.
   `src/lib/analytics-events.ts` içinde tek listede: `cv-download`,
   `contact-submit`, `whatsapp-click`, `outbound-click`, `theme-toggle`,
   `locale-switch`. Ne toplandığının okunur anlatımı `/privacy` sayfasında.
-- Açık mı buldun? [SECURITY.md](./SECURITY.md) veya canlı sitedeki
+- Açık mı buldun? [SECURITY.md](../SECURITY.md) veya canlı sitedeki
   `/.well-known/security.txt`.
 
 ## Dağıtım
@@ -196,22 +198,22 @@ Kontrol panelinde, bu depoda olmayan adımlar adım adım checklist:
 ```
 src/app        App Router rotaları, api handler'ları, metadata rotaları
 src/components UI, yerleşim ve bölüm bileşenleri
+src/i18n       Yönlendirme, yerelleştirilmiş yollar, eski yol yönlendirmeleri
 src/lib        Çatıdan bağımsız yardımcılar, her biri birim testli
-content        Proje ve blog MDX dosyaları, dil başına klasör
+content        Proje, blog ve not MDX dosyaları, dil başına klasör
+messages       en.json ve tr.json site metinleri
+scripts        Doğrulama, sürüm, font ve IndexNow betikleri
+tests          Vitest testleri ve fixture'lar
 docs           Mimari kararlar, panel checklist'leri, açık işler
 ```
 
 ## Belgelendirme
 
 Mimari kararlar `docs/` altında; giriş noktası
-[`docs/00-ozet-ve-karar.md`](./docs/00-ozet-ve-karar.md) (bugünkü durum,
-kararlar tablosu, stack gerekçesi, faz özeti ve karar geçmişi). Kapanmamış
-işler ve canlı doğrulamalar
-[`docs/11-acik-isler.md`](./docs/11-acik-isler.md)'de, klasörün tam dizini
-[`docs/README.md`](./docs/README.md)'de. Yürütülmüş faz planları ve devir
-notları 2026-09-03'te arşive alındı; özeti
-[`docs/plans/README.md`](./docs/plans/README.md), tam metinleri git
-geçmişinde.
+[`00-ozet-ve-karar.md`](./00-ozet-ve-karar.md) (bugünkü durum, kararlar
+tablosu, stack gerekçesi ve karar geçmişi). Kapanmamış işler ve canlı
+doğrulamalar [`11-acik-isler.md`](./11-acik-isler.md)'de, klasörün tam dizini
+[`README.md`](./README.md)'de. Eski faz planları git geçmişindedir.
 
 ## Dallama ve sürümler
 
@@ -253,7 +255,7 @@ staging seçeneği dahil tam akış `docs/06-devops-ve-deploy.md`'de.
 
 ## İçerik ekleme
 
-Projeler ve blog yazıları `content/` altında MDX; Velite derleme ve
+Projeler, blog yazıları ve notlar `content/` altında MDX; Velite derleme ve
 geliştirme zamanında `velite.config.ts` şemalarına karşı derler.
 
 - Proje: `content/projects/<locale>/<slug>.mdx`. Zorunlu ön madde:
@@ -269,6 +271,10 @@ geliştirme zamanında `velite.config.ts` şemalarına karşı derler.
   `title`, `slug`, `translationKey`, `date`, `summary`. `tags`, `cover`,
   `coverAlt`, `updated`, `draft` ve `legacySlugs` isteğe bağlı; `updated`
   BlogPosting şemasında `dateModified` ve sitemap `lastmod` olur.
+- Not: `content/notes/<locale>/<slug>.mdx`. Zorunlu ön madde: `title`,
+  `slug`, `translationKey`, `summary`, `category` (`velite.config.ts`'teki
+  `NOTE_CATEGORIES`), `date`, `takeaways` (en az bir madde). `updated`,
+  `terms`, `sources` (yalnızca `https://`) ve `draft` isteğe bağlı.
 - `<locale>` klasör adından türetilir, yalnızca `en` veya `tr`; elde
   `locale` alanı yok.
 - İki dil dosyası AYNI `translationKey` değerini taşımalı; dil değiştirici,

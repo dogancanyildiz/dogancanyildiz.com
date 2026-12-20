@@ -32,9 +32,7 @@ function check(condition, message) {
 // scope. It was never registered, so every zone table, Redirect Rule and
 // checklist step written for it described work that could not be done and a
 // hop that never existed. The name may only appear in a line that marks it as
-// out of scope (the decision records) or in docs/plans/, the archive index for
-// execution records written while .sh was still assumed to be the primary
-// domain, which carries its own historical note.
+// out of scope (the decision records) or as historical.
 // ---------------------------------------------------------------------------
 
 // The two documents the domain checks below anchor on. Renaming either means
@@ -42,7 +40,6 @@ function check(condition, message) {
 const SUMMARY = "docs/00-ozet-ve-karar.md";
 const OPEN_WORK = "docs/11-acik-isler.md";
 
-const HISTORICAL_TREES = ["docs/plans"];
 const HISTORICAL_MARKER = /Karar değişikliği|tarihsel/i;
 const OUT_OF_SCOPE_DOMAIN = /dogancanyildiz\.sh|\bsh to com\b|\.sh -> \.com/;
 const OUT_OF_SCOPE_MARKER = /kapsam dışı/i;
@@ -53,7 +50,6 @@ function markdownFiles(dir) {
   for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
     const path = `${dir}/${entry.name}`;
     if (entry.isDirectory()) {
-      if (HISTORICAL_TREES.includes(path)) continue;
       found.push(...markdownFiles(path));
     } else if (entry.name.endsWith(".md")) {
       found.push(path);
@@ -116,23 +112,6 @@ function checkDomainDirection() {
       `${CLOUDFLARE} does not filter the apex to www rule on the apex host`
     );
   }
-
-  // Guards the exclusion above: if the historical tree ever loses its note
-  // the blanket skip stops being justified. The plans themselves were removed
-  // on 2026-09-03 and live in git history, so docs/plans/README.md is the only
-  // place left that has to carry the note.
-  {
-    const file = "docs/plans/README.md";
-    const doc = readDoc(file);
-    check(
-      /Domain varsayımı notu/.test(doc),
-      `${file} no longer marks its domain assumption as historical`
-    );
-    check(
-      /`\.com`|dogancanyildiz\.com/.test(doc),
-      `${file}'s historical note no longer names dogancanyildiz.com`
-    );
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -141,8 +120,7 @@ function checkDomainDirection() {
 // original English-at-root scheme as the current one, with no marker that
 // the direction reversed, sends a reader to build against a routing table
 // that no longer exists. Same shape as the domain check above: a stale
-// pattern, a historical-marker exception, docs/plans/** excluded (it is a
-// record of what was true when each phase ran, not a living document).
+// pattern with a historical-marker exception.
 // ---------------------------------------------------------------------------
 
 const STALE_LOCALE_SCHEME =

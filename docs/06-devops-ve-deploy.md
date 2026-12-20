@@ -1,247 +1,190 @@
 # DevOps, Docker, Coolify ve Deploy Hattı
 
-Durum: Uygulandı, site 2026-09-03'te canlıda (Faz 1 #3; CI/Docker sertleştirmesi #34; apex yönlendirmesi ve healthcheck düzeltmesi #52) · Karar: 2026-08-27 · Güncelleme: 2026-09-03 · Kapsam: dogancanyildiz.com
+Durum: Uygulandı, canlıda · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 
 ## Kararlar
 
 ### 1. Build yolu: Coolify GitHub App + git tabanlı Dockerfile
 
-Kararı o tarihte tek bir zorunlu koşul belirledi: PR başına önizleme URL'i.
-Coolify'da bu özellik yalnızca GitHub App entegrasyonu ve git tabanlı build ile
-çalışıyor, Deploy Key desteklemiyor. **Güncelleme (2026-09-03):** Preview
-Deployments kapatıldı (tek geliştirici, her PR CI'dan geçiyor), ama GitHub App
-+ Dockerfile build pack seçimi kendi başına da doğru kaldığı için
-değiştirilmedi. Elenen yollar: GHCR image + pull (gelecekteki yükseltme
-kapısı), Nixpacks (üreticisi aktif
-geliştirmediğini ilan etti, halefi beta), docker-compose build pack (Coolify'da
-zero-downtime rolling update'i tamamen devre dışı bırakıyor, tek servisli bir
-sitede kazanç yok). Rolling update dört koşula bağlı ve seçilen yol dördünü de
-yapısal olarak karşılıyor: health check geçiyor, varsayılan konteyner adları,
-host port mapping yok, compose kullanılmıyor.
-
-Sunucunun RAM/CPU'su yeterli (sahibi 2026-08-27'de doğruladı), build doğrudan
-sunucu üstünde alınıyor; ayrı bir build sunucusu gerekmiyor.
+Coolify `main`'i GitHub App webhook'uyla çekiyor ve Dockerfile build pack ile
+sunucu üstünde build alıyor; ayrı build sunucusu yok. Preview Deployments
+kapalı (tek geliştirici, her PR CI'dan geçiyor). Elenen yollar: GHCR image +
+pull (gelecekteki yükseltme kapısı), Nixpacks (aktif geliştirilmiyor),
+docker-compose build pack (zero-downtime rolling update'i kapatıyor). Seçilen
+yol rolling update'in dört koşulunu da karşılıyor: health check geçiyor,
+varsayılan konteyner adları, host port mapping yok, compose yok.
 
 ### 2. Dockerfile: deps -> builder -> runner
 
-`node:24-alpine`, digest'e pinli. `deps` bağımlılıkları izole ve cache dostu
-katmanda kuruyor, `builder` içerik derlemesi + `next build` çalıştırıyor,
-`runner` yalnızca `.next/standalone`, `.next/static` ve `public`'i imajın hazır
-`node` kullanıcısına kopyalayıp `node server.js` çalıştırıyor (`npm start`
-değil, standalone çıktısı kendi server'ını üretiyor).
+`node:24-alpine`, digest'e pinli. `deps` bağımlılıkları kuruyor, `builder`
+içerik derlemesi + `next build` çalıştırıyor, `runner` yalnızca
+`.next/standalone`, `.next/static` ve `public`'i `node` kullanıcısına kopyalayıp
+`node server.js` çalıştırıyor.
 
-Kararda olmayan, uygulamada eklenen üç şey:
-
-- **`NEXT_PUBLIC_SITE_URL` ARG'ının varsayılanı yok.** Unutulan bir build
-  argümanı `/robots.txt` prerender'ında `resolveSiteUrl` ile build'i düşürüyor;
-  prod URL'in sessizce yanlış bir ortamın imajına gömülmesini önlüyor. Aynı kural
-  `NEXT_PUBLIC_STATUS_URL`, `NEXT_PUBLIC_BUILD_SHA` ve
-  `NEXT_PUBLIC_BUILD_DATE` için de geçerli: bu ARG'lardan biri unutulursa
-  ilgili alan üretimde sessizce boş kalıyordu (PR #39'un asıl bulgusu).
-- **`HEALTHCHECK` curl/wget değil node'un yerleşik `fetch`'i ile.**
-  `node:24-alpine`'da curl yok ve `coollabsio/coolify#7500` tam da curl/wget
-  tabanlı health check'lerin connection refused verdiği bug.
+- **`NEXT_PUBLIC_SITE_URL` ARG'ının varsayılanı yok.** Unutulursa build
+  `/robots.txt` prerender'ında `resolveSiteUrl` ile düşer; yanlış URL'in
+  imaja sessizce gömülmesini önlüyor. `NEXT_PUBLIC_BUILD_SHA` boşsa
+  Coolify'ın `SOURCE_COMMIT`'ine, `NEXT_PUBLIC_BUILD_DATE` boşsa build
+  anına düşüyor; `NEXT_PUBLIC_STATUS_URL` ve Umami ARG'ları boş kalabilir.
+- **`HEALTHCHECK` node'un yerleşik `fetch`'i ile;** `node:24-alpine`'da curl
+  yok (`coollabsio/coolify#7500`).
 - **`npm ci --ignore-scripts` + beş paketin `npm rebuild`'i** (`sharp`,
   `esbuild`, `@swc/core`, `unrs-resolver`, `@parcel/watcher`); aynı desen
-  `ci.yml` ve `links.yml`'de de var, install-script yüzeyini daraltıyor.
+  `ci.yml` ve `links.yml`'de, install-script yüzeyini daraltıyor.
 
-`.dockerignore` `.local/` dizinini dışlıyor. Bu kritik: klasör gerçek portfolyo
-içeriğini barındırıyor ve `.gitignore`'da olması Docker build context'inden
-hariç tutulduğu anlamına gelmiyor. `docs`/`*.md` deseni kök seviyeyle sınırlı,
-çünkü recursive `**/*.md` Velite'ın ihtiyaç duyduğu `content/**` dosyalarını da
-düşürürdü.
+`.dockerignore` `.local/`'ı dışlıyor (`.gitignore` build context'i
+etkilemez). `docs`/`*.md` deseni kök seviyeyle sınırlı, recursive desen
+`content/**`'u da düşürürdü; `!CHANGELOG.md` istisnası `/degisiklikler` için
+şart.
 
 ### 3. GitHub Actions: kapı, deploy değil
 
-CI image push etmiyor ve Coolify'a deploy tetiklemiyor; Coolify'ın kendi build'i
-GitHub App webhook'u üzerinden bundan bağımsız çalışıyor. İki job branch
-protection'a bağlı olduğu için adları sabit tutulmalı:
+CI image push etmiyor ve deploy tetiklemiyor. İş akışları:
+
+| Dosya | Ne yapar |
+| --- | --- |
+| `ci.yml` | `Quality checks` ve `Docker image` job'ları, `dev` ve `main`'de PR ve push |
+| `codeql.yml` | `CodeQL analysis`, PR'larda ve haftalık |
+| `release.yml` | `main`'de CI yeşil bitince tag + GitHub Release + sync PR |
+| `indexnow.yml` | `main`'de CI yeşil bitince bekleyip IndexNow'a canlı sitemap'i bildirir |
+| `links.yml` | Haftalık canlı link denetimi (`verify:links`), merge kapısı değil |
 
 - **`Quality checks`:** `npm ci`, dependency review (PR'larda, high şiddette
-  durdurur), `build:content`, lint (`--max-warnings=0`, tipli kurallar),
-  typecheck, coverage'lı vitest, `verify:docs`, build, `verify:routes`,
-  prettier, `npm audit --omit=dev --audit-level=high`.
-- **`Docker image`:** hadolint (digest pinli imaj), gha cache'li Buildx build
-  (push yok), sonra imaj çalıştırılıp `Healthcheck` config'inin boş olmadığı
-  assert ediliyor, `docker inspect` ile `healthy` bekleniyor ve `/api/health`
-  konteynerin dışından bir kez yoklanıyor.
+  durdurur), `build:content`, lint, typecheck, coverage'lı vitest,
+  `verify:docs`, build, `verify:routes`, prettier,
+  `npm audit --omit=dev --audit-level=high`.
+- **`Docker image`:** hadolint, Buildx build (push yok), imaj çalıştırılıp
+  `Healthcheck` tanımı ve `healthy` durumu doğrulanıyor, `/api/health`
+  dışarıdan yoklanıyor.
 
-Tüm action'lar commit SHA'sına pinli. `verify:links` merge kapısından çıktı,
-`links.yml` haftalık ve `workflow_dispatch` ile koşuyor.
+Tüm action'lar commit SHA'sına pinli. Job adları branch protection'a bağlı,
+yeniden adlandırılmaz.
 
 ### 4. Env katmanları
 
-Coolify'da Build ve Runtime ayrımı kozmetik değil; karıştırıldığında iki yönde
-de sessiz hata üretiyor.
+Coolify'da Build ve Runtime ayrımı karıştırılırsa ya sır imaja sızar ya da
+public değer boş kalır.
 
 | Değişken | Katman | Neden |
 | --- | --- | --- |
-| `NEXT_PUBLIC_*` (SITE_URL, BUILD_SHA, BUILD_DATE, STATUS_URL) | Build | `next build` client bundle'a gömüyor; yalnızca Runtime işaretlenirse değer hiç gömülmez |
-| `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` | Build | Layout prerender edildiği için build zamanında gerekli |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Runtime | Sır; Build işaretlenirse imaj katmanlarına ve build loglarına sızar |
-| `CONTACT_EMAIL`, `FROM_EMAIL` | Runtime | Yalnızca sunucu tarafında okunuyor |
-| `TRUST_CF_CONNECTING_IP` | Runtime | Varsayılan `false`; origin Cloudflare'a kilitlenip doğrulanana kadar açılmaz |
+| `NEXT_PUBLIC_*` (SITE_URL, BUILD_SHA, BUILD_DATE, STATUS_URL) | Build | Client bundle'a build'de gömülüyor |
+| `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` | Build | Layout prerender ediliyor |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Runtime | Sır; Build işaretlenirse imaja ve loglara sızar |
+| `CONTACT_EMAIL`, `FROM_EMAIL` | Runtime | Yalnızca sunucu tarafında |
+| `TRUST_CF_CONNECTING_IP` | Runtime | Varsayılan `false` ([11](./11-acik-isler.md)) |
 | `CSP_REPORT_ONLY` | Build, geçici | Tek bir ölçüm deploy'u için |
 
-Tam açıklamalar `.env.example` ve README'nin "Ortam değişkenleri" tablosunda.
+Tam açıklamalar `.env.example` ve
+[gelistirici-rehberi.md](./gelistirici-rehberi.md)'de.
 
 ### 5. Domain ve edge
 
-- **Ana domain `dogancanyildiz.com`, kanonik host `www`.**
+- **Tek alan adı `dogancanyildiz.com`, kanonik host `www`.**
   `NEXT_PUBLIC_SITE_URL`, sitemap, robots, JSON-LD kimlikleri ve security.txt
-  hepsi www'ye sabit.
-- **Apex -> www yönlendirmesi Coolify'da** (karar değişikliği, 2026-09-03,
-  ilk canlı deploy): Coolify'ın dahili "Redirect to www" ayarı Traefik'e bir
-  label yazıyor ve **307** dönüyor. Cloudflare'daki `apex to www` Redirect
-  Rule isteğe bağlı bir edge katmanı: eklenirse istek origin'e hiç düşmeden
-  301 ile biter ve kalıcı sinyal verir; iki katman aynı yönde olduğu için
-  çakışmaz. Ters kombinasyon ("Redirect to non-www" + edge'de apex to www)
-  sonsuz döngü üretir, asla kurulmaz.
-- **İkinci alan adı kapsam dışı** (karar 2026-09-03): hiç kaydedilmedi,
-  planlanan `301` zinciri ve Traefik'teki `redirectregex` yedeği
-  dokümanlardan kaldırıldı ([11-acik-isler.md](./11-acik-isler.md) bölüm 4).
-- **Host tabanlı 301 uygulama kodunda çözülmez.** Next.js `redirects()`
-  uygulamayı domain bilgisine bağlardı; yönlendirme edge/proxy katmanının işi,
-  böylece domain değişse bile uygulama kodu dokunulmadan kalıyor.
+  www'ye sabit. İkinci alan adı kapsam dışı.
+- **Apex -> www:** Cloudflare `apex to www` Redirect Rule'u 301 ile edge'de
+  bitiriyor; Coolify'ın "Redirect to www" ayarı (Traefik, 307) aynı yönde
+  yedek katman. Ters kombinasyon ("Redirect to non-www" + edge'de apex to
+  www) sonsuz döngü üretir.
+- **Host tabanlı yönlendirme uygulama kodunda çözülmez;** edge/proxy işi.
 
 ### 6. Cloudflare proxied mod
 
-DNS Cloudflare'da ve proxied mod açık, SSL modu Full (strict). Bu altı alt
-karara yol açıyor:
+DNS Cloudflare'da, proxied, SSL modu Full (strict).
 
-- **Gerçek ziyaretçi IP'si `CF-Connecting-IP`'de.** Bu header istemci
-  tarafından taklit edilebilir; yalnızca istek doğrulanmış Cloudflare
-  aralıklarından geliyorsa güvenilir, o yüzden Traefik entrypoint'inde
-  `forwardedHeaders.trustedIPs` Cloudflare listesiyle set edilmeli. Ayar
-  yoksa tüm istekler tek bir rate-limit kovasına düşer.
-- **Origin yalnızca Cloudflare'dan erişilebilir olmalı.** Origin kısıtı
-  2026-09-05'te Hetzner Cloud Firewall ile tamamlandı: 80 ve 443 yalnızca
-  Cloudflare IPv4/IPv6 aralıklarından, 22 ve ICMP herkese açık; sunucudan
-  bağımsız, ağ kenarında çalışıyor. `DOCKER-USER` zincirine yazılan iptables
-  kuralları alternatif bir yol olarak kaldı, kullanılmadı: Coolify'ın
-  Traefik'i publish ettiği 80/443 Docker'ın DNAT'ıyla FORWARD zincirine
-  giriyor, ufw INPUT'ta çalıştığı için o trafiği hiç görmüyor, dolayısıyla
-  ufw tek başına yeterli olmazdı. `TRUST_CF_CONNECTING_IP=true` ancak bu
-  adımdan sonra.
-- **Traefik router adları uydurulmaz.** Coolify router adlarını uygulama
-  UUID'sinden üretiyor (`https-0-<uuid>`, `http-0-<uuid>`); kuralı olmayan bir
-  isme yazılan `middlewares` etiketi Traefik tarafından sessizce yok sayılıyor
-  (`coollabsio/coolify#9886`), yani HSTS hiç gönderilmeden site yayına çıkar.
-- **TLS:** origin sertifikası Traefik'in Let's Encrypt HTTP-01 akışıyla
-  kalıyor; Cloudflare proxied modda `/.well-known/acme-challenge` yolunu
-  geçiriyor. Cloudflare Origin CA (15 yıl) alternatif olarak not edildi.
+- **Gerçek ziyaretçi IP'si `CF-Connecting-IP`'de,** ama başlık taklit
+  edilebilir; Traefik'te `forwardedHeaders.trustedIPs` Cloudflare listesiyle
+  set edilmeli.
+- **Origin yalnızca Cloudflare'dan erişilebilir:** Hetzner Cloud Firewall'da
+  80/443 yalnızca Cloudflare aralıklarına açık (2026-09-05). `DOCKER-USER`
+  alternatif olarak checklist'te; ufw tek başına yetmez, Docker'ın DNAT'ı
+  FORWARD zincirinden geçiyor.
+- **Traefik router adları uydurulmaz.** Coolify adları uygulama UUID'sinden
+  üretiyor (`https-0-<uuid>`); kuralsız bir isme yazılan `middlewares`
+  etiketi sessizce yok sayılır (`coollabsio/coolify#9886`).
+- **TLS:** origin sertifikası Traefik'in Let's Encrypt HTTP-01 akışıyla;
+  edge'de Minimum TLS 1.2 ve CAA kaydı var.
 - **Cache ve rate limiting:** `_next/static/*` ve statik görseller edge'de
-  cache'leniyor; `/api/contact` için ücretsiz planın izin verdiği tek kuralla
-  10 saniyede 3 istek. Uygulama içi in-memory limit iç katman olarak aynen
-  duruyor.
+  cache'leniyor; `/api/contact` için 10 saniyede 3 istek kuralı, uygulama içi
+  limit iç katman.
 
-Panelde tıklanacak adımların tamamı checklist olarak
-[deploy/cloudflare-kurulum.md](./deploy/cloudflare-kurulum.md),
-[deploy/coolify-kurulum.md](./deploy/coolify-kurulum.md) ve
-[deploy/traefik-ve-origin.md](./deploy/traefik-ve-origin.md) dosyalarında;
-canlı kurulumun en güncel hali oralarda.
+Panel adımları: [deploy/cloudflare-kurulum.md](./deploy/cloudflare-kurulum.md),
+[deploy/coolify-kurulum.md](./deploy/coolify-kurulum.md),
+[deploy/traefik-ve-origin.md](./deploy/traefik-ve-origin.md).
 
 ### 7. Health check
 
-Coolify UI'da Healthcheck açıksa Coolify kendi komutunu (önce `curl`, olmazsa
-`wget`) konteynerin `healthcheck` tanımı olarak yazıyor ve Dockerfile'daki
-`HEALTHCHECK` **eziliyor**, tersi değil. `node:24-alpine`'da curl yok; busybox
-`wget` de `localhost:3000`'e connection refused alıyor, çünkü Alpine'da
-`localhost` önce `::1`'e çözülüyor ve Next standalone yalnızca `0.0.0.0`
-dinliyor. Sonuç, uygulama "Ready" dediği hâlde üç deneme sonunda "unhealthy" ve
-iptal edilen rollout. Kullanılan çözüm: UI Healthcheck açık ve **Host
-`127.0.0.1`**. İlk başarılı canlı deploy bu ayarla alındı.
+Coolify UI'da Healthcheck açıksa Coolify kendi komutunu yazar ve Dockerfile'daki
+`HEALTHCHECK`'i **ezer**. Alpine'da `localhost` önce `::1`'e çözülüyor, Next
+standalone yalnızca `0.0.0.0` dinliyor; bu yüzden UI'da Host **`127.0.0.1`**
+olmalı, yoksa rollout "unhealthy" ile iptal olur.
 
 ### 8. Yedek ve rollback
 
-Coolify'ın tek tıkla rollback'i yalnızca sunucuda duran yerel imajlar üzerinde
-çalışıyor; git tabanlı Dockerfile yolu bunu native sağlıyor. GHCR yoluna
-ileride geçilirse floating `latest` tag kullanılmamalı, git SHA gibi sabit bir
-tag zorunlu (Docker eski katmanları prune ettiğinde geri dönülecek imaj
-kalmayabilir). Coolify instance'ının kendi backup/restore mekanizması bu deploy
-hattından bağımsız kurulmalı.
+Coolify'ın tek tıkla rollback'i sunucudaki yerel imajlarla çalışıyor; git
+tabanlı Dockerfile yolu bunu sağlıyor. GHCR'a geçilirse sabit git SHA tag
+zorunlu. Coolify instance'ının kendi yedeği bu hattan bağımsız.
 
 ## Dallanma ve sürüm akışı
 
 ```
-feature/*  --PR-->  dev  --PR-->  main  --CI başarılı-->  release.yml
+feature/*  --PR (squash)-->  dev  --PR (merge commit)-->  main  --CI yeşil-->  release.yml
 ```
 
-`feature/*` dalları `dev`'den açılır, `dev` entegrasyon dalıdır, `main`
-yayınlanan durumdur ve yalnızca `dev`'den gelen PR ile ilerler. `ci.yml` her
-iki dalda hem `pull_request` hem `push` olaylarında koşar.
-
-`release.yml` `main` üzerindeki CI koşusunun başarıyla bitmesini bekler
-(`workflow_run`, `conclusion == success`); `main`'e push tetikleyicisi
-2026-08-28'de kaldırıldı, böylece CI'ı bypass eden bir push sürüm üretemiyor.
-İş akışı son `v*` tag'ini bulur, aradaki commit'leri Conventional Commits'e
-göre sınıflandırır, tag ve GitHub Release üretir, sonra `package.json`,
-`package-lock.json` ve `CHANGELOG.md` değişikliğini `main`'e push etmek yerine
-`release/sync-vX.Y.Z` dalından `dev`'e bir PR olarak açar.
+`dev` varsayılan ve entegrasyon dalı; `main` yayınlanan durum, yalnızca
+`dev`'den PR ile ilerler ve yalnızca sahibinin talimatıyla. `release.yml`
+`main` üzerindeki CI'ın başarıyla bitmesini bekler (`workflow_run`), son `v*`
+tag'inden bu yana commit'leri Conventional Commits'e göre sınıflandırır, tag ve
+GitHub Release üretir, `package.json`, `package-lock.json` ve `CHANGELOG.md`
+değişikliğini `release/sync-vX.Y.Z` dalından `dev`'e PR olarak açar.
 
 | Commit tipi | Etki |
 | --- | --- |
 | `feat` | minor |
 | `fix`, `perf`, `refactor` | patch |
 | konuda `!:` veya gövdede `BREAKING CHANGE:` | major |
-| `chore`, `docs`, `ci`, `test`, `style`, `build` | sürüm yok |
+| `chore`, `docs`, `ci`, `test`, `style`, `build`, `content` | sürüm yok |
 
-`1.0.0` otomatik bumpla değil, sahibinin `workflow_dispatch` ile `version:
-1.0.0` girmesiyle kesilir. Yerelde `npm run release:check` kuru koşu yapar.
-Release notlarında ve commit'lerde yapay zeka atfı yok.
+`1.0.0` sahibinin `workflow_dispatch` ile `version: 1.0.0` girmesiyle kesilir.
+Yerelde `npm run release:check` kuru koşu yapar.
 
-**İki bilinen kısıt.** `GITHUB_TOKEN` ile açılan PR başka workflow
-tetiklemiyor, bu yüzden sürüm senkron PR'ı check'ler olmadan açılıyor; bir kez
-kapatıp açmak veya boş commit atmak tetikliyor. Ayrıca Settings > Actions >
-"Allow GitHub Actions to create and approve pull requests" kapalıysa senkron PR
-adımı 403 ile düşüyor (v0.2.0'da tam bu oldu, PR elle açıldı).
+**Bilinen kısıtlar.** `GITHUB_TOKEN` ile açılan sync PR'ı CI tetiklemez;
+`gh pr close` + `gh pr reopen` tetikler. "Allow GitHub Actions to create and
+approve pull requests" kapalıysa sync PR adımı 403 ile düşer.
 
 ### Depo ayarları
 
-Varsayılan dal `dev`; `main` ve `dev` korumalı: PR zorunlu, `Quality checks`,
-`Docker image` ve `CodeQL analysis` kontrolleri güncel dal üzerinde yeşil
-olmalı, force push ve dal silme kapalı. Workflow varsayılan token'ı salt
-okunur; iş akışları ihtiyaç duydukları izni kendi `permissions` bloğunda
-istiyor. `release.yml`'in tag push edebilmesi için tag koruması eklenmemeli,
+`main` ve `dev` korumalı: PR zorunlu, `Quality checks`, `Docker image` ve
+`CodeQL analysis` güncel dal üzerinde yeşil olmalı, force push ve dal silme
+kapalı. Bir PR birleşince diğerleri BEHIND olur: `gh pr update-branch` +
+`gh pr merge --auto` ile sırayla birleştirilir. Workflow varsayılan token'ı
+salt okunur, izinler iş akışı başına `permissions` bloğunda. Tag koruması
 eklenirse `github-actions[bot]` muaf tutulmalı.
 
 ## Riskler ve tripwire'lar
 
-- **`output: "standalone"` eksikse** Dockerfile'ın runner aşaması
-  `.next/standalone`'u bulamaz.
-- **Turbopack + standalone regresyonu** (vercel/next.js#88844):
-  `serverExternalPackages` trace edilmiyor. Dockerfile'a harici bir native
-  paket eklenirse `next build --webpack` fallback'i akılda tutulmalı.
-- **Docker build cache eviction (~48 saat):** sık deploy edilmezse cache
-  sıfırlanıp build süresi uzayabilir; hata değil, beklenen yavaşlama.
-- **Coolify UI ayarları Dockerfile'ı eziyor** (health check bölümü). Aynı
-  şekilde Traefik label'ları eklemeden önce "Readonly labels" kapatılmalı,
-  aksi halde elle eklenen middleware'ler UI tarafından eziliyor; Coolify'ın
-  ürettiği label'lar silinmez.
-- **SSL modu yanlışlıkla Flexible bırakılırsa** Cloudflare ile origin arası
-  düz HTTP'ye düşer.
-- **Job adları branch protection'a bağlı;** yeniden adlandırmak korumayı
-  sessizce boşa düşürür.
+- **`output: "standalone"` eksikse** runner aşaması `.next/standalone`'u
+  bulamaz.
+- **Turbopack + standalone** (vercel/next.js#88844): harici native paket
+  eklenirse `next build --webpack` denenir.
+- **Coolify UI ayarları Dockerfile'ı eziyor;** Traefik label'ı eklemeden önce
+  "Readonly labels" kapatılır, Coolify'ın ürettiği label'lar silinmez.
+- **SSL modu Flexible'a düşerse** edge ile origin arası düz HTTP olur.
+- **Docker build cache (~48 saat)** sık deploy edilmezse sıfırlanır; beklenen
+  yavaşlama.
 
 ## İlgili dokümanlar
 
-- [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)
-- [05-backend-icerik-ve-servisler.md](./05-backend-icerik-ve-servisler.md) - rate limit ve `CF-Connecting-IP` kullanımı
+- [05-backend-icerik-ve-servisler.md](./05-backend-icerik-ve-servisler.md) - rate limit ve `CF-Connecting-IP`
 - [09-guvenlik.md](./09-guvenlik.md) - güvenlik başlıkları, origin kilidi, bakım otomasyonu
-- [deploy/](./deploy/) - Coolify, Cloudflare, Traefik ve Mailcow panel checklist'leri
-- [runbooks/infrastructure.md](./runbooks/infrastructure.md) - Uptime Kuma, merkezi Umami, env tablosu
-- [11-acik-isler.md](./11-acik-isler.md)
+- [deploy/](./deploy/), [runbooks/infrastructure.md](./runbooks/infrastructure.md)
 
 ## Kaynaklar
 
 - https://coolify.io/docs/applications/build-packs/overview
-- https://coolify.io/docs/applications/ci-cd/github/preview-deploy
 - https://coolify.io/docs/knowledge-base/health-checks
 - https://github.com/coollabsio/coolify/issues/7500
-- https://coolify.io/docs/knowledge-base/environment-variables
 - https://coolify.io/docs/knowledge-base/proxy/traefik/custom-middlewares
-- https://developers.cloudflare.com/rules/url-forwarding/
 - https://www.cloudflare.com/ips/
 - https://doc.traefik.io/traefik/routing/entrypoints/#forwarded-headers
-- https://github.com/vercel/next.js/tree/canary/examples/with-docker
 - https://github.com/vercel/next.js/issues/88844
