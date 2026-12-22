@@ -2,7 +2,7 @@
 title: Kenet
 slug: kenet
 translationKey: kenet
-summary: "Gün içinde yazılan kısa olayları kişilere, konumlara ve zamana kendiliğinden bağlayan kişisel günlük. iPhone, iPad ve Mac için SwiftUI ile yazdım; hesap yok, veri Obsidian uyumlu düz Markdown dosyalarında duruyor."
+summary: "Kısa notları kişilere, yerlere ve zamana bağlayan günlük. iPhone, iPad ve Mac için SwiftUI ile yazdım; hesap yok, veri düz Markdown dosyalarında."
 role: Ürün, tasarım ve geliştirme
 stack:
   - Swift
@@ -15,12 +15,13 @@ stack:
   - GitHub Actions
   - Next.js
 year: 2026
+updated: 2026-12-22
 links:
   live: https://www.kenet.app
   repo: https://github.com/dogancanyildiz/kenet
 cover: ../../images/kenet-cover.png
 coverAlt: "Kenet üç cihazda: solda iPhone'da görevlerin Kanban görünümü, ortada bir kişi sayfası ve son görüşme grafiği, sağda iPad'de kenar çubuğu, günlük takvimi ve Bugün ekranı. Sol üstte uygulamanın mürdüm ve siyah halkalı simgesi."
-outcome: "iPhone, iPad ve Mac'te TestFlight testinde, iPhone ve iPad için App Store yayını hazırlanıyor; tanıtım sitesi kenet.app yayında. iCloud Drive'daki kasa, uygulama silinse de Obsidian'da açılan düz dosyalar olarak kalıyor."
+outcome: "iPhone ve iPad'de App Store'da ücretsiz yayında, Mac sürümü incelemede; tanıtım sitesi kenet.app yayında. iCloud Drive'daki kasa, uygulama silinse de Obsidian'da açılan düz dosyalar olarak kalıyor."
 featured: true
 order: 1
 ---
@@ -68,17 +69,19 @@ Kasa düz klasörlerden oluşuyor: gün dosyaları, kişi ve konum sayfaları, �
 
 **Çekirdek Apple'dan bağımsız.** Ayrıştırıcı, yazıcı, indeks, varlık tanıma, tarih okuma, hedef takibi ve özetler ayrı bir Swift paketinde; arayüz ve sistem çerçevelerine bağlı değil. CI bu paketi macOS'un yanında Linux'ta da derleyip test ediyor. Linux derlemesi, çekirdeğe bir Apple bağımlılığının sızmasını engelleyen en ucuz denetim; ileride başka bir platforma istemci yazılırsa aynı kasa biçimi hazır duruyor.
 
-**Çakışmada kaybeden sürüm de saklanır.** İki cihaz aynı günü çevrimdışı düzenleyebilir. Bunun için yazdığım birleştirme, yalnız iki sürümün baytlarına ve değişiklik zamanlarına bağlı saf bir işlev: satırları blok kimliğiyle eşliyor, sonucu yeniden okuyup "hiçbir içerik eksilmedi" değişmezini denetliyor. Değişmez tutmazsa yarım birleşme döndürmüyor; yeni sürümü alıp eskisini ayrı bir klasörde saklıyor. Fazladan kopya zararsız, eksik kopya veri kaybı. İşlev çekirdekte yazılı ve testli; iki cihazla gerçek deneme ve eşitlenen kasada güvenli yazmanın kalanı açık işlerden.
+**Çakışmada kaybeden sürüm de saklanır.** İki cihaz aynı günü çevrimdışı düzenleyebilir. Bunun için yazdığım birleştirme, yalnız iki sürümün baytlarına ve değişiklik zamanlarına bağlı saf bir işlev: satırları blok kimliğiyle eşliyor, sonucu yeniden okuyup "hiçbir içerik eksilmedi" değişmezini denetliyor. Değişmez tutmazsa yarım birleşme döndürmüyor; yeni sürümü alıp eskisini ayrı bir klasörde saklıyor. Fazladan kopya zararsız, eksik kopya veri kaybı. Eşitlenen kasada güvenli yazmayı, mağazaya çıkmadan önce iki gerçek cihazda denemeden kapanmış saymadım. Açık kalan parça, iCloud'un ayrı dosya olarak bıraktığı çakışan sürümleri uygulama içinde çözmek; bugün bunları yalnız bulup listeliyor.
 
-**Hesap yok, sunucu yok.** Kasa cihazda ya da iCloud Drive'da duruyor; uygulama veri toplamıyor ve kasayı şifrelemiyor, çünkü şifreleme Obsidian uyumunu bozar. Gelir modeli gönüllü destek: uygulama hiçbir özelliği kilitlemiyor.
+**Hesap yok, sunucu yok.** Kasa cihazda ya da iCloud Drive'da duruyor; uygulama veri toplamıyor ve kasayı şifrelemiyor, çünkü şifreleme Obsidian uyumunu bozar. Gelir modeli gönüllü destek: uygulama hiçbir özelliği kilitlemiyor; reklam ve üyelik de yok.
 
 ## Tanıtım sitesi
 
-[kenet.app](https://www.kenet.app) ayrı bir depoda, bu siteyle aynı düzende: Next.js, next-intl, Türkçe kökte ve İngilizce `/en` altında, [Coolify üzerinde kendi sunucumda](/yazilar/coolify-ile-kendi-sunucumda). Ürünün vaadi siteye de taşındı: çerez yok, üçüncü taraf betik yok, ölçüm yok, yazı tipi bile yüklenmiyor. Yapılandırılmış veride puan ve fiyat alanı yok; uygulama mağazaya girmeden ikisi de gerçek bir değer taşımıyor. Arama motorlarına ve dil modellerine giden her ürün cümlesi (`llms.txt` dahil) sitenin onaylı metninden alınıyor ve bir test bunu kilitliyor: site, makinelere sayfada yazmayan bir şey söyleyemiyor. Ekran görüntüleri de çizim değil; uygulamanın otomatik ekran turundan, kurgusal adlarla dolu örnek bir kasadan geliyor. Kaynağı [dogancanyildiz/kenet.app](https://github.com/dogancanyildiz/kenet.app) deposunda.
+[kenet.app](https://www.kenet.app) ayrı bir depoda, bu siteyle aynı düzende: Next.js, next-intl, Türkçe kökte ve İngilizce `/en` altında, [Coolify üzerinde kendi sunucumda](/yazilar/coolify-ile-kendi-sunucumda). Ürünün vaadi siteye de taşındı: çerez yok, üçüncü taraf betik yok, yazı tipi bile yüklenmiyor; ziyaretleri kendi sunucumdaki çerezsiz Umami sayıyor, IP adresi saklanmıyor. Yapılandırılmış veri mağazayla aynı şeyi söylüyor: fiyat sıfır, kategori mağazadaki gibi. Puan alanı bilerek yok, çünkü henüz gerçek bir puan yok. Arama motorlarına ve dil modellerine giden her ürün cümlesi (`llms.txt` dahil) sitenin onaylı metninden alınıyor ve bir test bunu kilitliyor: site, makinelere sayfada yazmayan bir şey söyleyemiyor. Ekran görüntüleri de çizim değil; uygulamanın otomatik ekran turundan, kurgusal adlarla dolu örnek bir kasadan geliyor. Kaynağı [dogancanyildiz/kenet.app](https://github.com/dogancanyildiz/kenet.app) deposunda.
 
 ## Şu an nerede
 
-Proje 2 Ekim 2026'da başladı, ilk sürüm beş gün sonra çıktı. Kasım ortasında yol haritasında dokuz madde açık kaldı; başlıcaları eşitlenen kasada güvenli yazma, Mac widget'ları, katlanabilir ekran düzeninin uyarlanması ve mağaza yayını. Uygulama iPhone, iPad ve Mac'te TestFlight'ta dahili testte; mağazaya önce iPhone ve iPad, sonra Mac girecek. Uygulama kodu 77 bin satır civarında Swift; test kodu 85 bin satır civarıyla bundan uzun. Ekran görüntüsü testleri ekranları kayıtlı referanslarla karşılaştırıyor; referansları yerel makine değil CI kaydediyor, çünkü Xcode ve simülatör sürümü pikselleri değiştiriyor. Depo incelenmek üzere herkese açık, lisans olarak tüm hakları saklı.
+Proje 2 Ekim 2026'da başladı, ilk sürüm beş gün sonra çıktı. 8 Aralık'ta iPhone ve iPad için [App Store'a girdi](https://apps.apple.com/tr/app/kenet-journal-tasks/id6820208216), 16 Aralık'ta 1.0.1 yayınlandı; Mac sürümü incelemede. Yayınla birlikte kasa seçiminden önce açılan kısa bir tanıtım geldi, harita son ziyaret edilen konumun çevresinde açılmaya başladı, büyük yazı boyutunda kırpılan metinlerin ve zayıf kontrastın çoğu düzeldi. Açık işlerin başlıcaları Mac widget'ları, katlanabilir ekran düzeni ve çakışan sürümlerin uygulama içinde çözülmesi.
+
+Uygulama kodu 82 bin satır civarında Swift; test kodu 89 bin satır civarıyla bundan uzun. Ekran görüntüsü testleri ekranları kayıtlı referanslarla karşılaştırıyor; referansları yerel makine değil CI kaydediyor, çünkü Xcode ve simülatör sürümü pikselleri değiştiriyor. Depo incelenmek üzere herkese açık, lisans olarak tüm hakları saklı.
 
 ## Ne öğrendim
 

@@ -107,6 +107,67 @@ describe("ContactForm validation", () => {
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it("clears a field's error as soon as that field changes, and the alert with the last one", async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<ContactForm />);
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+
+    const name = screen.getByLabelText("Name");
+    await user.type(name, "A");
+    expect(name).not.toHaveAttribute("aria-invalid");
+    expect(name).not.toHaveAttribute("aria-describedby");
+    expect(
+      screen.queryByText("Please enter your name.")
+    ).not.toBeInTheDocument();
+    // The other fields are still wrong, so they and the alert keep saying so.
+    expect(screen.getByLabelText("Email")).toHaveAttribute(
+      "aria-describedby",
+      "contact-email-error"
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Please check the highlighted fields."
+    );
+
+    await user.type(screen.getByLabelText("Email"), "a");
+    await user.selectOptions(screen.getByLabelText("Topic"), "web");
+    expect(screen.getByLabelText("Topic")).not.toHaveAttribute("aria-invalid");
+    await user.type(screen.getByLabelText("Message"), "H");
+    expect(screen.getByRole("alert")).toHaveTextContent("");
+  });
+
+  it("clears an error the server returned for a field the same way", async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(400, { error: "Invalid request.", field: "email" })
+    );
+    const user = userEvent.setup();
+    renderWithIntl(<ContactForm />);
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+
+    const email = screen.getByLabelText("Email");
+    expect(await screen.findByText("Invalid request.")).toBeInTheDocument();
+    // Another field changing says nothing about the rejected address.
+    await user.type(screen.getByLabelText("Name"), "x");
+    expect(email).toHaveAttribute("aria-invalid", "true");
+
+    await user.type(email, "x");
+    expect(email).not.toHaveAttribute("aria-invalid");
+    expect(email).not.toHaveAttribute("aria-describedby");
+    expect(screen.getByRole("alert")).toHaveTextContent("");
+  });
+
+  it("keeps an alert that is not about a field while the visitor types", async () => {
+    fetchMock.mockResolvedValue(jsonResponse(500, { error: "Mail is down." }));
+    const user = userEvent.setup();
+    renderWithIntl(<ContactForm />);
+    await fillValidForm(user);
+    await user.click(screen.getByRole("button", { name: "Send message" }));
+    await screen.findByText("Mail is down.");
+
+    await user.type(screen.getByLabelText("Message"), "!");
+    expect(screen.getByRole("alert")).toHaveTextContent("Mail is down.");
+  });
 });
 
 describe("ContactForm submission", () => {
@@ -285,8 +346,8 @@ describe("ContactForm submission", () => {
     // back to the placeholder with the rest of the fields.
     expect(screen.getByLabelText("Topic")).toHaveValue("");
     // Once the request is done the field takes changes again.
-    await user.selectOptions(screen.getByLabelText("Topic"), "security");
-    expect(screen.getByLabelText("Topic")).toHaveValue("security");
+    await user.selectOptions(screen.getByLabelText("Topic"), "other");
+    expect(screen.getByLabelText("Topic")).toHaveValue("other");
   });
 
   it("shows the timeout message when the request aborts", async () => {

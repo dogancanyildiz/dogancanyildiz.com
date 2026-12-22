@@ -87,7 +87,10 @@ export default async function NotesPage({
                   id={`${category}-heading`}
                   className="text-lg font-semibold tracking-tight"
                 >
-                  <a href={`#${category}`} className="no-underline">
+                  <a
+                    href={`#${category}`}
+                    className="inline-block no-underline"
+                  >
                     {tCategory(NOTE_CATEGORY_MESSAGES[category].label)}
                   </a>
                 </h2>
@@ -100,7 +103,10 @@ export default async function NotesPage({
               </div>
               <ul className="note-list">
                 {notes.map((note) => (
-                  <li key={note.slug} className="entry-tick relative">
+                  <li
+                    key={note.slug}
+                    className="entry-tick relative [--tick-inset:0rem]"
+                  >
                     <Link
                       href={{
                         pathname: "/notes/[slug]",

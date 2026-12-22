@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { DisplayHeading } from "@/components/ui/display-heading";
+import { TerminalCard } from "@/components/sections/terminal-card";
 
 /**
  * Server rendered on purpose. The hero holds the LCP element, so it must never
@@ -38,10 +39,10 @@ export async function Hero() {
   return (
     <section className="section-space">
       <div className="page-shell">
-        <div className="max-w-3xl space-y-8">
+        <div className="space-y-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="eyebrow">{t("hero.location")}</span>
-            <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="meta-label inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="status-pulse size-1.5 rounded-full bg-status-up"
@@ -54,48 +55,50 @@ export async function Hero() {
             <p className="text-sm text-muted-foreground">
               {t("brand.name")} · {t("brand.role")}
             </p>
-            <DisplayHeading as="h1" size="hero" className="text-balance">
+            <DisplayHeading as="h1" size="hero" className="max-w-4xl">
               {t("hero.tagline")}
             </DisplayHeading>
-            <p className="max-w-2xl section-copy">{t("hero.intro")}</p>
           </div>
 
-          <div className="metric-strip">
-            {metrics.map((metric) => (
-              <div className="metric-cell" key={metric.label}>
-                <p className="meta-label">{metric.label}</p>
-                <p className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground sm:text-3xl">
-                  {/* The visible link text is the metric value on its own, so
-                      the accessible name restates the label it sits under. */}
-                  <Link
-                    href={metric.href}
-                    prefetch={false}
-                    aria-label={`${metric.label}: ${metric.value}`}
-                    className="text-foreground underline-offset-4 hover:text-primary hover:underline"
-                  >
-                    {metric.value}
-                  </Link>
-                </p>
+          {/* The terminal says who, with what and where in one glance, so it
+              shares the first screen; below lg it follows the buttons. */}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-start lg:gap-12">
+            <div className="space-y-8">
+              <p className="max-w-2xl section-copy">{t("hero.intro")}</p>
+
+              <div className="metric-strip">
+                {metrics.map((metric) => (
+                  <div className="metric-cell" key={metric.label}>
+                    <p className="meta-label">{metric.label}</p>
+                    <p className="mt-1 font-mono text-2xl font-medium tabular-nums text-foreground sm:text-3xl">
+                      {/* The visible link text is the metric value on its own, so
+                          the accessible name restates the label it sits under. */}
+                      <Link
+                        href={metric.href}
+                        prefetch={false}
+                        aria-label={`${metric.label}: ${metric.value}`}
+                        className="link-value decoration-1 leading-8 sm:leading-9"
+                      >
+                        {metric.value}
+                      </Link>
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-            <div className="metric-cell">
-              <p className="meta-label">{t("hero.metricFocusLabel")}</p>
-              <p className="mt-1 text-sm font-medium leading-snug text-foreground sm:text-base">
-                {t("hero.metricFocusValue")}
-              </p>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button asChild size="lg">
-              <Link href="/projects">
-                {t("hero.viewProjects")}
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/contact">{t("hero.getInTouch")}</Link>
-            </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button asChild size="lg">
+                  <Link href="/projects">
+                    {t("hero.viewProjects")}
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/contact">{t("hero.getInTouch")}</Link>
+                </Button>
+              </div>
+            </div>
+            <TerminalCard />
           </div>
         </div>
       </div>

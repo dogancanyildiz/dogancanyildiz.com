@@ -87,7 +87,7 @@ export default async function ChangelogPage({
           {entries.map((entry, index) => (
             <li key={index} className="changelog-entry">
               {entry.breaking ? (
-                <span className="tag-pill border-primary/50 text-foreground">
+                <span className="tag-pill border-border-strong text-foreground">
                   {t("breaking")}
                 </span>
               ) : null}
@@ -104,7 +104,7 @@ export default async function ChangelogPage({
                   href={`${REPOSITORY_URL}/pull/${entry.pr}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-muted-foreground"
+                  className="link-value font-mono text-xs text-muted-foreground"
                 >
                   <span className="sr-only">{t("pullRequest")} </span>#
                   {entry.pr}
@@ -132,7 +132,7 @@ export default async function ChangelogPage({
             id={`${id}-heading`}
             className="font-mono text-lg font-semibold tracking-tight"
           >
-            <a href={`#${id}`} className="no-underline">
+            <a href={`#${id}`} className="inline-block no-underline">
               v{release.version}
             </a>
           </h2>

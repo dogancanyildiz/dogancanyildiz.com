@@ -69,8 +69,10 @@ export default async function ProjectsPage({
   });
 
   // Year bands in the notes page layout: the year sticks beside its cards
-  // from md up, below md it is a plain heading. The row numbers keep running
-  // across bands.
+  // from lg up, below lg it is a plain heading above them, so a tablet keeps
+  // the full width for the cards. The row numbers keep running across bands.
+  // The featured project opens the newest band rather than sitting above it:
+  // the year, its count and the numbering stay true.
   const list = (
     <div className="border-t border-border">
       {years.map((group, groupIndex) => {
@@ -83,9 +85,9 @@ export default async function ProjectsPage({
             key={group.year}
             id={id}
             aria-labelledby={`${id}-heading`}
-            className="narrow-group"
+            className="narrow-group md:grid-cols-1 md:gap-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-10"
           >
-            <div className="note-group-aside">
+            <div className="note-group-aside md:max-lg:static">
               <h2
                 id={`${id}-heading`}
                 className="font-mono text-lg font-semibold tracking-tight"
@@ -102,6 +104,9 @@ export default async function ProjectsPage({
               projects={group.projects}
               headingLevel="h3"
               startIndex={startIndex}
+              inYearBand
+              featureFirst={startIndex === 0}
+              eagerFirstCover={startIndex === 0}
             />
           </section>
         );

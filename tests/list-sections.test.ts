@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { PROJECT_MOTIFS } from "@/components/ui/project-motif-cover";
+import { routing } from "@/i18n/routing";
+import {
+  getHomeProjects,
+  getProjects,
+  groupProjectsByYear,
+} from "@/lib/content";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
@@ -8,6 +15,7 @@ const PROJECT_LIST = "src/components/sections/project-list.tsx";
 const POST_LIST = "src/components/sections/post-list.tsx";
 const EXPERIENCE_SUMMARY = "src/components/sections/experience-summary.tsx";
 const HOME = "src/app/[lang]/page.tsx";
+const PROJECTS = "src/app/[lang]/projects/page.tsx";
 
 describe("project card badge links", () => {
   it("clears the 24px target floor WCAG 2.2 SC 2.5.8 asks for", () => {
@@ -55,7 +63,7 @@ describe("project card outcome", () => {
 });
 
 describe("project card stack", () => {
-  it("keeps the stack secondary: a text line plus decorative marks", () => {
+  it("keeps the stack to one text line, without marks or abbreviations", () => {
     const source = read(PROJECT_LIST);
     // The coloured pills are gone; names live in one readable text line.
     expect(source).not.toContain("SkillTag");
@@ -63,16 +71,45 @@ describe("project card stack", () => {
       '<span className="meta-label">{t("stack")}</span>'
     );
     expect(source).toContain('project.stack.join(", ")');
-    // The mark boxes repeat that line, so screen readers skip them.
-    expect(source).toMatch(
-      /<div[^>]*aria-hidden="true"[^>]*>\s*\{project\.stack\.slice/
-    );
+    // The icon boxes and letter codes only repeated that line.
+    expect(source).not.toMatch(/TechMark|techAbbr|skillIconFor/);
   });
 
-  it("draws the row tick and a text cover for projects without one", () => {
+  it("draws the row tick and a motif cover for projects without one", () => {
     const source = read(PROJECT_LIST);
     expect(source).toContain("entry-tick");
-    expect(source).toContain("project-text-cover");
+    expect(source).toContain("<ProjectMotifCover");
+    for (const locale of routing.locales) {
+      const missing = getProjects(locale)
+        .filter((project) => !project.cover)
+        .map((project) => project.translationKey)
+        .filter((key) => !(key in PROJECT_MOTIFS));
+      expect(missing, locale).toEqual([]);
+    }
+  });
+});
+
+describe("featured project", () => {
+  it("is Kenet, first on the home page and in the newest year band", () => {
+    for (const locale of routing.locales) {
+      expect(getHomeProjects(locale)[0]?.translationKey).toBe("kenet");
+      expect(
+        groupProjectsByYear(getProjects(locale))[0]?.projects[0]?.translationKey
+      ).toBe("kenet");
+    }
+    expect(read(HOME)).toContain("featureFirst");
+    expect(read(PROJECTS)).toContain("featureFirst={startIndex === 0}");
+  });
+
+  it("leaves the year to the band heading on the projects page only", () => {
+    expect(read(PROJECTS)).toContain("inYearBand");
+    expect(read(HOME)).not.toContain("inYearBand");
+  });
+});
+
+describe("home experience row", () => {
+  it("carries no number, a single row has nothing to count", () => {
+    expect(read(EXPERIENCE_SUMMARY)).not.toContain("ContentEntryIndex");
   });
 });
 

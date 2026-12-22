@@ -1,7 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { LiveStatus } from "@/components/sections/live-status";
-import { TerminalCard } from "@/components/sections/terminal-card";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { buildInfo, commitUrl, formatBuildSha } from "@/lib/build-info";
 import { getLatestRelease, RELEASES_URL } from "@/lib/release-info";
@@ -70,9 +69,7 @@ function SystemsField({
 }) {
   return (
     <div className="space-y-2">
-      <dt className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-        {label}
-      </dt>
+      <dt className="meta-label">{label}</dt>
       <dd className="text-sm font-medium text-foreground">{children}</dd>
     </div>
   );
@@ -113,10 +110,6 @@ export async function Systems() {
         title={t("title")}
         description={t("description")}
       />
-      {/* The typed terminal from the GitHub profile, above the live cells:
-          the same voice ("I run the box it lives on") a screen before the
-          numbers that prove it. */}
-      <TerminalCard />
       <div className="surface-panel space-y-6 p-6">
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <SystemsField label={t("deployLabel")}>
@@ -130,7 +123,7 @@ export async function Systems() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={t("releaseTitle")}
-                className="underline decoration-dotted underline-offset-4 hover:text-muted-foreground"
+                className="link-value"
               >
                 v{version}
                 <NewTabHint text={newTabHint} />
@@ -141,7 +134,7 @@ export async function Systems() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={t("commitTitle")}
-                  className="font-mono text-xs text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-foreground"
+                  className="link-value font-mono text-xs"
                 >
                   {/* The hash is what a sighted reader sees; the accessible
                       name is the sr-only span, which spells out what it is a

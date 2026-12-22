@@ -134,7 +134,7 @@ export async function CertificateList({ locale }: { locale: Locale }) {
                       href={entry.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tap-target inline-flex items-center text-sm text-primary underline underline-offset-4"
+                      className="link-action tap-target"
                       {...outboundEvent(entry.verifyUrl)}
                     >
                       {/* The repeated word "Verify"/"Doğrula" is what a

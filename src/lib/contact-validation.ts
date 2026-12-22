@@ -21,13 +21,12 @@ export const MAX_MESSAGE_LENGTH = 5000;
  * English line, and an unknown string is refused the same way a missing field
  * is.
  */
-export const CONTACT_TOPICS = ["web", "devops", "security", "other"] as const;
+export const CONTACT_TOPICS = ["web", "devops", "other"] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 export const CONTACT_TOPIC_LABELS: Record<ContactTopic, string> = {
   web: "Web development",
   devops: "DevOps and infrastructure",
-  security: "Security",
   other: "Other",
 };
 

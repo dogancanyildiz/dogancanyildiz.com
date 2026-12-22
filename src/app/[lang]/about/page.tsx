@@ -111,7 +111,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
                 <Button
                   key={cvLocale}
                   asChild
-                  size="sm"
                   variant={index === 0 ? "default" : "outline"}
                 >
                   <a
@@ -143,15 +142,13 @@ export default async function AboutPage({ params }: AboutPageProps) {
         ) : null}
       </div>
 
-      <AboutSubnav locale={locale} />
-
-      <div className="space-y-4">
+      <div className="max-w-3xl space-y-4">
         <p className="section-copy">{t("body1")}</p>
         <p className="section-copy">{t("body2")}</p>
         <p className="section-copy">{t("body3")}</p>
       </div>
 
-      <div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-border py-5">
+      <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-border pt-5">
         <div>
           <p className="meta-label">{t("nowLabel")}</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground">
@@ -166,10 +163,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
         </div>
       </div>
 
-      <section
-        id="about-skills"
-        className="space-y-5 border-t border-border pt-8 scroll-mt-32"
-      >
+      {/* After the biography: the strip lists the sections below it. */}
+      <AboutSubnav locale={locale} />
+
+      {/* No top rule: the subnav's own bottom rule is right above. */}
+      <section id="about-skills" className="space-y-5 scroll-mt-32">
         <h2 className="section-heading">{t("skillsTitle")}</h2>
         {/* SkillCategoryList sorts by group order itself; sorting here too
             just did the same work twice. */}
@@ -186,7 +184,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             {roles.map((entry, index) => (
               <li
                 key={`${entry.company}-${entry.period}`}
-                className="content-entry"
+                className="content-entry hover:bg-transparent"
               >
                 <ContentEntryIndex index={index} />
                 {/* ContentEntryBody already applies space-y-3. */}
@@ -232,7 +230,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             {communityRoles.map((entry, index) => (
               <li
                 key={`${entry.organization}-${entry.period}`}
-                className="content-entry"
+                className="content-entry hover:bg-transparent"
               >
                 <ContentEntryIndex index={index} />
                 <ContentEntryBody className="space-y-2">

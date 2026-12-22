@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { BrandMark } from "@/components/brand/brand-mark";
 
 /** Characters per second of the typing animation; 16 reads as a fast typist. */
 const CPS = 16;
@@ -48,18 +47,11 @@ export async function TerminalCard() {
   return (
     <div className="terminal-card" aria-hidden="true">
       <span className="terminal-watermark">dogancanyildiz</span>
-      {/* Steady block on purpose: the header's mark is the one that blinks on
-          a page (tests/motion.test.ts), and this card already has a live
-          caret of its own on the prompt line. */}
-      <BrandMark
-        height={64}
-        className="absolute top-8 right-8 hidden text-foreground md:block"
-      />
-      <div className="relative space-y-3 font-mono text-[0.8rem] leading-relaxed sm:text-[0.95rem]">
+      <div className="relative space-y-3 font-mono text-xs leading-relaxed sm:text-sm">
         {rows.map((row, index) => (
           <div key={row.cmd} className="space-y-1">
             <p className="text-foreground">
-              <span className="text-primary">~ $ </span>
+              <span className="text-muted-foreground">~ $ </span>
               <span
                 className="terminal-type"
                 style={{
@@ -88,7 +80,7 @@ export async function TerminalCard() {
           </div>
         ))}
         <p className="text-foreground">
-          <span className="text-primary">~ $ </span>
+          <span className="text-muted-foreground">~ $ </span>
           <span
             className="terminal-cursor terminal-cursor-final"
             style={{ ["--from" as string]: `${promptAt}s` }}

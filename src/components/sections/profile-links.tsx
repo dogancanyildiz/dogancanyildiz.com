@@ -1,36 +1,11 @@
-import type { ComponentType, SVGProps } from "react";
-import {
-  GithubIcon,
-  InstagramIcon,
-  LinkedinIcon,
-  MediumIcon,
-  ThreadsIcon,
-  TiktokIcon,
-  XIcon,
-  YoutubeIcon,
-} from "@/components/ui/brand-icon";
+import { PROFILE_ICONS } from "@/components/layout/social-links";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { outboundEvent } from "@/lib/analytics-events";
 import {
   SOCIAL_PROFILE_GROUPS,
   SOCIAL_PROFILES,
   type SocialProfileGroup,
-  type SocialProfileId,
 } from "@/lib/site";
-
-const ICONS: Record<SocialProfileId, ComponentType<SVGProps<SVGSVGElement>>> = {
-  linkedin: LinkedinIcon,
-  github: GithubIcon,
-  medium: MediumIcon,
-  youtube: YoutubeIcon,
-  x: XIcon,
-  instagram: InstagramIcon,
-  threads: ThreadsIcon,
-  tiktok: TiktokIcon,
-};
-
-const PILL_CLASS =
-  "tag-pill inline-flex min-h-7 items-center gap-1.5 normal-case tracking-normal text-foreground transition-colors hover:border-primary/40 hover:text-primary";
 
 interface ProfileLinksProps {
   /** Accessible name of the whole block, e.g. "Profiller". */
@@ -69,14 +44,14 @@ export function ProfileLinks({
           <p className="meta-label">{groupLabels[group]}</p>
           <ul className="flex flex-wrap gap-2">
             {profiles.map((profile) => {
-              const Icon = ICONS[profile.id];
+              const Icon = PROFILE_ICONS[profile.id];
               return (
                 <li key={profile.id}>
                   <a
                     href={profile.url}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className={PILL_CLASS}
+                    className="tag-pill tag-link"
                     {...outboundEvent(profile.url)}
                   >
                     <Icon className="size-3.5" />

@@ -190,7 +190,7 @@ describe("app/[lang] route tree", () => {
 
   it("keeps the html lang attribute and metadataBase in the root layout", () => {
     const layout = read("src/app/[lang]/layout.tsx");
-    expect(layout).toContain("<html lang={lang}");
+    expect(layout).toMatch(/<html\s+lang=\{lang\}/);
     // Dropping this resolves og:image against localhost, see docs/06-devops-ve-deploy.md.
     expect(layout).toContain("metadataBase: new URL(siteUrl())");
   });

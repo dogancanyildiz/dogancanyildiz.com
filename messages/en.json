@@ -7,6 +7,7 @@
   "nav": {
     "home": "Home",
     "breadcrumb": "Breadcrumb",
+    "toc": "Contents",
     "about": "About",
     "projects": "Projects",
     "blog": "Writing",
@@ -25,10 +26,8 @@
     "availableForWork": "Taking project and freelance work",
     "metricYearsLabel": "In production",
     "metricYearsValue": "5 years",
-    "metricProjectsLabel": "Shipped end to end",
+    "metricProjectsLabel": "At BerrSoft",
     "metricProjectsValue": "5 apps",
-    "metricFocusLabel": "Focus",
-    "metricFocusValue": "Full Stack + DevOps",
     "viewProjects": "View projects",
     "getInTouch": "Write what you need"
   },
@@ -42,7 +41,8 @@
     "latestPostsLink": "All posts",
     "skillsTitle": "The tools I work with",
     "skillsEyebrow": "Capabilities",
-    "skillsSubtitle": "The groups follow the delivery order: from the interface out to deployment, with the security layer underneath.",
+    "skillsSubtitle": "The technologies behind the projects on this site: interface, server and deployment. The numbers count the projects each one appears in.",
+    "skillsStackLink": "The full tech stack",
     "skillsServicesLink": "I keep the work I take on with these tools on the services page."
   },
   "footer": {
@@ -95,13 +95,13 @@
     "profileGroupProfessional": "Professional",
     "profileGroupContent": "Content",
     "profileGroupSocial": "Social",
-    "profilesLabel": "Profiles",
+    "profilesLabel": "Social profiles",
     "profileImageAlt": "Doğan Can YILDIZ, portrait photo",
     "emptyList": "Nothing listed here yet."
   },
   "projects": {
     "title": "Projects",
-    "description": "Every card names the role I held, the year of the project and the stack I used. The outcome line says what changed once the work was done.",
+    "description": "Projects are listed by year; every card names the role I held and the stack I used. The outcome line says what changed once the work was done.",
     "role": "Role",
     "stack": "Stack",
     "year": "Year",
@@ -208,7 +208,7 @@
   },
   "changelog": {
     "title": "Changelog",
-    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, left untranslated, mostly in Turkish. Dependency bumps and version syncs are left out.",
+    "description": "What changed on this site, release by release. Entries are the original commit messages, mostly in Turkish; dependency bumps are left out.",
     "features": "New",
     "fixes": "Fixes",
     "breaking": "Breaking",
@@ -280,7 +280,6 @@
       "topicPlaceholder": "Choose a topic",
       "topicWeb": "Web development",
       "topicDevops": "DevOps and infrastructure",
-      "topicSecurity": "Security",
       "topicOther": "Something else",
       "message": "Message",
       "messagePlaceholder": "Scope, deadline, anything already decided.",
@@ -422,7 +421,7 @@
     "s1Kanit": "That is how <koklu>Köklü Hukuk ve Danışmanlık</koklu> went: for a law firm in Etimesgut, Ankara, the logo, the interface design, the code and the deployment were mine, and the copy and the legal texts went in with the lawyer's approval. The site has been live since July 2024, and in July 2026 I rebuilt the architecture from scratch.",
     "s1p2": "Being bilingual means more than translated copy. The paths are localized as well: /tr/calisma-alanlari and /en/practice-areas are separate addresses, so each language has a page that stands on its own in search. On top of that sit ten practice area pages, a team page with the lawyer's profile, an FAQ, articles and the legal texts.",
     "s1p3": "I left out the CMS and the database. On a law firm site the content is known at build time and nothing changes per visitor, so the copy lives in typed content files and the pages render statically. Instead of a contact form there are phone, email and WhatsApp links: keeping no personal data on the server removes the compliance burden up front.",
-    "s1p5": "Design work is not limited to corporate sites: on <hubit>Hubit</hubit> I designed the interface and wrote the front end.",
+    "s1p5": "Interface work is not limited to corporate sites: on <hubit>Hubit</hubit>, a 3D team project, I built the performance panel and laid out the ground.",
     "s1Limit": "This shape does not fit every site. If your content changes a few times a week you need an editing layer, and that goes into the scope.",
     "s1LinkLabel": "Read the Köklü Hukuk case study",
     "s2Title": "Application development with Next.js and React",
@@ -434,7 +433,7 @@
     "s2Limit": "That has a visible limit: I am one person, I keep few jobs running at once, and I say when I can start in the first exchange.",
     "s3Title": "Deployment, Docker and CI/CD",
     "s3Pill": "DOCKER · COOLIFY · CI/CD",
-    "s3Kanit": "On <cargopilot>Cargo Pilot</cargopilot> I built the infrastructure as DevOps chapter lead, and the lesson that stayed with me is this: a pipeline only works once the team trusts it, and nobody deploys on a Friday when the way back is unclear. On the pipelines I set up I keep the way back as open as the way out.",
+    "s3Kanit": "On <cargopilot>Cargo Pilot</cargopilot> (now Stack Cargo) I built the infrastructure as DevOps chapter lead, and the lesson that stayed with me is this: a pipeline only works once the team trusts it, and nobody deploys on a Friday when the way back is unclear. On the pipelines I set up I keep the way back as open as the way out.",
     "s3p1": "I take deployment on its own as well. I package the application with Docker, set up the build and release steps on GitHub Actions, and run the result on Coolify, either on my server or on yours. The domain and the TLS certificate sit behind Traefik, and a push updates the site. This site ships on that same pipeline.",
     "s3Limit": "Here is the limit. Kubernetes clusters, cloud migrations and multi region architecture are not my area; I work on things that sit on one server or in a handful of containers, and I do not sell enterprise scale infrastructure consulting.",
     "s3LinkLabel": "How this site ships to my own server with Coolify",
@@ -473,7 +472,7 @@
     "faq6Q": "Is maintenance included?",
     "faq6A": "Maintenance is priced separately, because it is not a one time item. I kept the Köklü Hukuk site current for two years; small changes piled up until the architecture resisted every new request, and rebuilding came out cheaper than patching. The same question is worth asking early for your site: how different will it be in two years?",
     "intro": "Corporate sites, Next.js apps and deployment: design to server, one person to talk to.",
-    "overviewLabel": "Four services",
+    "overviewLabel": "Three services",
     "detailsTitle": "What each service includes",
     "getLabel": "What you get",
     "forLabel": "Who it is for",
@@ -497,12 +496,6 @@
     "s3Get4": "Domain and TLS certificate behind Traefik",
     "s3Get5": "A rollback path as clear as the deploy path",
     "s3For": "Applications that live on a single server or a few containers.",
-    "s4Summary": "Not sold separately: validation, a non-root container, a small surface.",
-    "s4Get1": "Input validation at the boundary",
-    "s4Get2": "Trusted state kept on the server",
-    "s4Get3": "A container taken off root",
-    "s4Get4": "A small exposed surface",
-    "s4Get5": "A rate limiter that reads the right header behind the proxy",
-    "s4For": "All three services above; it is not priced separately."
+    "s4Summary": "Not sold separately: validation, a non-root container, a small surface."
   }
 }

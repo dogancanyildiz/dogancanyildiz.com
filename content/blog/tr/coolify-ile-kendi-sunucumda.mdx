@@ -18,7 +18,7 @@ Bu siteyi yönetilen bir platformda barındırmak on dakikalık bir iş olurdu. 
 
 ## Hat nasıl çalışıyor
 
-Uygulama çok aşamalı bir Dockerfile ile derleniyor; `deps`, `builder` ve `runner` aşamaları ayrı, çalışan konteyner root olmayan bir kullanıcıya düşüyor ve yalnızca `.next/standalone`, `.next/static` ve `public` klasörlerini taşıyor. Açık kaynak, kendi sunucumda çalışan dağıtım platformu Coolify, GitHub App entegrasyonu üzerinden depoyu izliyor: main dalına giden her commit otomatik bir yayın tetikliyor, açılan her pull request kendi önizleme adresini alıyor. Önde Traefik duruyor, TLS sonlandırma ve yönlendirme orada.
+Uygulama çok aşamalı bir Dockerfile ile derleniyor; `deps`, `builder` ve `runner` aşamaları ayrı, çalışan konteyner root olmayan bir kullanıcıya düşüyor ve yalnızca `.next/standalone`, `.next/static` ve `public` klasörlerini taşıyor. Açık kaynak, kendi sunucumda çalışan dağıtım platformu Coolify, GitHub App entegrasyonu üzerinden depoyu izliyor: main dalına giden her commit otomatik bir yayın tetikliyor. Önde Traefik duruyor, TLS sonlandırma ve yönlendirme orada.
 
 ## Nerede tökezledim
 
