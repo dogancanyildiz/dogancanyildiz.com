@@ -47,11 +47,11 @@ export async function TerminalCard() {
   return (
     <div className="terminal-card" aria-hidden="true">
       <span className="terminal-watermark">dogancanyildiz</span>
-      <div className="relative space-y-3 font-mono text-[0.8rem] leading-relaxed sm:text-[0.85rem]">
+      <div className="relative space-y-3 font-mono text-xs leading-relaxed sm:text-sm">
         {rows.map((row, index) => (
           <div key={row.cmd} className="space-y-1">
             <p className="text-foreground">
-              <span className="text-primary">~ $ </span>
+              <span className="text-muted-foreground">~ $ </span>
               <span
                 className="terminal-type"
                 style={{
@@ -80,7 +80,7 @@ export async function TerminalCard() {
           </div>
         ))}
         <p className="text-foreground">
-          <span className="text-primary">~ $ </span>
+          <span className="text-muted-foreground">~ $ </span>
           <span
             className="terminal-cursor terminal-cursor-final"
             style={{ ["--from" as string]: `${promptAt}s` }}

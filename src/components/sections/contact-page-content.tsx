@@ -32,14 +32,10 @@ export function ContactPageContent({
               />
               <div className="min-w-0">
                 <p className="meta-label">{t("emailLabel")}</p>
-                {/* text-sm on its own is a 20px line box, and neither of these
-                  two links sits inside a sentence, so the inline exception to
-                  SC 2.5.8 does not cover them. min-h-6 is the same 24px floor
-                  the project card badges take; the 44px .tap-target is for
-                  standalone controls, not for a link under a label. */}
+                {/* The two direct ways to reach the owner: full 44px targets. */}
                 <a
                   href={`mailto:${CONTACT_EMAIL_PUBLIC}`}
-                  className="inline-block min-h-6 break-all text-sm text-primary underline-offset-4 hover:underline"
+                  className="link-action tap-target break-all"
                   {...outboundEvent(`mailto:${CONTACT_EMAIL_PUBLIC}`)}
                 >
                   {CONTACT_EMAIL_PUBLIC}
@@ -57,7 +53,7 @@ export function ContactPageContent({
                   href={whatsappHref(t("whatsappPrefill"))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-6 items-center text-sm text-primary underline-offset-4 hover:underline"
+                  className="link-action tap-target"
                   {...umamiEvent(UMAMI_EVENT.whatsappClick, {
                     surface: "contact",
                   })}
@@ -74,7 +70,7 @@ export function ContactPageContent({
               />
               <div>
                 <p className="meta-label">{t("locationLabel")}</p>
-                <span className="text-sm text-foreground">{t("location")}</span>
+                <p className="mt-2 text-sm text-foreground">{t("location")}</p>
               </div>
             </div>
           </div>
@@ -87,14 +83,9 @@ export function ContactPageContent({
             {/* The trust block says where a message goes; the retention detail
               lives on the Privacy page, so the claim carries a way to check
               it instead of restating the page here. */}
-            <p className="text-sm leading-relaxed">
-              <Link
-                href="/privacy"
-                className="text-primary underline-offset-4 hover:underline"
-              >
-                {t("privacyLink")}
-              </Link>
-            </p>
+            <Link href="/privacy" className="link-action tap-target">
+              {t("privacyLink")}
+            </Link>
           </div>
         </div>
 

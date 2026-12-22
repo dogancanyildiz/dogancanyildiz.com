@@ -125,6 +125,21 @@ export function ContactForm() {
     return errors;
   }
 
+  // One handler on the form: change events bubble, so this covers all four
+  // fields. The alert only says "check the fields", so it goes with the last
+  // field error; an alert that never had one (timeout, 429) stays.
+  function clearFieldError(e: React.ChangeEvent<HTMLFormElement>) {
+    const field = e.target.name as ContactField;
+    if (!fieldErrors[field]) {
+      return;
+    }
+    const remaining = { ...fieldErrors, [field]: undefined };
+    setFieldErrors(remaining);
+    if (!Object.values(remaining).some(Boolean)) {
+      setStatus("idle");
+    }
+  }
+
   // Sync on purpose: React does not observe the promise an async submit
   // handler returns, so a rejection escaping it would surface only as an
   // unhandled rejection and leave the form stuck on "loading".
@@ -249,6 +264,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      onChange={clearFieldError}
       noValidate
       className="w-full max-w-2xl space-y-6"
     >
@@ -365,7 +381,7 @@ export function ContactForm() {
         aria-live="polite"
         className={
           status === "success"
-            ? "rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary"
+            ? "rounded-xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm text-primary"
             : "sr-only"
         }
       >
@@ -377,7 +393,7 @@ export function ContactForm() {
         role="alert"
         className={
           status === "error"
-            ? "rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            ? "rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
             : "sr-only"
         }
       >

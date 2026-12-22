@@ -129,7 +129,7 @@ export function CredentialPreview({
         aria-label={enlargeLabel}
         // The slot keeps its width whether or not there is artwork, so the
         // names stay aligned down the whole section.
-        className="tap-target flex h-16 w-24 shrink-0 cursor-pointer items-center justify-center rounded-md"
+        className="tap-target flex h-16 w-24 shrink-0 cursor-pointer items-center justify-center rounded-md active:bg-accent"
       >
         <Image
           src={src}
@@ -164,7 +164,7 @@ export function CredentialPreview({
               type="button"
               onClick={close}
               aria-label={closeLabel}
-              className="tap-target -mr-2 -mt-2 flex cursor-pointer items-center justify-center rounded-md text-muted-foreground"
+              className="tap-target -mr-2 -mt-2 flex cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground active:bg-accent"
             >
               <X className="size-4" />
             </button>
@@ -186,7 +186,7 @@ export function CredentialPreview({
               href={verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap-target mt-1 inline-flex items-center text-sm text-primary underline underline-offset-4"
+              className="link-action tap-target mt-1"
               {...outboundEvent(verifyUrl)}
             >
               {/* The repeated word "Verify"/"Doğrula" is what a sighted

@@ -71,7 +71,7 @@ export async function LiveStatus({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary"
+      className="link-value"
     >
       {t("statusPage")}
       <span aria-hidden="true"> ↗</span>
@@ -126,7 +126,7 @@ export async function LiveStatus({ href }: { href: string }) {
               title={description}
               aria-label={description}
               className={cn(
-                "h-3 w-[3px] shrink-0 rounded-[1px] sm:h-4",
+                "h-3 w-[3px] shrink-0 sm:h-4",
                 STATE_COLOR[beat.status],
                 index < hiddenBeats && "hidden sm:block"
               )}

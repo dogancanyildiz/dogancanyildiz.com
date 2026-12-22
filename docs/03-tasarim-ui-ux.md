@@ -12,8 +12,9 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
    katmanında (yıl, stack etiketi, commit SHA, sertifika kimliği), Instrument
    Serif yalnızca blockquote ve OG kartında. Hepsi `src/fonts/` altındaki
    woff2'lerden `next/font/local` ile, `latin` + `latin-ext` ayrı yükleyiciyle.
-3. **Palet:** nötr gri/siyah-beyaz zemin; yeşil tek role indirildi: link, focus
-   ring ve "up" durumu. Teknoloji ve marka simgeleri her yerde tek renk
+3. **Palet:** nötr gri/siyah-beyaz zemin; yeşil yalnız link ve hover, focus
+   ring, birincil eylem ve "çalışıyor" durumu için (marka işareti ayrı).
+   Dekoratif ikon, onay işareti, adım numarası ve seçili öğe nötr. Teknoloji ve marka simgeleri her yerde tek renk
    (`currentColor`; `src/components/ui/tech-mark.tsx`, `brand-icon.tsx`).
 4. **Layout:** ana sayfa `Hero` -> seçili projeler -> `ExperienceSummary` ->
    `SkillsStrip` -> son yazılar -> `Systems` -> `ContactCta`. Container
@@ -58,6 +59,14 @@ doğruluyor (ölü CSS testi). Etiket tipografisi iki kademeli: bölüm etiketi
 `.eyebrow` 0.8125rem/0.12em, satır içi etiketler (`.meta-label`, `.tag-pill`)
 0.75rem/0.1em.
 
+Link tarifleri `globals.css`'te, yerine göre: cümle içinde `.link-text`, tek
+başına duran eylem `.link-action` (+ `.tap-target`), link olan değer (sürüm,
+hash, tarih) `.link-value`, gezinme `.link-nav`, etiket biçimli link `.tag-pill`
+ile birlikte `.tag-link`. "Seçili" görünümü tek: `.link-nav[aria-current]`,
+metin rengi ve 2px alt çizgi. Köşe yarıçapı: hap ve düğme `full`, panel `2xl`,
+form alanı `xl`, simge düğmesi `md`. Yazı boyutu Tailwind ölçeğinden seçilir,
+bileşende `text-[...]` yazılmaz.
+
 Tailwind kaynak taraması `source("../")` ile `src/`'ye kısıtlı; aksi halde
 dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
 
@@ -71,7 +80,8 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   Header'da yeşil blok imleç gibi yanıp sönüyor (1.06s step-end,
   `prefers-reduced-motion` açıkken sabit); footer'da sabit.
 - **Header kontrolleri düz:** dil değiştirici kapsül değil, TR önce, aktif dil
-  yeşil alt çizgi.
+  ortak "seçili" görünümünde (nötr alt çizgi). Mobil menüde ayrı başlık satırı
+  yok, kapatma düğmesi menü düğmesinin yerinde; sekiz profil simgesi 4x2.
 - **Statik ikonlar:** `src/app/favicon.ico`, `icon.png`, `apple-icon.png`;
   Apple ikonu opak (iOS saydam ikonu beyaza bindiriyor).
 - **OG kartı** (`src/lib/seo/og-layout.tsx`): sol üstte yeşil Geist Mono
@@ -100,7 +110,8 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   yazılı, kilit `close` olayına bağlı değil (Chrome Escape sonrası olayı
   göndermeyebiliyor). Eğitim satırlarında 40px okul amblemi slotu.
 - **Hizmetler** (`/hizmetler`): `PageHeader` + `ServicesSubnav`, SSS
-  bölümü yerel `<details>` ile.
+  bölümü yerel `<details>` ile. Üç hizmet kart; güvenlik satılmadığı için kesik
+  çizgili not, JSON-LD teklif listesinde de yok.
 - **Ölçüm:** izin bandı yok; Umami çerezsiz. Tracker'ı
   `src/components/umami-script.tsx` basıyor, özel olay adları
   `src/lib/analytics-events.ts`'te (`cv-download`, `contact-submit`,

@@ -472,7 +472,7 @@
     "faq6Q": "Bakım dahil mi?",
     "faq6A": "Teslimden sonrası ayrı konuşuluyor, çünkü bakım tek seferlik bir kalem değil. Köklü Hukuk sitesini iki yıl güncel tuttum; küçük değişiklikler birikince mimari her yeni istekte biraz daha direndi ve sonunda yeniden kurmak yamaya devam etmekten ucuza geldi. Sizin işiniz için de aynı soruyu erken sormak gerekiyor: bu site iki yıl sonra ne kadar değişmiş olacak?",
     "intro": "Kurumsal site, Next.js uygulaması ve yayına alma: tasarımdan sunucuya tek elden, tek muhatapla.",
-    "overviewLabel": "Dört hizmet",
+    "overviewLabel": "Üç hizmet",
     "detailsTitle": "Her hizmetin içinde ne var",
     "getLabel": "Ne alırsınız",
     "forLabel": "Kimin için",
@@ -496,12 +496,6 @@
     "s3Get4": "Traefik arkasında alan adı ve TLS sertifikası",
     "s3Get5": "Deploy yolu kadar açık bir geri alma yolu",
     "s3For": "Tek sunucuda ya da birkaç konteynerde duran uygulamalar.",
-    "s4Summary": "Ayrıca satılmaz: girdi doğrulaması, root'suz konteyner, küçük yüzey.",
-    "s4Get1": "Sınırda yapılan girdi doğrulaması",
-    "s4Get2": "Sunucuda tutulan güvenilen durum",
-    "s4Get3": "Root'tan çıkarılmış konteyner",
-    "s4Get4": "Küçük tutulan dış yüzey",
-    "s4Get5": "Proxy arkasında doğru başlıktan okunan hız sınırlayıcı",
-    "s4For": "Yukarıdaki üç hizmetin hepsi; ayrıca fiyatlanmaz."
+    "s4Summary": "Ayrıca satılmaz: girdi doğrulaması, root'suz konteyner, küçük yüzey."
   }
 }
