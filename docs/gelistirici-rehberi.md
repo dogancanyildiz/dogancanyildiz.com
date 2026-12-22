@@ -27,6 +27,7 @@ host yazardı.
 | `npm run verify:links`  | Proje canlı demo URL'leri ve sertifika doğrulama linklerinin HEAD/GET denetimi (`npm run build:content` önce); merge kapısı değil, `.github/workflows/links.yml` haftalık ve isteğe bağlı |
 | `npm run verify:docs`   | `docs/` ve deploy checklist'leri üzerinde yapısal kontroller (`scripts/verify-docs.mjs`), CI'da çalışır                                                                                   |
 | `npm run release:check` | `scripts/release-version.mjs` kuru koşu: `main`'e bir sonraki merge'in keseceği sürümü basar, hiçbir şey yazmaz                                                                           |
+| `npm run notes:edit`    | Deneme: notlar için yerel form editörü, http://localhost:4390/admin/index.html (yalnız Chromium)                                                                                          |
 | `npm run vendor:fonts`  | @fontsource paketlerindeki woff2 ve woff dosyalarını `src/fonts` ve `public/fonts/og`'ye kopyalar                                                                                         |
 
 ## Ortam değişkenleri
@@ -275,6 +276,12 @@ geliştirme zamanında `velite.config.ts` şemalarına karşı derler.
   `slug`, `translationKey`, `summary`, `category` (`velite.config.ts`'teki
   `NOTE_CATEGORIES`), `date`, `takeaways` (en az bir madde). `updated`,
   `terms`, `sources` (yalnızca `https://`) ve `draft` isteğe bağlı.
+- Not editörü (deneme): `npm run notes:edit`, sonra "Yerel Repo ile Çalış" ve
+  bu deponun klasörü. Sveltia CMS tarayıcıda çalışır, dosyaları doğrudan
+  `content/notes/` altına yazar; giriş ve token istemez, sitede yayınlanmaz.
+  Kod unpkg'den sabit sürümle gelir (`scripts/note-editor.mjs`). Kaydetmek
+  yayınlamak değildir: commit, PR ve sürüm aynı kalır. Kaydedilen eski notta
+  tırnak biçimi ve alan sırası değişir, metin aynı kalır.
 - `<locale>` klasör adından türetilir, yalnızca `en` veya `tr`; elde
   `locale` alanı yok.
 - İki dil dosyası AYNI `translationKey` değerini taşımalı; dil değiştirici,

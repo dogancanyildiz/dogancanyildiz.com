@@ -20,6 +20,7 @@
     "verify:links": "node scripts/audit-live-links.mjs",
     "verify:docs": "node scripts/verify-docs.mjs",
     "release:check": "node scripts/release-version.mjs --dry-run",
+    "notes:edit": "node scripts/note-editor.mjs",
     "vendor:fonts": "node scripts/vendor-fonts.mjs"
   },
   "engines": {
