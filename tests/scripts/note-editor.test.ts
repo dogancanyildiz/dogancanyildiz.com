@@ -12,7 +12,10 @@ describe("note editor form", () => {
 
   it("covers exactly the frontmatter the notes schema accepts", () => {
     const keys = [...schema.matchAll(/^ {6}(\w+): s\b/gm)].map((m) => m[1]!);
-    const editable = keys.filter((key) => key !== "path" && key !== "code");
+    // Computed by velite at build time, never written in the frontmatter.
+    const editable = keys.filter(
+      (key) => !["path", "code", "toc"].includes(key)
+    );
     expect(editable.length).toBeGreaterThan(5);
     expect(fields.filter((name) => name !== "body").sort()).toEqual(
       editable.sort()
