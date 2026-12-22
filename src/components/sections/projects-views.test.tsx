@@ -1,12 +1,24 @@
 // @vitest-environment jsdom
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { ProjectsViews } from "@/components/sections/projects-views";
 
 let query = "";
+let prerendering = false;
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
-  useSearchParams: () => new URLSearchParams(query),
+  useSearchParams: () => {
+    // What Next does in a static prerender: leave the boundary to the browser.
+    if (prerendering) throw new Error("bail out to client rendering");
+    return new URLSearchParams(query);
+  },
 }));
 
 beforeAll(() => {
@@ -76,6 +88,25 @@ describe("ProjectsViews", () => {
     expect(screen.getByText("list view")).toBeTruthy();
     expect(pressed("List")).toBe("true");
     expect(pressed("Tech stack")).toBe("false");
+  });
+
+  it("keeps the prerendered list in place when the browser takes over", async () => {
+    query = "";
+    prerendering = true;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(viewsElement());
+    prerendering = false;
+    document.body.append(container);
+    const prerendered = container.querySelector("p");
+    expect(prerendered?.textContent).toBe("list view");
+
+    render(viewsElement(), {
+      container,
+      hydrate: true,
+      onRecoverableError: () => {},
+    });
+    await waitFor(() => expect(container.querySelector("template")).toBeNull());
+    expect(container.querySelector("p")).toBe(prerendered);
   });
 
   it("opens the stack view from the localized query key", () => {
