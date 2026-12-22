@@ -57,6 +57,14 @@ describe("velite content schema", () => {
     expect(result.output).toMatch(/https:\/\//);
   }, 60_000);
 
+  // The rules have their own unit tests; this one holds the wiring, so a real
+  // build cannot quietly stop failing on them.
+  it("fails the shipped build on a summary that is too short", () => {
+    const result = runVelite("tests/fixtures/velite.seo.config.ts");
+    expect(result.status).not.toBe(0);
+    expect(result.output).toMatch(/notes\/tr\/short: summary is 4 characters/);
+  }, 60_000);
+
   // Exercises prepare()'s three translationKey/legacySlugs invariants
   // through the real pipeline in one build: a duplicate translationKey in
   // the same locale, a legacySlugs entry that shadows a sibling's live slug,

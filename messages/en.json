@@ -206,7 +206,7 @@
   },
   "changelog": {
     "title": "Changelog",
-    "description": "What changed on this site, release by release. Each line is generated from a commit that reached main; the entries are the original commit messages, left untranslated, mostly in Turkish. Dependency bumps and version syncs are left out.",
+    "description": "What changed on this site, release by release. Entries are the original commit messages, mostly in Turkish; dependency bumps are left out.",
     "features": "New",
     "fixes": "Fixes",
     "breaking": "Breaking",

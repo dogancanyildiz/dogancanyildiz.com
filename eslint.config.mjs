@@ -38,6 +38,7 @@ const eslintConfig = defineConfig([
     "tests/fixtures/.velite-invalid-links/**",
     "tests/fixtures/.velite-schema-fields/**",
     "tests/fixtures/.velite-duplicate-key/**",
+    "tests/fixtures/.velite-seo/**",
     // Local Claude Code state, including agent worktrees that carry their own
     // node_modules and .next output:
     ".claude/**",

@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeSlug from "rehype-slug";
 import rehypeShiki from "@shikijs/rehype";
 import { defineCollection, defineConfig, s } from "velite";
 import type { MdxOptions } from "velite";
+import { contentSeoIssues } from "./src/lib/content-seo";
 import { NOTE_CATEGORIES } from "./src/lib/note-categories";
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -401,5 +404,20 @@ export default defineConfig({
   },
   collections,
   mdx,
-  prepare: prepareContent,
+  prepare: (data, { config }) => {
+    prepareContent(data);
+    const { errors, warnings } = contentSeoIssues(
+      (["projects", "posts", "notes"] as const).flatMap((collection) =>
+        data[collection].map((entry) => ({
+          ...entry,
+          collection,
+          // Read here instead of through s.raw(), which would ship every
+          // body a second time in the .velite output.
+          body: readFileSync(join(config.root, `${entry.path}.mdx`), "utf8"),
+        }))
+      )
+    );
+    for (const warning of warnings) console.warn(`[seo] ${warning}`);
+    if (errors.length > 0) throw new Error(errors.join("\n"));
+  },
 });

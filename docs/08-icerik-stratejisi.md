@@ -73,6 +73,21 @@ Yeni içerik veya sertifika eklerken:
 
 Bakım ritmi: [trust-maintenance-checklist.md](./trust-maintenance-checklist.md).
 
+## Otomatik SEO, GEO ve AEO kontrolü
+
+`velite build` her içerik dosyasını `src/lib/content-seo.ts` ile denetler;
+taslaklar kapsam dışıdır.
+
+- **Derlemeyi durdurur:** `summary` 70-160 karakter dışındaysa (meta
+  description'dır), aynı dilde tekrar ediyorsa ya da gövdede en az iki `##`
+  bölümü yoksa.
+- **Yalnız uyarır (`[seo]` satırı):** 60 karakteri aşan başlık, site içi link
+  yokluğu, kaynaksız not, `coverAlt`'sız kapak, eksik çeviri.
+
+Statik sayfaların açıklamalarını aynı sınırla `tests/seo/content-seo.test.ts`
+tutar. Eşikler arama sonucundaki kesilmeye göre seçildi, bir sıralama kuralı
+değildir.
+
 ## Riskler ve tripwire'lar
 
 - **Blog sürdürülebilirliği.** İki ay üst üste yeni yazı ya da not gelmezse
