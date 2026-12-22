@@ -75,6 +75,7 @@ tests/fixtures/.velite-invalid/
 tests/fixtures/.velite-invalid-links/
 tests/fixtures/.velite-schema-fields/
 tests/fixtures/.velite-duplicate-key/
+tests/fixtures/.velite-seo/
 # velite compiles a config file into <config dir>/node_modules/, so the test
 # fixture configs under tests/fixtures leave this behind
 tests/fixtures/node_modules/

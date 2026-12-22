@@ -32,6 +32,12 @@ describe("content seo checks", () => {
   it.each([
     ["short summary", { summary: "x".repeat(DESCRIPTION_MIN - 1) }, "summary"],
     ["long summary", { summary: "x".repeat(DESCRIPTION_MAX + 1) }, "summary"],
+    ["a single section", { body: "[iç](/a)\n\n## Bir\n" }, "sections"],
+    [
+      "headings only inside frontmatter",
+      { body: "---\n## a\n## b\n---\n[iç](/a)\n" },
+      "sections",
+    ],
     [
       "headings only inside code",
       { body: "[iç](/a)\n\n```md\n## Bir\n## İki\n```\n" },

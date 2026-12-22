@@ -404,7 +404,7 @@ export default defineConfig({
   },
   collections,
   mdx,
-  prepare: (data) => {
+  prepare: (data, { config }) => {
     prepareContent(data);
     const { errors, warnings } = contentSeoIssues(
       (["projects", "posts", "notes"] as const).flatMap((collection) =>
@@ -413,7 +413,7 @@ export default defineConfig({
           collection,
           // Read here instead of through s.raw(), which would ship every
           // body a second time in the .velite output.
-          body: readFileSync(join("content", `${entry.path}.mdx`), "utf8"),
+          body: readFileSync(join(config.root, `${entry.path}.mdx`), "utf8"),
         }))
       )
     );

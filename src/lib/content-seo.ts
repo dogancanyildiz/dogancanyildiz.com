@@ -49,8 +49,10 @@ export function contentSeoIssues(entries: SeoEntry[]): {
     if (twin) errors.push(`${at}: same summary as ${twin}`);
     else summaries.set(key, at);
 
-    // Fenced code can hold "## " lines and links that are not the page's own.
-    const prose = entry.body.replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
+    // Frontmatter and fenced code can hold "## " lines and links that are not the page's own.
+    const prose = entry.body
+      .replace(/^---\r?\n[\s\S]*?\n---/, "")
+      .replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
     if ((prose.match(/^## \S/gm) ?? []).length < 2) {
       errors.push(
         `${at}: needs at least two "## " sections, answer engines quote by section`
