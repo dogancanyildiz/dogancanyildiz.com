@@ -27,8 +27,6 @@ export const config = {
   // Local mode never contacts the backend, but the editor requires one.
   backend: { name: "github", repo: "local/only" },
   media_folder: "content/images",
-  // Relative to content/notes/<locale>/, the form velite resolves and copies.
-  public_folder: "../../images",
   i18n: { structure: "multiple_folders", locales: ["tr", "en"] },
   output: { omit_empty_optional_fields: true },
   collections: [
@@ -37,6 +35,10 @@ export const config = {
       label: "Notlar",
       label_singular: "Not",
       folder: "content/notes",
+      // Relative to content/notes/<locale>/, the form velite resolves and
+      // copies. The editor refuses to start with a relative path at top level.
+      media_folder: "/content/images",
+      public_folder: "../../images",
       extension: "mdx",
       format: "yaml-frontmatter",
       create: true,

@@ -22,6 +22,11 @@ describe("note editor form", () => {
     );
   });
 
+  it("keeps the relative image path where the editor accepts it", () => {
+    expect(config).not.toHaveProperty("public_folder");
+    expect(config.collections[0]!.public_folder).toBe("../../images");
+  });
+
   it("knows every key the published notes use", () => {
     for (const locale of ["tr", "en"]) {
       for (const file of readdirSync(`content/notes/${locale}`)) {
