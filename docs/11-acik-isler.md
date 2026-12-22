@@ -1,6 +1,6 @@
 # Açık İşler
 
-Durum: v0.17.0 canlıda (2026-12-08); aşağıdakiler kapanmamış işler · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
+Durum: v0.18.0 canlıda (2026-12-23); aşağıdakiler kapanmamış işler · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
 
 Kapanan madde bu dosyadan silinir; gerekiyorsa ilgili dokümana tek cümleyle
 işlenir. Kapsam dışı bırakılan ve reddedilen öneriler (ikinci alan adı, X
