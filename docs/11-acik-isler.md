@@ -12,9 +12,9 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
       `speaking.tr` boş; Hakkımda blok boşken render etmiyor. Her kayıt
       `{ event, topic, date }`.
 - [ ] **Beş proje kapağı:** Stack Cargo, Bilet Satın Alma Sistemi, Wikonya,
-      Hubit, Not Ortalaması Hesaplayıcı. Bugün listede metin kapağıyla
-      görünüyorlar. Görsel gelince `content/images/<slug>-cover.<ext>` ve
-      frontmatter'a `cover` + `coverAlt`.
+      Hubit, Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
+      görünüyorlar (`project-motif-cover.tsx`). Gerçek ekran görüntüsü gelirse
+      `content/images/<slug>-cover.<ext>` ve frontmatter'a `cover` + `coverAlt`.
 - [ ] **Stack Cargo linki.** Eski demo (`cargopilot.divizyon.org`) 404 verdiği
       için kaldırıldı. Yeni adres canlıya çıkıp dışarıdan 200 verince
       `content/projects/*/cargo-pilot.mdx` dosyalarına `links.live` eklenir ve
