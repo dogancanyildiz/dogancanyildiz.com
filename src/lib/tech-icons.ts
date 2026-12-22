@@ -32,6 +32,7 @@ import {
   siPython,
   siQemu,
   siReact,
+  siRust,
   siShadcnui,
   siSqlite,
   siSwift,
@@ -80,6 +81,7 @@ const SKILL_ICONS: Record<string, TechIconData> = {
   Linux: siLinux,
   QEMU: siQemu,
   Go: siGo,
+  Rust: siRust,
   ClickUp: siClickup,
   Swift: siSwift,
   // SwiftUI has no mark of its own; the Swift logo stands for the pair.
@@ -160,6 +162,7 @@ const TECH_GROUP_OF: Record<string, Exclude<TechGroup, "other">> = {
   "Express.js": "runtime",
   ".NET": "runtime",
   Go: "runtime",
+  Rust: "runtime",
   SQLite: "data",
   MySQL: "data",
   PostgreSQL: "data",

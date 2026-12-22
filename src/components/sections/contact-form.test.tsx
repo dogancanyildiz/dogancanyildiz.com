@@ -285,8 +285,8 @@ describe("ContactForm submission", () => {
     // back to the placeholder with the rest of the fields.
     expect(screen.getByLabelText("Topic")).toHaveValue("");
     // Once the request is done the field takes changes again.
-    await user.selectOptions(screen.getByLabelText("Topic"), "security");
-    expect(screen.getByLabelText("Topic")).toHaveValue("security");
+    await user.selectOptions(screen.getByLabelText("Topic"), "other");
+    expect(screen.getByLabelText("Topic")).toHaveValue("other");
   });
 
   it("shows the timeout message when the request aborts", async () => {

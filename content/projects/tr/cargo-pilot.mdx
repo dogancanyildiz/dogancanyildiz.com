@@ -1,26 +1,31 @@
 ---
-title: Cargo Pilot
+title: Stack Cargo
 slug: cargo-pilot
 translationKey: cargo-pilot
-summary: Lojistik ekiplerin kağıt ve hesap tablosuyla yürüttüğü yük planlamasını devralan platform. Altyapıyı kurdum, yerleşim optimizasyonuna katkı verdim.
+summary: Lojistik ekiplerin kağıt ve hesap tablosuyla yürüttüğü yük planlamasını devralan platform. Divizyon'da Cargo Pilot adıyla başladı, bugün Stack Cargo olarak geliştiriyorum.
 role: DevOps Chapter Lead
 stack:
-  - Git
-  - GitHub Actions
+  - Rust
+  - TypeScript
+  - React
+  - Three.js
+  - PostgreSQL
   - Docker
+  - GitHub Actions
   - Linux
   - Coolify
+  - Git
 year: 2025
-links:
-  live: https://cargopilot.divizyon.org
-outcome: "Yerleşim kararını ürünün kendisi veriyor: plan hesap tablosu yerine ekranda çıkıyor ve platform canlıda çalışıyor."
+outcome: "Yerleşim kararını ürünün kendisi veriyor: araç içi yerleşim hesap tablosu yerine 3B sahnede çıkıyor. Yeni sürüm geliştiriliyor, henüz yayında değil."
 featured: true
 order: 4
 ---
 
 ## Ne yaptım
 
-Cargo Pilot, Divizyon'da geliştirdiğimiz, lojistik operasyonlarında kargo ve yük planlamasını dijitalleştiren bir web platformu. DevOps chapter'ının sorumluluğunu üstlendim: uygulamayı Docker ile konteynerleştirdim, derleme ve yayın adımlarını GitHub Actions üzerinde kurdum, tümünü yönetilen bir platform yerine kendi sunucumuzdaki [Coolify altyapısında](/yazilar/coolify-ile-kendi-sunucumda) çalıştırdım. Altyapı işinin yanında yük planlama optimizasyon algoritmasının çekirdeğine katkı verdim ve çok disiplinli ekibi Agile akışta, sprint planlama ve ClickUp üzerinde görev takibiyle koordine ettim.
+Stack Cargo, Divizyon'da Cargo Pilot adıyla başladığımız, lojistik operasyonlarında kargo ve yük planlamasını dijitalleştiren bir web platformu. DevOps chapter'ının sorumluluğunu üstlendim: uygulamayı Docker ile konteynerleştirdim, derleme ve yayın adımlarını GitHub Actions üzerinde kurdum, tümünü yönetilen bir platform yerine kendi sunucumuzdaki [Coolify altyapısında](/yazilar/coolify-ile-kendi-sunucumda) çalıştırdım. Altyapı işinin yanında yük planlama optimizasyon algoritmasının çekirdeğine katkı verdim ve çok disiplinli ekibi Agile akışta, sprint planlama ve ClickUp üzerinde görev takibiyle koordine ettim.
+
+Proje bugün Stack Cargo adıyla sürüyor. Backend'i ve yerleştirme motorunu Rust'a taşıdım; motor hem API'nin içinde hem WebAssembly olarak tarayıcıda çalışıyor, araç içi yerleşimi Three.js sahnesi gösteriyor. Kırılganlık, istif sınırı, dingil yükü ve boşaltma sırası gibi kısıtlar hesaba giriyor.
 
 ## Neden böyle kurgulandı
 

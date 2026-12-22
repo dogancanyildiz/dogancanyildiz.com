@@ -34,7 +34,7 @@ export function MobileMenu() {
         <Dialog.Overlay className="fixed inset-x-0 top-16 bottom-0 z-50 bg-background/85 backdrop-blur-sm" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 top-16 z-50 border-b border-border bg-background p-4 outline-none"
+          className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background p-4 outline-none"
         >
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted-foreground">
