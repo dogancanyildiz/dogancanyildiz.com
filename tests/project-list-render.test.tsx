@@ -7,10 +7,7 @@ import { ProjectList } from "@/components/sections/project-list";
 import { SkillsStrip } from "@/components/sections/skills-strip";
 import { getProjects, toProjectCardData } from "@/lib/content";
 import type { TechStackColumn } from "@/lib/tech-stack";
-import {
-  renderWithIntl,
-  resolveServerTree,
-} from "../../../tests/helpers/render";
+import { renderWithIntl, resolveServerTree } from "./helpers/render";
 
 vi.mock("next-intl/server", () => ({
   getTranslations: async () => (key: string) => key,

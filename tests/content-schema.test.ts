@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+// @ts-expect-error jsdom ships no types, and one parse is not worth @types.
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 import { notes, posts, projects } from "#site/content";
 import { MDXContent } from "@/components/content/mdx-content";
@@ -175,16 +177,11 @@ const tocOf = (toc: TocEntry[]) =>
 /** The h2 ids and texts the page really prints, read off the rendered body. */
 function renderedH2s(code: string): Array<{ id: string; title: string }> {
   const html = renderToStaticMarkup(createElement(MDXContent, { code }));
-  return [...html.matchAll(/<h2 id="([^"]*)">(.*?)<\/h2>/gs)].map(
-    ([, id = "", inner = ""]) => ({
-      id,
-      title: inner
-        .replace(/<[^>]+>/g, "")
-        .replaceAll("&quot;", '"')
-        .replaceAll("&#x27;", "'")
-        .replaceAll("&amp;", "&"),
-    })
-  );
+  const { document } = new JSDOM(html).window as Window;
+  return [...document.querySelectorAll("h2")].map((heading) => ({
+    id: heading.id,
+    title: heading.textContent ?? "",
+  }));
 }
 
 describe("table of contents", () => {
