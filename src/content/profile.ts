@@ -16,8 +16,6 @@ export interface SkillGroup {
   order: number;
   title: string;
   items: string[];
-  /** True for the stack categories shown on the home page. */
-  featured?: boolean;
 }
 
 export interface ExperienceEntry {
@@ -284,7 +282,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Tailwind CSS",
         "Bootstrap",
       ],
-      featured: true,
     },
     {
       id: "backend",
@@ -296,14 +293,12 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "PHP",
         "RESTful API design",
       ],
-      featured: true,
     },
     {
       id: "databases",
       order: 3,
       title: "Databases",
       items: ["PostgreSQL", "MySQL", "SQLite", "MongoDB"],
-      featured: true,
     },
     {
       id: "devops",
@@ -320,7 +315,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Go",
         "QEMU",
       ],
-      featured: true,
     },
     {
       id: "security",
@@ -332,7 +326,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Vulnerability assessment and exploitation",
         "SOC fundamentals",
       ],
-      featured: true,
     },
     {
       id: "networking",
@@ -387,7 +380,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Tailwind CSS",
         "Bootstrap",
       ],
-      featured: true,
     },
     {
       id: "backend",
@@ -399,14 +391,12 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "PHP",
         "RESTful API tasarımı",
       ],
-      featured: true,
     },
     {
       id: "databases",
       order: 3,
       title: "Veritabanları",
       items: ["PostgreSQL", "MySQL", "SQLite", "MongoDB"],
-      featured: true,
     },
     {
       id: "devops",
@@ -423,7 +413,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Go",
         "QEMU",
       ],
-      featured: true,
     },
     {
       id: "security",
@@ -435,7 +424,6 @@ export const skills: Record<Locale, SkillGroup[]> = {
         "Zafiyet analizi ve istismar",
         "SOC temelleri",
       ],
-      featured: true,
     },
     {
       id: "networking",

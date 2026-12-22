@@ -19,16 +19,19 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 4. **Layout:** ana sayfa `Hero` -> seçili projeler -> `ExperienceSummary` ->
    `SkillsStrip` -> son yazılar -> `Systems` -> `ContactCta`. Container
    `max-w-6xl` (`.page-shell`).
-5. **Projeler:** kart listesi, sağda (mobilde üstte) kapak slotu; ekran
-   görüntüsü yoksa slotu proje adı ve stack kısaltmalarıyla dolu bir metin
-   kapağı tutuyor (`project-list.tsx`). Liste yıla göre gruplu, numara
+5. **Projeler:** ilk proje tam genişlik kapakla öne çıkar, kalanı kart
+   listesi: sağda (lg altında üstte) kapak slotu, teknolojiler yalnız metin
+   (`project-list.tsx`). Ekran görüntüsü olmayan projenin kapağı projeye özgü
+   çizgisel motif (`project-motif-cover.tsx`). Ana sayfadaki `SkillsStrip`,
+   "Tech stack" görünümünün statik özetidir. Liste yıla göre gruplu, numara
    gruplar boyunca sürüyor. "Tech stack" görünümü aynı sayfada
    (`?gorunum=stack`, `?view=stack`); sayfa statik kalsın diye sorgu
    `useSearchParams` ile Suspense altında okunuyor (`projects-views.tsx`).
    Detay sayfasının künyesi ortak başlıkta: rol ve yıl üst satırda, sonuç,
    teknolojiler ve bağlantılar özetin altında.
 6. **Hareket:** JS animasyon katmanı yok. Yalnızca imleç yanıp sönmesi ve
-   kalıp açılışı gibi küçük CSS animasyonları, hepsi `prefers-reduced-motion`
+   kalıp açılışı gibi küçük CSS animasyonları ve listeden proje sayfasına
+   kapak geçişi (React `<ViewTransition>`), hepsi `prefers-reduced-motion`
    altında kapanıyor.
 7. **Erişilebilirlik:** WCAG 2.2 SC 2.5.8 tabanı (24x24 CSS px; kontroller ve
    metin bağlantıları 44px `.tap-target`), form durum mesajlarında

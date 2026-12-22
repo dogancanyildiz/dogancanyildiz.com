@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -141,21 +142,27 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </ArticleHeader>
 
       {project.cover ? (
-        <Image
-          src={project.cover.src}
-          // An empty alt marks the cover as decorative, which is what it is
-          // when the frontmatter says nothing about it: repeating the title
-          // that the h1 above already carries only makes a screen reader say
-          // the same words twice.
-          alt={project.coverAlt ?? ""}
-          width={project.cover.width}
-          height={project.cover.height}
-          placeholder="blur"
-          blurDataURL={project.cover.blurDataURL}
-          sizes="(min-width: 1024px) 72rem, 100vw"
-          className="w-full rounded-lg object-cover"
-          priority
-        />
+        <ViewTransition
+          name={`project-cover-${slug}`}
+          share="project-cover"
+          default="none"
+        >
+          <Image
+            src={project.cover.src}
+            // An empty alt marks the cover as decorative, which is what it is
+            // when the frontmatter says nothing about it: repeating the title
+            // that the h1 above already carries only makes a screen reader say
+            // the same words twice.
+            alt={project.coverAlt ?? ""}
+            width={project.cover.width}
+            height={project.cover.height}
+            placeholder="blur"
+            blurDataURL={project.cover.blurDataURL}
+            sizes="(min-width: 1024px) 72rem, 100vw"
+            className="w-full rounded-lg object-cover"
+            priority
+          />
+        </ViewTransition>
       ) : null}
 
       <ArticleBody toc={project.toc}>

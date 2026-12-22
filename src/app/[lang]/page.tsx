@@ -79,10 +79,7 @@ export default async function HomePage({
             as="h2"
             title={tHome("featuredTitle")}
             action={
-              <Link
-                href="/projects"
-                className="text-sm text-primary underline-offset-4 hover:underline"
-              >
+              <Link href="/projects" className="link-action tap-target text-sm">
                 {tHome("featuredLink")}
               </Link>
             }
@@ -104,10 +101,7 @@ export default async function HomePage({
               as="h2"
               title={tHome("latestPostsTitle")}
               action={
-                <Link
-                  href="/blog"
-                  className="text-sm text-primary underline-offset-4 hover:underline"
-                >
+                <Link href="/blog" className="link-action tap-target text-sm">
                   {tHome("latestPostsLink")}
                 </Link>
               }

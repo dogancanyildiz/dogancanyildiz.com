@@ -35,7 +35,7 @@ export async function SkillsStrip({ columns }: SkillsStripProps) {
               pathname: "/projects",
               query: { [tProjects("view.param")]: "stack" },
             }}
-            className="text-sm text-primary underline-offset-4 hover:underline"
+            className="link-action tap-target text-sm"
           >
             {t("skillsStackLink")}
           </Link>
@@ -63,7 +63,7 @@ export async function SkillsStrip({ columns }: SkillsStripProps) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="ml-auto font-mono text-[0.8125rem] text-primary tabular-nums"
+                      className="ml-auto font-mono text-[0.8125rem] text-muted-foreground tabular-nums"
                     >
                       {tech.count}
                     </span>
@@ -79,10 +79,7 @@ export async function SkillsStrip({ columns }: SkillsStripProps) {
       {/* One quiet line tying the toolset to the work I take on, so the skills
           section has a way through to the services page without a button. */}
       <p className="text-sm text-muted-foreground">
-        <Link
-          href="/services"
-          className="text-primary underline-offset-4 hover:underline"
-        >
+        <Link href="/services" className="link-action tap-target">
           {t("skillsServicesLink")}
         </Link>
       </p>

@@ -25,7 +25,7 @@ export async function ExperienceSummary({ locale }: ExperienceSummaryProps) {
         action={
           <Link
             href={{ pathname: "/about", hash: "about-experience" }}
-            className="text-sm text-primary underline-offset-4 hover:underline"
+            className="link-action tap-target text-sm"
           >
             {t("experienceLink")}
           </Link>
