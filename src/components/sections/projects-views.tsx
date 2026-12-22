@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useLayoutEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
@@ -31,26 +31,19 @@ interface ProjectsViewsProps {
  * List / Tech stack switch for the projects page.
  *
  * The page stays statically prerendered: the URL is read with
- * useSearchParams under a Suspense boundary, so the prerendered HTML carries
- * the list (the fallback) and the browser swaps in the view the query asks
- * for. Reading searchParams in the page itself would make the route dynamic.
+ * useSearchParams under a Suspense boundary, because reading searchParams in
+ * the page itself would make the route dynamic. Only that reader sits inside
+ * the boundary. With the list in there too, hydration threw the prerendered
+ * list away and drew it again, which restarted LCP for its first cover.
  */
-export function ProjectsViews(props: ProjectsViewsProps) {
-  return (
-    <Suspense fallback={<ViewsBody {...props} view="list" />}>
-      <ViewsFromUrl {...props} />
-    </Suspense>
-  );
-}
-
-function ViewsFromUrl(props: ProjectsViewsProps) {
-  const searchParams = useSearchParams();
-  const key = props.labels.param;
+export function ProjectsViews({ list, stack, labels }: ProjectsViewsProps) {
+  const [search, setSearch] = useState("");
+  const key = labels.param;
   const view: ProjectsView =
-    searchParams.get(key) === "stack" ? "stack" : "list";
+    new URLSearchParams(search).get(key) === "stack" ? "stack" : "list";
 
   const select = (next: ProjectsView) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(search);
     if (next === "stack") params.set(key, "stack");
     else params.delete(key);
     const query = params.toString();
@@ -63,19 +56,6 @@ function ViewsFromUrl(props: ProjectsViewsProps) {
     );
   };
 
-  return <ViewsBody {...props} view={view} onSelect={select} />;
-}
-
-function ViewsBody({
-  list,
-  stack,
-  labels,
-  view,
-  onSelect,
-}: ProjectsViewsProps & {
-  view: ProjectsView;
-  onSelect?: (view: ProjectsView) => void;
-}) {
   const options: [ProjectsView, string][] = [
     ["list", labels.list],
     ["stack", labels.stack],
@@ -83,6 +63,9 @@ function ViewsBody({
 
   return (
     <div className="space-y-8">
+      <Suspense fallback={null}>
+        <SearchReader onChange={setSearch} />
+      </Suspense>
       <div
         role="group"
         aria-label={labels.group}
@@ -100,7 +83,7 @@ function ViewsBody({
             key={value}
             type="button"
             aria-pressed={view === value}
-            onClick={() => onSelect?.(value)}
+            onClick={() => select(value)}
             className="relative min-h-10 rounded-full px-5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground"
           >
             {label}
@@ -115,4 +98,11 @@ function ViewsBody({
       )}
     </div>
   );
+}
+
+/** Before paint, so a shared ?gorunum=stack link does not flash the list. */
+function SearchReader({ onChange }: { onChange: (search: string) => void }) {
+  const search = useSearchParams().toString();
+  useLayoutEffect(() => onChange(search), [search, onChange]);
+  return null;
 }
