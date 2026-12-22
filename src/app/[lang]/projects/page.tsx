@@ -102,6 +102,7 @@ export default async function ProjectsPage({
               projects={group.projects}
               headingLevel="h3"
               startIndex={startIndex}
+              eagerFirstCover={startIndex === 0}
             />
           </section>
         );

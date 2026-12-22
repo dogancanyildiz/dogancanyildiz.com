@@ -30,7 +30,8 @@ export function ProfilePortrait({ src, alt, className }: ProfilePortraitProps) {
         fill
         sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 240px"
         quality={90}
-        priority
+        loading="eager"
+        fetchPriority="high"
         className="object-cover"
       />
     </div>

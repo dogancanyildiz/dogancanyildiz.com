@@ -25,7 +25,7 @@ export async function PostTagLinks({
           <Link
             href={{ pathname: "/blog/tag/[tag]", params: { tag } }}
             prefetch={false}
-            className="tag-pill min-h-6 normal-case tracking-normal no-underline transition-colors hover:border-primary/40 hover:text-primary"
+            className="tag-pill min-h-6 border-border-strong normal-case tracking-normal text-foreground no-underline transition-colors hover:border-primary/40 hover:text-primary"
           >
             {t(postTagKey(tag))}
           </Link>

@@ -29,7 +29,7 @@ const COVER_SLOT_CLASS =
  * to the 44px .tap-target used for standalone controls.
  */
 const BADGE_LINK_CLASS =
-  "tag-pill inline-flex min-h-6 items-center gap-1.5 normal-case tracking-normal transition-colors hover:border-primary/40 hover:text-primary";
+  "tag-pill inline-flex min-h-6 items-center gap-1.5 border-border-strong normal-case tracking-normal text-foreground transition-colors hover:border-primary/40 hover:text-primary";
 
 interface ProjectListProps {
   projects: ProjectCardData[];
@@ -37,6 +37,8 @@ interface ProjectListProps {
   headingLevel?: "h2" | "h3";
   /** Row number of the first card, so year bands keep one running count. */
   startIndex?: number;
+  /** Load the first cover eagerly: set where it is the page's LCP element. */
+  eagerFirstCover?: boolean;
 }
 
 /**
@@ -49,6 +51,7 @@ export async function ProjectList({
   projects,
   headingLevel = "h2",
   startIndex = 0,
+  eagerFirstCover = false,
 }: ProjectListProps) {
   const Heading = headingLevel;
   const [t, tA11y] = await Promise.all([
@@ -69,9 +72,7 @@ export async function ProjectList({
           <ContentEntryBody>
             <div className="flex flex-wrap items-center gap-2">
               <span className="tag-pill">{project.year}</span>
-              <span className="tag-pill max-w-full truncate">
-                {project.role}
-              </span>
+              <span className="tag-pill">{project.role}</span>
             </div>
 
             <div className="flex items-start gap-3">
@@ -174,6 +175,10 @@ export async function ProjectList({
                 sizes="(min-width: 1024px) 304px, (min-width: 640px) 688px, 100vw"
                 quality={75}
                 className="object-cover object-top"
+                loading={eagerFirstCover && index === 0 ? "eager" : "lazy"}
+                fetchPriority={
+                  eagerFirstCover && index === 0 ? "high" : undefined
+                }
                 placeholder={project.cover.blurDataURL ? "blur" : undefined}
                 blurDataURL={project.cover.blurDataURL}
               />

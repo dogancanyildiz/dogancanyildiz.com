@@ -1,26 +1,31 @@
 ---
-title: Cargo Pilot
+title: Stack Cargo
 slug: cargo-pilot
 translationKey: cargo-pilot
-summary: A platform that takes over load planning logistics teams ran on paper and spreadsheets. I set up the infrastructure and worked on the placement optimization.
+summary: A platform that takes over load planning logistics teams ran on paper and spreadsheets. It started at Divizyon as Cargo Pilot, and I now develop it as Stack Cargo.
 role: DevOps Chapter Lead
 stack:
-  - Git
-  - GitHub Actions
+  - Rust
+  - TypeScript
+  - React
+  - Three.js
+  - PostgreSQL
   - Docker
+  - GitHub Actions
   - Linux
   - Coolify
+  - Git
 year: 2025
-links:
-  live: https://cargopilot.divizyon.org
-outcome: "The product makes the placement call itself: the plan comes out on screen instead of in a spreadsheet, and the platform is live."
+outcome: "The product makes the placement call itself: the vehicle layout comes out in a 3D scene instead of a spreadsheet. The new version is in development and not live yet."
 featured: true
 order: 4
 ---
 
 ## What I did
 
-Cargo Pilot is a web platform built at Divizyon that digitizes cargo and load planning for logistics operations. I led the DevOps chapter: I containerized the application with Docker, wrote the GitHub Actions pipelines that build and release it, and ran the whole thing on [self-hosted Coolify infrastructure](/blog/self-hosting-with-coolify) instead of a managed platform. Alongside the infrastructure work I contributed to the core load planning optimization algorithm, and I coordinated a cross functional team in an Agile workflow with sprint planning and task tracking in ClickUp.
+Stack Cargo is a web platform we started at Divizyon under the name Cargo Pilot. It digitizes cargo and load planning for logistics operations. I led the DevOps chapter: I containerized the application with Docker, wrote the GitHub Actions pipelines that build and release it, and ran the whole thing on [self-hosted Coolify infrastructure](/blog/self-hosting-with-coolify) instead of a managed platform. Alongside the infrastructure work I contributed to the core load planning optimization algorithm, and I coordinated a cross functional team in an Agile workflow with sprint planning and task tracking in ClickUp.
+
+The project continues today as Stack Cargo. I moved the backend and the placement engine to Rust; the engine runs inside the API and, as WebAssembly, in the browser, and a Three.js scene shows the layout inside the vehicle. Constraints such as fragility, stacking limits, axle load and unloading order all feed the calculation.
 
 ## Why it was built this way
 

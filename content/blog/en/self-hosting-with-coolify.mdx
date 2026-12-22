@@ -16,7 +16,7 @@ Hosting this site on a managed platform would have taken ten minutes. Running it
 
 ## How the pipeline works
 
-The application is built by a multi stage Dockerfile with separate deps, builder and runner stages. The running container drops to a non root user and carries only the standalone output, the static assets and the public folder. Coolify, a self hosted, open source deployment platform, watches the repository through its GitHub App integration: every commit on the main branch triggers a deploy, and every pull request gets its own preview URL. Traefik sits in front and handles TLS termination and routing.
+The application is built by a multi stage Dockerfile with separate deps, builder and runner stages. The running container drops to a non root user and carries only the standalone output, the static assets and the public folder. Coolify, a self hosted, open source deployment platform, watches the repository through its GitHub App integration: every commit on the main branch triggers a deploy. Traefik sits in front and handles TLS termination and routing.
 
 ## Where it tripped me up
 

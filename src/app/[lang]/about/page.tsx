@@ -145,7 +145,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       <AboutSubnav locale={locale} />
 
-      <div className="space-y-4">
+      <div className="max-w-3xl space-y-4">
         <p className="section-copy">{t("body1")}</p>
         <p className="section-copy">{t("body2")}</p>
         <p className="section-copy">{t("body3")}</p>
@@ -186,7 +186,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             {roles.map((entry, index) => (
               <li
                 key={`${entry.company}-${entry.period}`}
-                className="content-entry"
+                className="content-entry hover:bg-transparent"
               >
                 <ContentEntryIndex index={index} />
                 {/* ContentEntryBody already applies space-y-3. */}
@@ -232,7 +232,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
             {communityRoles.map((entry, index) => (
               <li
                 key={`${entry.organization}-${entry.period}`}
-                className="content-entry"
+                className="content-entry hover:bg-transparent"
               >
                 <ContentEntryIndex index={index} />
                 <ContentEntryBody className="space-y-2">

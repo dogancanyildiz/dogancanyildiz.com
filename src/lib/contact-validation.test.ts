@@ -284,7 +284,7 @@ describe("MAX_BODY_BYTES", () => {
     return JSON.stringify({
       name: fill(character, MAX_NAME_LENGTH),
       email: fill(character, MAX_EMAIL_LENGTH),
-      topic: "security",
+      topic: "devops",
       message: fill(character, MAX_MESSAGE_LENGTH),
       [HONEYPOT_FIELD]: "",
     });

@@ -316,7 +316,6 @@ export function ContactForm() {
           <option value="">{t("topicPlaceholder")}</option>
           <option value="web">{t("topicWeb")}</option>
           <option value="devops">{t("topicDevops")}</option>
-          <option value="security">{t("topicSecurity")}</option>
           <option value="other">{t("topicOther")}</option>
         </NativeSelect>
         {fieldErrors.topic && (
