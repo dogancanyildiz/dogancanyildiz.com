@@ -41,7 +41,8 @@
     "latestPostsLink": "All posts",
     "skillsTitle": "The tools I work with",
     "skillsEyebrow": "Capabilities",
-    "skillsSubtitle": "The groups follow the delivery order: from the interface out to deployment, with the security layer underneath.",
+    "skillsSubtitle": "The technologies behind the projects on this site: interface, server and deployment. The numbers count the projects each one appears in.",
+    "skillsStackLink": "The full tech stack",
     "skillsServicesLink": "I keep the work I take on with these tools on the services page."
   },
   "footer": {
@@ -100,7 +101,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Every card names the role I held, the year of the project and the stack I used. The outcome line says what changed once the work was done.",
+    "description": "Projects are listed by year; every card names the role I held and the stack I used. The outcome line says what changed once the work was done.",
     "role": "Role",
     "stack": "Stack",
     "year": "Year",

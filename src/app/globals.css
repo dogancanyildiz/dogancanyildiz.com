@@ -436,46 +436,19 @@
     }
   }
 
-  /* Single colour technology box on project cards and the Tech stack view.
-     The stack is secondary information, so it stays muted until the row is
-     hovered or focused. */
+  /* Single colour technology box on the Tech stack view, its short form on
+     the home page and the setup page. */
   .tech-mark {
     @apply inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background/60 text-muted-foreground transition-colors;
   }
   .tech-mark-abbr {
     @apply font-mono text-[0.625rem] leading-none font-semibold tracking-tight;
   }
-  .content-entry:focus-within .tech-mark {
-    @apply border-border-strong text-foreground;
-  }
-  @media (hover: hover) {
-    .content-entry:hover .tech-mark {
-      @apply border-border-strong text-foreground;
-    }
-  }
 
-  /* Cover for a project without a screenshot: the name and its stack on a
-     fine grid, drawn from the tokens so it follows the theme. */
-  .project-text-cover {
-    @apply flex-col justify-between overflow-hidden rounded-lg border border-border/70 bg-card/60 p-4;
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 12px 12px;
-  }
-  .project-text-cover-title {
-    @apply line-clamp-3 text-lg leading-tight font-semibold text-foreground;
-  }
-  .project-text-cover-stack {
-    @apply font-mono text-xs leading-none tracking-wide text-muted-foreground;
+  /* Cover for a project without a screenshot: a line drawing over the name,
+     drawn from the tokens so it follows the theme. */
+  .project-motif-cover {
+    @apply flex flex-col gap-3 overflow-hidden rounded-lg border border-border/70 bg-card p-4 text-muted-foreground;
   }
 
   /* Lines between technologies used together in the Tech stack view. The
@@ -797,6 +770,28 @@
   .content-entry:hover {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+
+/* Project cover moving from its card to the detail page (<ViewTransition> in
+   project-list.tsx). The two crops differ, so both snapshots fill the moving
+   box instead of stretching. The pseudo-elements sit outside the `*` rule of
+   the reduced-motion block above, hence their own. */
+::view-transition-group(.project-cover) {
+  animation-duration: 320ms;
+  animation-timing-function: ease-out;
+}
+::view-transition-old(.project-cover),
+::view-transition-new(.project-cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

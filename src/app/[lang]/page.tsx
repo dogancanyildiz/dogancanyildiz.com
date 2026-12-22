@@ -15,14 +15,14 @@ import { WebSiteJsonLd } from "@/components/seo/website-jsonld";
 import { PageSection } from "@/components/layout/page-section";
 import { PageHeader } from "@/components/ui/page-header";
 import { Link } from "@/i18n/navigation";
-import { skills } from "@/content/profile";
-import { featuredSkillGroups } from "@/lib/skills";
 import {
   getHomeProjects,
   getPosts,
+  getProjects,
   toPostCardData,
   toProjectCardData,
 } from "@/lib/content";
+import { buildTechStack } from "@/lib/tech-stack";
 
 export function generateStaticParams() {
   return routing.locales.map((lang) => ({ lang }));
@@ -61,6 +61,7 @@ export default async function HomePage({
   const tMeta = await getTranslations({ locale, namespace: "metadata" });
   const tProjects = await getTranslations({ locale, namespace: "projects" });
   const projects = getHomeProjects(locale).map(toProjectCardData);
+  const stack = buildTechStack(getProjects(locale).map(toProjectCardData));
   const latestPosts = getPosts(locale).slice(0, 3).map(toPostCardData);
 
   return (
@@ -87,7 +88,7 @@ export default async function HomePage({
             }
           />
           {projects.length > 0 ? (
-            <ProjectList projects={projects} headingLevel="h3" />
+            <ProjectList projects={projects} headingLevel="h3" featureFirst />
           ) : (
             <p className="section-copy">{tProjects("empty")}</p>
           )}
@@ -95,7 +96,7 @@ export default async function HomePage({
 
         <ExperienceSummary locale={locale} />
 
-        <SkillsStrip groups={featuredSkillGroups(skills[locale])} />
+        <SkillsStrip columns={stack.columns} />
 
         {latestPosts.length > 0 ? (
           <div className="space-y-8">

@@ -1,9 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  ContentEntryBody,
-  ContentEntryIndex,
-} from "@/components/ui/content-entry";
+import { ContentEntryBody } from "@/components/ui/content-entry";
 import { PageHeader } from "@/components/ui/page-header";
 import { experience } from "@/content/profile";
 import type { Locale } from "@/lib/content";
@@ -35,8 +32,8 @@ export async function ExperienceSummary({ locale }: ExperienceSummaryProps) {
         }
       />
       <ul className="content-stack">
-        <li className="content-entry hover:bg-transparent">
-          <ContentEntryIndex index={0} />
+        {/* A single row, so no number and no column for one. */}
+        <li className="content-entry grid-cols-1 hover:bg-transparent sm:grid-cols-1">
           <ContentEntryBody className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="tag-pill">{latest.period}</span>

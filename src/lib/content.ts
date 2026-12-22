@@ -20,6 +20,8 @@ export interface CoverImage {
 }
 
 export interface ProjectCardData {
+  /** translationKey: the same in every locale, unlike the slug. */
+  key: string;
   slug: string;
   title: string;
   summary: string;
@@ -347,6 +349,7 @@ export function buildTranslationMap(locale: Locale): TranslationMap {
 
 export function toProjectCardData(project: Project): ProjectCardData {
   return {
+    key: project.translationKey,
     slug: project.slug,
     title: project.title,
     summary: project.summary,

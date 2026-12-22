@@ -41,7 +41,8 @@
     "latestPostsLink": "Tüm yazılar",
     "skillsTitle": "Çalıştığım araçlar",
     "skillsEyebrow": "Ne yapıyorum",
-    "skillsSubtitle": "Öbekler teslimat sırasına göre diziliyor: arayüzden yayına, en altta güvenlik katmanı.",
+    "skillsSubtitle": "Bu sitedeki projelerde kullandığım teknolojiler: arayüz, sunucu ve yayın tarafı. Sayılar kaç projede geçtiğini gösteriyor.",
+    "skillsStackLink": "Tech stack'in tamamı",
     "skillsServicesLink": "Bu araçlarla aldığım işleri hizmetler sayfasında topladım."
   },
   "footer": {
@@ -100,7 +101,7 @@
   },
   "projects": {
     "title": "Projeler",
-    "description": "Her kartta üstlendiğim rol, projenin yılı ve kullandığım teknolojiler yazıyor. Sonuç satırı da işin bitiminde neyin değiştiğini söylüyor.",
+    "description": "Projeler yıllara göre sıralı; her kartta üstlendiğim rol ve kullandığım teknolojiler yazıyor. Sonuç satırı da işin bitiminde neyin değiştiğini söylüyor.",
     "role": "Rol",
     "stack": "Teknolojiler",
     "year": "Yıl",
