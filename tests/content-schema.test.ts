@@ -2,7 +2,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+// @ts-expect-error jsdom ships no types, and one parse is not worth @types.
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
+import { notes, posts, projects } from "#site/content";
+import { MDXContent } from "@/components/content/mdx-content";
 import {
   findDuplicateLocaleKeyPairs,
   findLegacySlugConflicts,
@@ -145,7 +151,49 @@ describe("velite content schema", () => {
     expect(note.sources).toEqual([
       { title: "Example source", url: "https://example.com/source" },
     ]);
+
+    // Turkish letters, inline code, and a repeat that an h3 shifts by one.
+    const { toc, code } = post as { toc: TocEntry[]; code: string };
+    expect(toc.map((entry) => entry.title)).toEqual([
+      "Çığ, şöför ve İğne: ölçüm",
+      "Kurulum",
+      "next start ile Kurulum?",
+      "Kurulum",
+    ]);
+    expect(toc[1]?.url).toBe("#kurulum-1");
+    expect(toc[3]?.url).toBe("#kurulum-2");
+    expect(tocOf(toc)).toEqual(renderedH2s(code));
   }, 60_000);
+});
+
+interface TocEntry {
+  title: string;
+  url: string;
+}
+
+const tocOf = (toc: TocEntry[]) =>
+  toc.map(({ title, url }) => ({ id: url.slice(1), title }));
+
+/** The h2 ids and texts the page really prints, read off the rendered body. */
+function renderedH2s(code: string): Array<{ id: string; title: string }> {
+  const html = renderToStaticMarkup(createElement(MDXContent, { code }));
+  const { document } = new JSDOM(html).window as Window;
+  return [...document.querySelectorAll("h2")].map((heading) => ({
+    id: heading.id,
+    title: heading.textContent ?? "",
+  }));
+}
+
+describe("table of contents", () => {
+  // Titles are compared too: velite's s.toc() prints "undefined" for a bold or
+  // italic run inside a heading, which this catches before it ships.
+  it.each(
+    [...posts, ...notes, ...projects].map((entry) => [entry.path, entry])
+  )("links every h2 of %s to the id on the page", (_path, entry) => {
+    const { toc, code } = entry as { toc: TocEntry[]; code: string };
+    expect(toc.length).toBeGreaterThan(0);
+    expect(tocOf(toc)).toEqual(renderedH2s(code));
+  });
 });
 
 // These three are the pure checks prepareContent runs at build time (see

@@ -189,7 +189,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const translations = buildTranslationMap(lang);
 
   return (
-    <html lang={lang} className={fontVariables} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={fontVariables}
+      // Lets Next jump to the top on navigation despite the smooth scrolling in
+      // globals.css; without it the cover transition starts mid scroll.
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <ThemeProvider
           attribute="class"

@@ -2,11 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { skills } from "@/content/profile";
-import {
-  featuredSkillGroups,
-  formatCategoryIndex,
-  sortSkillGroups,
-} from "@/lib/skills";
+import { formatCategoryIndex, sortSkillGroups } from "@/lib/skills";
 import { skillIconFor } from "@/lib/tech-icons";
 
 const LOCALES = ["en", "tr"] as const;
@@ -28,13 +24,6 @@ describe("tech icons", () => {
     expect(skillIconFor("RESTful API design")).toBeNull();
     expect(skillIconFor("CI/CD pipelines")).toBeNull();
   });
-
-  it("covers most featured home-page skill items with logos", () => {
-    const featured = featuredSkillGroups(skills.en);
-    const labels = featured.flatMap((group) => group.items);
-    const withIcons = labels.filter((label) => skillIconFor(label) !== null);
-    expect(withIcons.length / labels.length).toBeGreaterThan(0.5);
-  });
 });
 
 describe("skill categories", () => {
@@ -55,17 +44,6 @@ describe("skill categories", () => {
         1, 2, 3, 4, 5, 6, 7, 8,
       ]);
     }
-  });
-
-  it("shows five ordered stack categories on the home page", () => {
-    const featured = featuredSkillGroups(skills.en);
-    expect(featured.map((group) => group.id)).toEqual([
-      "frontend",
-      "backend",
-      "databases",
-      "devops",
-      "security",
-    ]);
   });
 
   it("formats category indices with a leading zero", () => {

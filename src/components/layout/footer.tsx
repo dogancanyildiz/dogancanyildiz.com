@@ -20,7 +20,7 @@ import { UMAMI_EVENT, outboundEvent, umamiEvent } from "@/lib/analytics-events";
 // exception for inline targets does not cover them. The rows read taller for
 // it, which is the cost of a thumb sized target on a phone.
 const footerTextLinkClass =
-  "tap-target inline-flex items-center gap-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground";
+  "link-nav tap-target inline-flex items-center gap-2 text-sm";
 
 /** "" stays "", a valid instant is formatted, anything else is returned as is. */
 export function formatBuildDate(
@@ -81,10 +81,7 @@ export async function Footer() {
             {buildDate || buildSha ? (
               <p>
                 {buildDate ? (
-                  <Link
-                    href="/changelog"
-                    className="underline decoration-border-strong underline-offset-4 transition-colors hover:text-foreground"
-                  >
+                  <Link href="/changelog" className="link-value">
                     {t("footer.lastUpdated", { date: buildDate })}
                   </Link>
                 ) : null}
@@ -136,7 +133,7 @@ export async function Footer() {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL_PUBLIC}`}
-                  className="tap-target inline-flex min-w-0 items-center gap-2 break-all text-sm text-foreground transition-colors hover:text-primary"
+                  className="link-nav tap-target inline-flex min-w-0 items-center gap-2 break-all text-sm"
                   {...outboundEvent(`mailto:${CONTACT_EMAIL_PUBLIC}`)}
                 >
                   <Mail className="size-4 shrink-0" aria-hidden="true" />

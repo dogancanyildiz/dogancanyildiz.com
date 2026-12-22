@@ -6,10 +6,11 @@ import {
   setRequestLocale,
 } from "next-intl/server";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { ArticleBody } from "@/components/content/article-body";
+import { ArticleHeader } from "@/components/content/article-header";
 import { MDXContent } from "@/components/content/mdx-content";
 import { mdxComponents } from "@/components/content/mdx-components";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { PageSection } from "@/components/layout/page-section";
 import { PostTagLinks } from "@/components/sections/post-tag-links";
 import { ShareCard } from "@/components/sections/share-card";
@@ -82,32 +83,31 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <PageSection as="article">
       <JsonLd data={structuredData} />
-      <Breadcrumb
+      <ArticleHeader
         locale={locale}
-        items={[{ name: t("title"), href: "/blog" }, { name: post.title }]}
-      />
-
-      <header className="space-y-4 border-b border-border pb-6">
-        <p className="meta-label">
-          <time dateTime={post.date}>
+        section={{ name: t("title"), href: "/blog" }}
+        meta={[
+          <time key="date" dateTime={post.date}>
             {format.dateTime(new Date(post.date), {
               dateStyle: "long",
               timeZone: "UTC",
             })}
-          </time>
-          <span aria-hidden="true"> · </span>
-          {t("readingTime", { minutes: readingMinutes(post) })}
-        </p>
-        <h1 className="page-title">{post.title}</h1>
-        <p className="section-copy">{post.summary}</p>
+          </time>,
+          t("readingTime", { minutes: readingMinutes(post) }),
+        ]}
+        title={post.title}
+        summary={post.summary}
+      >
         <PostTagLinks tags={post.tags} />
-      </header>
+      </ArticleHeader>
 
-      <div className="prose-content">
-        <MDXContent code={post.code} components={mdxComponents} />
-      </div>
+      <ArticleBody toc={post.toc}>
+        <div className="prose-content">
+          <MDXContent code={post.code} components={mdxComponents} />
+        </div>
 
-      <ShareCard locale={locale} kind="post" slug={slug} title={post.title} />
+        <ShareCard locale={locale} kind="post" slug={slug} title={post.title} />
+      </ArticleBody>
 
       <ContactCta />
     </PageSection>

@@ -10,7 +10,6 @@ import {
 import { routing } from "@/i18n/routing";
 import type { AppLocale } from "@/i18n/routing";
 import { UMAMI_EVENT, umamiEvent } from "@/lib/analytics-events";
-import { cn } from "@/lib/utils";
 
 const localeLabels: Record<string, string> = {
   en: "EN",
@@ -117,8 +116,8 @@ export function LanguageSwitcher({ translations }: LanguageSwitcherProps) {
     <nav
       aria-label={t("languageLabel")}
       // Flat, like the nav links beside it: no pill, no box. The active
-      // locale carries the foreground colour and a primary underline, the
-      // hairline between the two is the same strong token the lockup uses.
+      // locale takes the shared .link-nav selected look, the hairline between
+      // the two is the same strong token the lockup uses.
       className="flex items-center font-mono"
     >
       {ordered.map((locale, index) => {
@@ -141,12 +140,7 @@ export function LanguageSwitcher({ translations }: LanguageSwitcherProps) {
               {...(isActive
                 ? {}
                 : umamiEvent(UMAMI_EVENT.localeSwitch, { to: locale }))}
-              className={cn(
-                "tap-target inline-flex items-center px-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-colors",
-                isActive
-                  ? "text-foreground underline decoration-primary decoration-2 underline-offset-8"
-                  : "text-muted-foreground no-underline hover:text-foreground"
-              )}
+              className="link-nav tap-target inline-flex items-center justify-center px-2.5 text-xs font-medium"
             >
               {localeLabels[locale]}
               <span className="sr-only"> ({localeNames[locale]})</span>

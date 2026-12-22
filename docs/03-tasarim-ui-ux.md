@@ -12,21 +12,26 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
    katmanında (yıl, stack etiketi, commit SHA, sertifika kimliği), Instrument
    Serif yalnızca blockquote ve OG kartında. Hepsi `src/fonts/` altındaki
    woff2'lerden `next/font/local` ile, `latin` + `latin-ext` ayrı yükleyiciyle.
-3. **Palet:** nötr gri/siyah-beyaz zemin; yeşil tek role indirildi: link, focus
-   ring ve "up" durumu. Teknoloji ve marka simgeleri her yerde tek renk
+3. **Palet:** nötr gri/siyah-beyaz zemin; yeşil yalnız link ve hover, focus
+   ring, birincil eylem ve "çalışıyor" durumu için (marka işareti ayrı).
+   Dekoratif ikon, onay işareti, adım numarası ve seçili öğe nötr. Teknoloji ve marka simgeleri her yerde tek renk
    (`currentColor`; `src/components/ui/tech-mark.tsx`, `brand-icon.tsx`).
 4. **Layout:** ana sayfa `Hero` -> seçili projeler -> `ExperienceSummary` ->
    `SkillsStrip` -> son yazılar -> `Systems` -> `ContactCta`. Container
    `max-w-6xl` (`.page-shell`).
-5. **Projeler:** kart listesi, sağda (mobilde üstte) kapak slotu; ekran
-   görüntüsü yoksa slotu proje adı ve stack kısaltmalarıyla dolu bir metin
-   kapağı tutuyor (`project-list.tsx`). Liste yıla göre gruplu, numara
+5. **Projeler:** ilk proje tam genişlik kapakla öne çıkar, kalanı kart
+   listesi: sağda (lg altında üstte) kapak slotu, teknolojiler yalnız metin
+   (`project-list.tsx`). Ekran görüntüsü olmayan projenin kapağı projeye özgü
+   çizgisel motif (`project-motif-cover.tsx`). Ana sayfadaki `SkillsStrip`,
+   "Tech stack" görünümünün statik özetidir. Liste yıla göre gruplu, numara
    gruplar boyunca sürüyor. "Tech stack" görünümü aynı sayfada
    (`?gorunum=stack`, `?view=stack`); sayfa statik kalsın diye sorgu
    `useSearchParams` ile Suspense altında okunuyor (`projects-views.tsx`).
-   Detay sayfasında 4 hücreli mono künye (Rol / Stack / Yıl / Sonuç).
+   Detay sayfasının künyesi ortak başlıkta: rol ve yıl üst satırda, sonuç,
+   teknolojiler ve bağlantılar özetin altında.
 6. **Hareket:** JS animasyon katmanı yok. Yalnızca imleç yanıp sönmesi ve
-   kalıp açılışı gibi küçük CSS animasyonları, hepsi `prefers-reduced-motion`
+   kalıp açılışı gibi küçük CSS animasyonları ve listeden proje sayfasına
+   kapak geçişi (React `<ViewTransition>`), hepsi `prefers-reduced-motion`
    altında kapanıyor.
 7. **Erişilebilirlik:** WCAG 2.2 SC 2.5.8 tabanı (24x24 CSS px; kontroller ve
    metin bağlantıları 44px `.tap-target`), form durum mesajlarında
@@ -57,6 +62,14 @@ doğruluyor (ölü CSS testi). Etiket tipografisi iki kademeli: bölüm etiketi
 `.eyebrow` 0.8125rem/0.12em, satır içi etiketler (`.meta-label`, `.tag-pill`)
 0.75rem/0.1em.
 
+Link tarifleri `globals.css`'te, yerine göre: cümle içinde `.link-text`, tek
+başına duran eylem `.link-action` (+ `.tap-target`), link olan değer (sürüm,
+hash, tarih) `.link-value`, gezinme `.link-nav`, etiket biçimli link `.tag-pill`
+ile birlikte `.tag-link`. "Seçili" görünümü tek: `.link-nav[aria-current]`,
+metin rengi ve 2px alt çizgi. Köşe yarıçapı: hap ve düğme `full`, panel `2xl`,
+form alanı `xl`, simge düğmesi `md`. Yazı boyutu Tailwind ölçeğinden seçilir,
+bileşende `text-[...]` yazılmaz.
+
 Tailwind kaynak taraması `source("../")` ile `src/`'ye kısıtlı; aksi halde
 dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
 
@@ -70,7 +83,8 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   Header'da yeşil blok imleç gibi yanıp sönüyor (1.06s step-end,
   `prefers-reduced-motion` açıkken sabit); footer'da sabit.
 - **Header kontrolleri düz:** dil değiştirici kapsül değil, TR önce, aktif dil
-  yeşil alt çizgi.
+  ortak "seçili" görünümünde (nötr alt çizgi). Mobil menüde ayrı başlık satırı
+  yok, kapatma düğmesi menü düğmesinin yerinde; sekiz profil simgesi 4x2.
 - **Statik ikonlar:** `src/app/favicon.ico`, `icon.png`, `apple-icon.png`;
   Apple ikonu opak (iOS saydam ikonu beyaza bindiriyor).
 - **OG kartı** (`src/lib/seo/og-layout.tsx`): sol üstte yeşil Geist Mono
@@ -79,6 +93,14 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
 
 ### Sayfa parçaları
 
+- **Detay başlığı** (`content/article-header.tsx`): yazı, not ve proje tek
+  sırayı paylaşıyor: sayfa yolu, üst bilgi satırı, başlık, özet, etiketler ve
+  eylemler. Türün kendi alanları üst bilgi satırına ve özetin altına giriyor.
+- **Okuma sütunu ve içindekiler** (`content/article-body.tsx`): gövde ve
+  altındaki kutular aynı 66ch sütununda. `lg` ve üstünde, en az üç h2 varsa
+  sağda yapışkan içindekiler; altında gizli. Liste derlemede velite `s.toc()`
+  ile çıkıyor, istemci JS'i yok; id'lerin `rehype-slug` ile aynı kaldığını
+  `tests/content-schema.test.ts` doğruluyor.
 - **Paylaş bloğu** (`share-card.tsx`): yazı ve proje sayfalarının sonunda,
   `ContactCta`'dan önce. Sayfanın kendi OG kartını, X/LinkedIn/WhatsApp/
   e-posta bağlantılarını ve "bağlantıyı kopyala" düğmesini gösteriyor; sonuç
@@ -91,7 +113,8 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   yazılı, kilit `close` olayına bağlı değil (Chrome Escape sonrası olayı
   göndermeyebiliyor). Eğitim satırlarında 40px okul amblemi slotu.
 - **Hizmetler** (`/hizmetler`): `PageHeader` + `ServicesSubnav`, SSS
-  bölümü yerel `<details>` ile.
+  bölümü yerel `<details>` ile. Üç hizmet kart; güvenlik satılmadığı için kesik
+  çizgili not, JSON-LD teklif listesinde de yok.
 - **Ölçüm:** izin bandı yok; Umami çerezsiz. Tracker'ı
   `src/components/umami-script.tsx` basıyor, özel olay adları
   `src/lib/analytics-events.ts`'te (`cv-download`, `contact-submit`,

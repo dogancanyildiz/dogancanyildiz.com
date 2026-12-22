@@ -7,7 +7,6 @@ import {
   Check,
   ChevronDown,
   Rocket,
-  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -82,9 +81,6 @@ function postSlugs(locale: Locale) {
   };
 }
 
-const inlineLinkClass = "text-primary underline underline-offset-4";
-const evidenceLinkClass =
-  "inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline";
 const sectionClass = "space-y-6 border-t border-border pt-10 scroll-mt-32";
 
 // Rich-text chunk renderers for the inline case and post links. Lower-cased
@@ -94,7 +90,7 @@ function renderProjectLink(slug: string, chunks: ReactNode) {
   return (
     <Link
       href={{ pathname: "/projects/[slug]", params: { slug } }}
-      className={inlineLinkClass}
+      className="link-text"
     >
       {chunks}
     </Link>
@@ -105,7 +101,7 @@ function renderPostLink(slug: string, chunks: ReactNode) {
   return (
     <Link
       href={{ pathname: "/blog/[slug]", params: { slug } }}
-      className={inlineLinkClass}
+      className="link-text"
     >
       {chunks}
     </Link>
@@ -215,25 +211,6 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         label: t("s3LinkLabel"),
       },
     },
-    {
-      id: "services-security",
-      icon: ShieldCheck,
-      name: t("navSecurity"),
-      title: t("s4Title"),
-      pill: t("s4Pill"),
-      summary: t("s4Summary"),
-      gets: [t("s4Get1"), t("s4Get2"), t("s4Get3"), t("s4Get4"), t("s4Get5")],
-      audience: t("s4For"),
-      body: [
-        t("s4p1"),
-        t.rich("s4p2", {
-          bilet: (chunks) => renderProjectLink(project.ticket, chunks),
-          ratelimit: (chunks) => renderPostLink(post.ccna, chunks),
-        }),
-      ],
-      limit: t("s4Limit"),
-      tags: [],
-    },
   ];
 
   const steps = [
@@ -256,8 +233,9 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
   const tNav = await getTranslations({ locale, namespace: "nav" });
 
-  // serviceType and the offer catalog name the same four entries the page
-  // prints below; areaServed carries the visible Konya/Türkiye pair.
+  // serviceType and the offer catalog name the three services the page prints
+  // below; security is not sold, so it is not an offer. areaServed carries
+  // the visible Konya/Türkiye pair.
   const serviceSchema = buildServices(locale, {
     name: t("h1"),
     description: t("lead"),
@@ -268,7 +246,6 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
       { name: t("s1Title") },
       { name: t("s2Title") },
       { name: t("s3Title") },
-      { name: t("s4Title") },
     ],
   });
   const faqSchema = buildFaqPage(
@@ -287,23 +264,23 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         description={t("intro")}
       />
 
-      {/* The four offers at a glance: an icon card grid, deliberately not the
+      {/* The three offers at a glance: an icon card grid, deliberately not the
           numbered row list the projects page uses, so the page reads as a
           menu of services rather than a portfolio. */}
       <section aria-labelledby="services-overview-heading">
         <h2 id="services-overview-heading" className="sr-only">
           {t("overviewLabel")}
         </h2>
-        <ul className="grid gap-2 sm:grid-cols-2 sm:gap-4">
+        <ul className="grid gap-2 sm:gap-4 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
             return (
               <li key={service.id}>
                 <a
                   href={`#${service.id}`}
-                  className="flex h-full items-start gap-3 rounded-2xl border border-border bg-card/50 px-4 py-3 transition-colors hover:border-primary/60 hover:bg-accent/35 sm:gap-4 sm:p-6"
+                  className="surface-panel flex h-full items-start gap-3 px-4 py-3 transition-colors hover:border-primary/60 hover:bg-accent/35 active:bg-accent sm:gap-4 sm:p-6"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary sm:size-12">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground sm:size-12">
                     <Icon className="size-5 sm:size-6" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 space-y-1">
@@ -319,6 +296,14 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
             );
           })}
         </ul>
+        {/* Not a fourth card: it is not sold, so it reads as a dashed note. */}
+        <p className="mt-2 rounded-2xl border border-dashed border-border-strong px-4 py-3 text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:px-6">
+          <a href="#services-security" className="link-action min-h-6">
+            {t("navSecurity")}
+          </a>
+          {" · "}
+          {t("s4Summary")}
+        </p>
       </section>
 
       <div className="space-y-5 border-y border-border py-6">
@@ -361,7 +346,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
               className="grid scroll-mt-32 gap-6 border-b border-border py-10 last:border-b-0 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]"
             >
               <header className="space-y-3 self-start md:sticky md:top-36">
-                <span className="flex size-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-muted text-foreground">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="tag-pill">{service.pill}</span>
@@ -378,7 +363,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
 
               <div className="min-w-0 space-y-6">
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                  <div className="rounded-xl border border-border bg-card/50 p-5">
+                  <div className="surface-panel p-5">
                     <h4 className="meta-label">{t("getLabel")}</h4>
                     <ul className="mt-3 space-y-2.5">
                       {service.gets.map((item) => (
@@ -387,7 +372,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                           className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground"
                         >
                           <Check
-                            className="mt-0.5 size-4 shrink-0 text-primary"
+                            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                             aria-hidden="true"
                           />
                           {item}
@@ -395,7 +380,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                       ))}
                     </ul>
                   </div>
-                  <div className="rounded-xl border border-border p-5">
+                  <div className="surface-panel p-5">
                     <h4 className="meta-label">{t("forLabel")}</h4>
                     <p className="mt-3 text-sm leading-relaxed text-foreground">
                       {service.audience}
@@ -425,7 +410,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                   <p>
                     <Link
                       href={service.evidence.href}
-                      className={evidenceLinkClass}
+                      className="link-action tap-target"
                     >
                       {service.evidence.label}
                       <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -451,6 +436,30 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         })}
       </section>
 
+      <section
+        id="services-security"
+        aria-labelledby="services-security-title"
+        className="max-w-4xl scroll-mt-32 space-y-4 rounded-2xl border border-dashed border-border-strong p-5 sm:p-6"
+      >
+        <p className="meta-label">{t("s4Pill")}</p>
+        <h2
+          id="services-security-title"
+          className="text-lg font-semibold leading-snug tracking-tight sm:text-xl"
+        >
+          {t("s4Title")}
+        </h2>
+        <p className="section-copy">{t("s4p1")}</p>
+        <p className="section-copy">
+          {t.rich("s4p2", {
+            bilet: (chunks) => renderProjectLink(project.ticket, chunks),
+            ratelimit: (chunks) => renderPostLink(post.ccna, chunks),
+          })}
+        </p>
+        <p className="limit-accent">
+          <span className="meta-label">{t("limitLabel")}</span> {t("s4Limit")}
+        </p>
+      </section>
+
       <section id="services-process" className={sectionClass}>
         <div className="space-y-2">
           <h2 className="section-heading">{t("processTitle")}</h2>
@@ -472,7 +481,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
               ) : null}
               <span
                 aria-hidden="true"
-                className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-background font-mono text-sm font-medium tabular-nums text-primary"
+                className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-border-strong bg-background font-mono text-sm font-medium tabular-nums text-foreground"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>

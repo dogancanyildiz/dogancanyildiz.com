@@ -110,6 +110,9 @@ const projects = defineCollection({
       order: s.number().int().min(1).max(999).default(100),
       path: s.path(),
       code: s.mdx(),
+      // h2 only; the ids come from the same slugger rehype-slug uses, and
+      // tests/content-schema.test.ts holds the two together.
+      toc: s.toc({ minDepth: 2, maxDepth: 2 }),
     })
     .transform((data) => ({ ...data, locale: localeFromPath(data.path) })),
 });
@@ -135,6 +138,7 @@ const posts = defineCollection({
       draft: s.boolean().default(false),
       path: s.path(),
       code: s.mdx(),
+      toc: s.toc({ minDepth: 2, maxDepth: 2 }),
       // Kept for its validation (an empty body is a schema error) and for the
       // field type; the counts themselves are replaced below.
       metadata: s.metadata(),
@@ -179,6 +183,7 @@ const notes = defineCollection({
       draft: s.boolean().default(false),
       path: s.path(),
       code: s.mdx(),
+      toc: s.toc({ minDepth: 2, maxDepth: 2 }),
     })
     .transform((data) => ({ ...data, locale: localeFromPath(data.path) })),
 });

@@ -8,7 +8,6 @@ import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { SocialLinks } from "./social-links";
 import { isNavItemActive, navItems } from "@/lib/nav";
-import { cn } from "@/lib/utils";
 
 interface HeaderProps {
   // Passed straight through to the language switcher; see the comment on
@@ -70,12 +69,7 @@ export function Header({ translations }: HeaderProps) {
                     <Link
                       href={href}
                       aria-current={isActive ? "page" : undefined}
-                      className={cn(
-                        "tap-target relative flex items-center text-sm no-underline transition-colors",
-                        isActive
-                          ? "font-medium text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
-                      )}
+                      className="link-nav tap-target flex items-center text-sm"
                     >
                       {t(key)}
                     </Link>

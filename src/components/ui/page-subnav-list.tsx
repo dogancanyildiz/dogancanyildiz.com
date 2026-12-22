@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
 
 interface PageSubnavItem {
   id: string;
@@ -67,7 +66,7 @@ export function PageSubnavList({ items, ariaLabel }: PageSubnavListProps) {
     >
       <div className="relative">
         {/* Edge fade so a scrollable strip signals there is more to either
-            side, instead of clipping the last pill outright. */}
+            side, instead of clipping the last item outright. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-background to-transparent sm:left-2"
@@ -85,12 +84,7 @@ export function PageSubnavList({ items, ariaLabel }: PageSubnavListProps) {
                   <a
                     href={`#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
-                    className={cn(
-                      "tap-target inline-flex items-center rounded-full px-3 py-1.5 text-sm no-underline transition-colors",
-                      isActive
-                        ? "bg-accent/60 text-foreground"
-                        : "text-muted-foreground hover:bg-accent/40 hover:text-foreground"
-                    )}
+                    className="link-nav tap-target inline-flex items-center px-3 text-sm"
                   >
                     {item.label}
                   </a>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * A post's tags as small pills, each linking to its tag page. `relative z-10`
- * lifts them above a card's stretched title link; min-h-6 keeps them at the
+ * lifts them above a card's stretched title link; .tag-link keeps them at the
  * 24px target floor, like the project badge links.
  */
 export async function PostTagLinks({
@@ -25,7 +25,7 @@ export async function PostTagLinks({
           <Link
             href={{ pathname: "/blog/tag/[tag]", params: { tag } }}
             prefetch={false}
-            className="tag-pill min-h-6 border-border-strong normal-case tracking-normal text-foreground no-underline transition-colors hover:border-primary/40 hover:text-primary"
+            className="tag-pill tag-link"
           >
             {t(postTagKey(tag))}
           </Link>

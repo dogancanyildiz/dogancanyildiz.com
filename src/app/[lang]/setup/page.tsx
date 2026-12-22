@@ -112,7 +112,7 @@ export default async function SetupPage({
                 id={`${group.key}-heading`}
                 className="text-lg font-semibold tracking-tight"
               >
-                <a href={`#${group.key}`} className="no-underline">
+                <a href={`#${group.key}`} className="inline-block no-underline">
                   {tGroup(group.key)}
                 </a>
               </h2>
@@ -140,7 +140,7 @@ export default async function SetupPage({
                               params: { slug: HERDR_PROJECT_SLUG },
                             }}
                             prefetch={false}
-                            className="text-foreground underline decoration-primary/60 underline-offset-4 transition-colors hover:text-primary"
+                            className="link-text"
                           >
                             {t("herdrProject")}
                           </Link>

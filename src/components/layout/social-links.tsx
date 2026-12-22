@@ -14,7 +14,7 @@ import { outboundEvent } from "@/lib/analytics-events";
 import { SOCIAL, SOCIAL_PROFILES, type SocialProfileId } from "@/lib/site";
 
 const ICON_LINK_CLASS =
-  "tap-target inline-flex items-center justify-center text-muted-foreground transition-colors hover:text-foreground";
+  "link-nav tap-target inline-flex items-center justify-center";
 
 export const PROFILE_ICONS: Record<
   SocialProfileId,
@@ -71,7 +71,13 @@ export function SocialLinks({
         ];
 
   return (
-    <div className="flex flex-wrap items-center">
+    // Eight 44px targets do not fit one phone row and wrapped with one icon
+    // left over; four columns make it two full rows.
+    <div
+      className={
+        profiles === "all" ? "grid grid-cols-4" : "flex flex-wrap items-center"
+      }
+    >
       {rows.map(({ id, url, label }) => {
         const Icon = PROFILE_ICONS[id];
         return (

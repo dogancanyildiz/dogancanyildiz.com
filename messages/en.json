@@ -7,6 +7,7 @@
   "nav": {
     "home": "Home",
     "breadcrumb": "Breadcrumb",
+    "toc": "Contents",
     "about": "About",
     "projects": "Projects",
     "blog": "Writing",
@@ -40,7 +41,8 @@
     "latestPostsLink": "All posts",
     "skillsTitle": "The tools I work with",
     "skillsEyebrow": "Capabilities",
-    "skillsSubtitle": "The groups follow the delivery order: from the interface out to deployment, with the security layer underneath.",
+    "skillsSubtitle": "The technologies behind the projects on this site: interface, server and deployment. The numbers count the projects each one appears in.",
+    "skillsStackLink": "The full tech stack",
     "skillsServicesLink": "I keep the work I take on with these tools on the services page."
   },
   "footer": {
@@ -99,7 +101,7 @@
   },
   "projects": {
     "title": "Projects",
-    "description": "Every card names the role I held, the year of the project and the stack I used. The outcome line says what changed once the work was done.",
+    "description": "Projects are listed by year; every card names the role I held and the stack I used. The outcome line says what changed once the work was done.",
     "role": "Role",
     "stack": "Stack",
     "year": "Year",
@@ -470,7 +472,7 @@
     "faq6Q": "Is maintenance included?",
     "faq6A": "Maintenance is priced separately, because it is not a one time item. I kept the Köklü Hukuk site current for two years; small changes piled up until the architecture resisted every new request, and rebuilding came out cheaper than patching. The same question is worth asking early for your site: how different will it be in two years?",
     "intro": "Corporate sites, Next.js apps and deployment: design to server, one person to talk to.",
-    "overviewLabel": "Four services",
+    "overviewLabel": "Three services",
     "detailsTitle": "What each service includes",
     "getLabel": "What you get",
     "forLabel": "Who it is for",
@@ -494,12 +496,6 @@
     "s3Get4": "Domain and TLS certificate behind Traefik",
     "s3Get5": "A rollback path as clear as the deploy path",
     "s3For": "Applications that live on a single server or a few containers.",
-    "s4Summary": "Not sold separately: validation, a non-root container, a small surface.",
-    "s4Get1": "Input validation at the boundary",
-    "s4Get2": "Trusted state kept on the server",
-    "s4Get3": "A container taken off root",
-    "s4Get4": "A small exposed surface",
-    "s4Get5": "A rate limiter that reads the right header behind the proxy",
-    "s4For": "All three services above; it is not priced separately."
+    "s4Summary": "Not sold separately: validation, a non-root container, a small surface."
   }
 }

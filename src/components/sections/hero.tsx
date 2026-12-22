@@ -42,7 +42,7 @@ export async function Hero() {
         <div className="space-y-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="eyebrow">{t("hero.location")}</span>
-            <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="meta-label inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
                 className="status-pulse size-1.5 rounded-full bg-status-up"
@@ -77,7 +77,7 @@ export async function Hero() {
                         href={metric.href}
                         prefetch={false}
                         aria-label={`${metric.label}: ${metric.value}`}
-                        className="text-foreground underline-offset-4 hover:text-primary hover:underline"
+                        className="link-value decoration-1 leading-8 sm:leading-9"
                       >
                         {metric.value}
                       </Link>
