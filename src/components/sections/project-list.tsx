@@ -72,9 +72,7 @@ export async function ProjectList({
           <ContentEntryBody>
             <div className="flex flex-wrap items-center gap-2">
               <span className="tag-pill">{project.year}</span>
-              <span className="tag-pill">
-                {project.role}
-              </span>
+              <span className="tag-pill">{project.role}</span>
             </div>
 
             <div className="flex items-start gap-3">
