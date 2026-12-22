@@ -56,7 +56,7 @@ export async function Breadcrumb({
                 {crumb.href && !isLast ? (
                   <Link
                     href={crumb.href}
-                    className="transition-colors hover:text-foreground"
+                    className="inline-flex min-h-6 min-w-6 items-center transition-colors hover:text-foreground"
                   >
                     {crumb.name}
                   </Link>

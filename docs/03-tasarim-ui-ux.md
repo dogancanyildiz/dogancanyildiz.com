@@ -24,7 +24,8 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
    gruplar boyunca sürüyor. "Tech stack" görünümü aynı sayfada
    (`?gorunum=stack`, `?view=stack`); sayfa statik kalsın diye sorgu
    `useSearchParams` ile Suspense altında okunuyor (`projects-views.tsx`).
-   Detay sayfasında 4 hücreli mono künye (Rol / Stack / Yıl / Sonuç).
+   Detay sayfasının künyesi ortak başlıkta: rol ve yıl üst satırda, sonuç,
+   teknolojiler ve bağlantılar özetin altında.
 6. **Hareket:** JS animasyon katmanı yok. Yalnızca imleç yanıp sönmesi ve
    kalıp açılışı gibi küçük CSS animasyonları, hepsi `prefers-reduced-motion`
    altında kapanıyor.
@@ -79,6 +80,14 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
 
 ### Sayfa parçaları
 
+- **Detay başlığı** (`content/article-header.tsx`): yazı, not ve proje tek
+  sırayı paylaşıyor: sayfa yolu, üst bilgi satırı, başlık, özet, etiketler ve
+  eylemler. Türün kendi alanları üst bilgi satırına ve özetin altına giriyor.
+- **Okuma sütunu ve içindekiler** (`content/article-body.tsx`): gövde ve
+  altındaki kutular aynı 66ch sütununda. `lg` ve üstünde, en az üç h2 varsa
+  sağda yapışkan içindekiler; altında gizli. Liste derlemede velite `s.toc()`
+  ile çıkıyor, istemci JS'i yok; id'lerin `rehype-slug` ile aynı kaldığını
+  `tests/content-schema.test.ts` doğruluyor.
 - **Paylaş bloğu** (`share-card.tsx`): yazı ve proje sayfalarının sonunda,
   `ContactCta`'dan önce. Sayfanın kendi OG kartını, X/LinkedIn/WhatsApp/
   e-posta bağlantılarını ve "bağlantıyı kopyala" düğmesini gösteriyor; sonuç

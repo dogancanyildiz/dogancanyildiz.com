@@ -1,13 +1,15 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactCta } from "@/components/sections/contact-cta";
+import { ArticleBody } from "@/components/content/article-body";
+import { ArticleHeader } from "@/components/content/article-header";
 import { MDXContent } from "@/components/content/mdx-content";
 import { mdxComponents } from "@/components/content/mdx-components";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { PageSection } from "@/components/layout/page-section";
 import { ShareCard } from "@/components/sections/share-card";
 import { Button } from "@/components/ui/button";
@@ -80,76 +82,63 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <PageSection as="article">
       <JsonLd data={structuredData} />
-      <Breadcrumb
+      <ArticleHeader
         locale={locale}
-        items={[
-          { name: t("title"), href: "/projects" },
-          { name: project.title },
+        section={{ name: t("title"), href: "/projects" }}
+        meta={[
+          <Fragment key="role">
+            <span className="sr-only">{t("role")}: </span>
+            {project.role}
+          </Fragment>,
+          <Fragment key="year">
+            <span className="sr-only">{t("year")}: </span>
+            {project.year}
+          </Fragment>,
         ]}
-      />
-
-      <header className="space-y-4">
-        <h1 className="page-title">{project.title}</h1>
-        <p className="section-copy">{project.summary}</p>
-      </header>
-
-      <dl className="grid gap-x-8 gap-y-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="space-y-1">
-          <dt className="meta-label">{t("role")}</dt>
-          <dd className="text-sm text-foreground">{project.role}</dd>
-        </div>
-        <div className="space-y-1">
-          <dt className="meta-label">{t("stack")}</dt>
-          <dd>
-            <ul className="flex flex-wrap gap-1.5">
-              {project.stack.map((item) => (
-                <li key={item}>
-                  <SkillTag label={item} />
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-        <div className="space-y-1">
-          <dt className="meta-label">{t("year")}</dt>
-          <dd className="text-sm text-foreground">{project.year}</dd>
-        </div>
-        <div className="space-y-1">
-          <dt className="meta-label">{t("outcome")}</dt>
-          <dd className="text-sm text-foreground">{project.outcome}</dd>
-        </div>
-      </dl>
-
-      {project.links.live || project.links.repo ? (
-        <div className="flex flex-wrap gap-3">
-          {project.links.live ? (
-            <Button asChild size="sm">
-              <a
-                href={project.links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ExternalLink className="size-4" />
-                {t("viewLive")}
-                <NewTabHint text={newTabHint} />
-              </a>
-            </Button>
-          ) : null}
-          {project.links.repo ? (
-            <Button asChild variant="outline" size="sm">
-              <a
-                href={project.links.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <GithubIcon className="size-4" />
-                {t("viewSource")}
-                <NewTabHint text={newTabHint} />
-              </a>
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
+        title={project.title}
+        summary={project.summary}
+      >
+        <p className="outcome-accent max-w-3xl">
+          <span className="meta-label">{t("outcome")}</span> {project.outcome}
+        </p>
+        <ul aria-label={t("stack")} className="flex flex-wrap gap-2">
+          {project.stack.map((item) => (
+            <li key={item} className="flex">
+              <SkillTag label={item} />
+            </li>
+          ))}
+        </ul>
+        {project.links.live || project.links.repo ? (
+          <div className="flex flex-wrap gap-3">
+            {project.links.live ? (
+              <Button asChild size="sm">
+                <a
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink className="size-4" />
+                  {t("viewLive")}
+                  <NewTabHint text={newTabHint} />
+                </a>
+              </Button>
+            ) : null}
+            {project.links.repo ? (
+              <Button asChild variant="outline" size="sm">
+                <a
+                  href={project.links.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GithubIcon className="size-4" />
+                  {t("viewSource")}
+                  <NewTabHint text={newTabHint} />
+                </a>
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </ArticleHeader>
 
       {project.cover ? (
         <Image
@@ -169,16 +158,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         />
       ) : null}
 
-      <div className="prose-content">
-        <MDXContent code={project.code} components={mdxComponents} />
-      </div>
+      <ArticleBody toc={project.toc}>
+        <div className="prose-content">
+          <MDXContent code={project.code} components={mdxComponents} />
+        </div>
 
-      <ShareCard
-        locale={locale}
-        kind="project"
-        slug={slug}
-        title={project.title}
-      />
+        <ShareCard
+          locale={locale}
+          kind="project"
+          slug={slug}
+          title={project.title}
+        />
+      </ArticleBody>
 
       <ContactCta scope="project" />
     </PageSection>

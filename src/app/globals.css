@@ -647,9 +647,31 @@
     padding: 0.5rem 1rem;
   }
 
+  /* Detail pages: reading column plus a sticky list of contents from lg. The
+     column repeats the prose font size because its 66ch resolves against it,
+     which is what keeps the boxes under the text at the text's own width. */
+  .article-layout {
+    @apply grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem];
+  }
+  .article-column {
+    @apply min-w-0 space-y-8 text-base sm:text-lg lg:col-start-1 lg:row-start-1;
+    max-width: 66ch;
+  }
+  .article-toc {
+    @apply hidden border-l border-border pl-5 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:block lg:max-h-[calc(100dvh-8rem)] lg:self-start lg:overflow-y-auto;
+  }
+
   .prose-content {
     @apply space-y-5 text-base leading-[1.6] text-foreground/85 sm:text-lg;
     max-width: 66ch;
+  }
+  /* A body that opens on a heading starts level with the contents list. */
+  .prose-content > :first-child {
+    @apply mt-0;
+  }
+  /* Clears the 4rem sticky header when a heading is the anchor target. */
+  .prose-content :is(h2, h3, h4) {
+    @apply scroll-mt-20;
   }
   .prose-content h2 {
     @apply mt-10 text-2xl leading-snug text-foreground;
