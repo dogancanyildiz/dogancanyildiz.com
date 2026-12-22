@@ -10,6 +10,29 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-22
+
+### Features
+
+- `12dedd9` tasarım turu, öne çıkan Kenet ve App Store güncellemesi (#191)
+- `3b45722` **seo**: içerik derlemede SEO, GEO ve AEO kurallarıyla denetleniyor (#189)
+- `e30b7c5` ilk ekran, liste hizası ve Stack Cargo vaka çalışması yenilendi (#188)
+
+### Fixes
+
+- `c93d2f6` **projects**: proje listesi açılışta ikinci kez çizilmiyor (#192)
+
+### Other
+
+- `5ef9921` proje kapağı maddesi motif kapağa göre güncellendi (#194)
+- `ff595a6` **projects**: Hubit ekip projesi olarak anlatılıyor (#193)
+- `9b0c2d3` **deps**: node imajı ve codeql-action güncellendi (#187)
+- `da932ed` **deps**: bump the npm-minor-patch group with 16 updates (#186)
+- `26ce586` belgeler koda göre tazelendi, eski plan arşivi kaldırıldı (#185)
+- `b289221` **release**: sync version v0.17.0 (#181)
+
+**Tam değişiklik listesi**: [v0.17.0...v0.18.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...v0.18.0)
+
 ## [0.17.0] - 2026-12-08
 
 ### Features
@@ -415,7 +438,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.15.0...v0.16.0
