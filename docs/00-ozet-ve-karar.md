@@ -60,10 +60,10 @@ App Router tabanı boş sayfada bile 127 KB); asıl kazanç prerender'dan geliyo
 
 | Bağımlılık | Sürüm | Not |
 | --- | --- | --- |
-| next | 16.5.0 | Majorlar Dependabot'ta ignore, elle yükseltilir |
+| next | 16.5.3 | Majorlar Dependabot'ta ignore, elle yükseltilir |
 | react / react-dom | 19.3.1 | |
 | tailwindcss | 4 | oklch token mimarisi + `@theme inline` |
-| next-intl | 4.16.3 | |
+| next-intl | 4.17.4 | |
 | velite | 0.4.0 | Exact pin, `^` yok; 0.x API kırılma riskine karşı |
 | nodemailer | ^10 | |
 | node | 24 | `.nvmrc` ve `engines.node >=24` |
