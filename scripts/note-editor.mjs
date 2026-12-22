@@ -10,6 +10,11 @@ import { pathToFileURL } from "node:url";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN } from "../src/lib/content-seo.ts";
 import { NOTE_CATEGORIES } from "../src/lib/note-categories.ts";
 
+// The hash covers this file only. The editor lazy loads its other chunks from
+// unpkg at pinned versions with no integrity check, in a page that can write to
+// the repository folder.
+// shortcut: trusts unpkg, install the package and serve it from here if the
+// trial becomes permanent.
 const CMS_URL = "https://unpkg.com/@sveltia/cms@5.18.0/dist/sveltia-cms.js";
 const CMS_INTEGRITY =
   "sha384-z0qYY7OT7YR2PYOi7wJ57LCCtaz+EI4DOC6DsQjF6zERgvu0FV35YvwhO/t1SPk/";
@@ -22,6 +27,8 @@ export const config = {
   // Local mode never contacts the backend, but the editor requires one.
   backend: { name: "github", repo: "local/only" },
   media_folder: "content/images",
+  // Relative to content/notes/<locale>/, the form velite resolves and copies.
+  public_folder: "../../images",
   i18n: { structure: "multiple_folders", locales: ["tr", "en"] },
   output: { omit_empty_optional_fields: true },
   collections: [

@@ -279,7 +279,8 @@ geliştirme zamanında `velite.config.ts` şemalarına karşı derler.
 - Not editörü (deneme): `npm run notes:edit`, sonra "Yerel Repo ile Çalış" ve
   bu deponun klasörü. Sveltia CMS tarayıcıda çalışır, dosyaları doğrudan
   `content/notes/` altına yazar; giriş ve token istemez, sitede yayınlanmaz.
-  Kod unpkg'den sabit sürümle gelir (`scripts/note-editor.mjs`). Kaydetmek
+  Kod unpkg'den sabit sürümle gelir; ana dosyanın özeti denetlenir, sonradan
+  yüklenen parçalarınki denetlenmez (`scripts/note-editor.mjs`). Kaydetmek
   yayınlamak değildir: commit, PR ve sürüm aynı kalır. Kaydedilen eski notta
   tırnak biçimi ve alan sırası değişir, metin aynı kalır.
 - `<locale>` klasör adından türetilir, yalnızca `en` veya `tr`; elde
