@@ -1,5 +1,4 @@
-import { ViewTransition } from "react";
-import { Fragment } from "react";
+import { Fragment, ViewTransition } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
