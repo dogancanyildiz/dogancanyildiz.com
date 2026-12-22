@@ -15,12 +15,13 @@ stack:
   - GitHub Actions
   - Next.js
 year: 2026
+updated: 2026-12-22
 links:
   live: https://www.kenet.app
   repo: https://github.com/dogancanyildiz/kenet
 cover: ../../images/kenet-cover.png
 coverAlt: "Kenet on three devices, in Turkish: the task Kanban board on an iPhone, a person page with a last-seen chart, and an iPad with the sidebar, the journal calendar and the Today screen. The plum and black app icon sits top left."
-outcome: "In TestFlight testing on iPhone, iPad and Mac, with the App Store release for iPhone and iPad in preparation; the website kenet.app is live. A vault in iCloud Drive stays behind as plain files Obsidian opens, even if the app is deleted."
+outcome: "Free on the App Store for iPhone and iPad, with the Mac version in review; the website kenet.app is live. A vault in iCloud Drive stays behind as plain files Obsidian opens, even if the app is deleted."
 featured: true
 order: 2
 ---
@@ -68,17 +69,19 @@ Three promises come before every decision: the data belongs to the user, nothing
 
 **The core does not depend on Apple.** The parser, the writer, the index, entity recognition, date parsing, goal tracking and summaries live in a separate Swift package with no UI or system framework underneath. CI builds and tests that package on Linux as well as macOS. The Linux build is the cheapest check that keeps an Apple dependency from leaking into the core, and if a client for another platform is ever written, the vault format is already there.
 
-**The losing side of a conflict is kept too.** Two devices can edit the same day offline. The merge I wrote for that is a pure function of the two versions' bytes and modification times: it matches lines by block id, then reads the result back and checks the invariant that no content went missing. If the invariant does not hold it returns no half-merged file; it takes the newer version and keeps the older one in a separate folder. An extra copy is harmless, a missing one is data loss. The function is written and tested in the core; a real two-device trial and the rest of safe writing in a synced vault are still open.
+**The losing side of a conflict is kept too.** Two devices can edit the same day offline. The merge I wrote for that is a pure function of the two versions' bytes and modification times: it matches lines by block id, then reads the result back and checks the invariant that no content went missing. If the invariant does not hold it returns no half-merged file; it takes the newer version and keeps the older one in a separate folder. An extra copy is harmless, a missing one is data loss. I did not count safe writing in a synced vault as done until it had been tried on two real devices, before the store release. What is still open is resolving, inside the app, the conflicting versions iCloud leaves behind as separate files; today the app only finds and lists them.
 
-**No account, no server.** The vault lives on the device or in iCloud Drive; the app collects no data and does not encrypt the vault, because encryption would break Obsidian compatibility. The revenue model is voluntary support: the app locks no feature.
+**No account, no server.** The vault lives on the device or in iCloud Drive; the app collects no data and does not encrypt the vault, because encryption would break Obsidian compatibility. The revenue model is voluntary support: the app locks no feature, and there are no ads or subscriptions.
 
 ## The website
 
-[kenet.app](https://www.kenet.app/en) lives in its own repository and follows the same setup as this site: Next.js, next-intl, Turkish at the root and English under `/en`, [on my own server with Coolify](/blog/self-hosting-with-coolify). The product's promise carries over to the site: no cookies, no third-party scripts, no analytics, not even a web font. The structured data has no rating and no price; until the app is in the store, neither would carry a real value. Every product sentence that goes out to search engines and language models, `llms.txt` included, is taken from the site's approved copy and a test locks that in: the site cannot tell a machine something the page does not say. The screenshots are not mockups either; they come from the app's automated screen tour, run on a sample vault filled with made-up names. The source is in [dogancanyildiz/kenet.app](https://github.com/dogancanyildiz/kenet.app).
+[kenet.app](https://www.kenet.app/en) lives in its own repository and follows the same setup as this site: Next.js, next-intl, Turkish at the root and English under `/en`, [on my own server with Coolify](/blog/self-hosting-with-coolify). The product's promise carries over to the site: no cookies, no third-party scripts, not even a web font; visits are counted by a cookieless Umami on my own server, and no IP address is stored. The structured data says what the store says: the price is zero and the category matches. The rating field is left out on purpose, because there is no real rating yet. Every product sentence that goes out to search engines and language models, `llms.txt` included, is taken from the site's approved copy and a test locks that in: the site cannot tell a machine something the page does not say. The screenshots are not mockups either; they come from the app's automated screen tour, run on a sample vault filled with made-up names. The source is in [dogancanyildiz/kenet.app](https://github.com/dogancanyildiz/kenet.app).
 
 ## Where it stands
 
-The project started on 2 October 2026 and the first release went out five days later. By mid-November nine items on the roadmap are still open; the main ones are safe writing in a synced vault, the Mac widgets, adapting the layout for foldable screens and the store release. The app is in internal TestFlight testing on iPhone, iPad and Mac; iPhone and iPad go to the store first, Mac follows. The app code is around 77 thousand lines of Swift; the test code is longer, at around 85 thousand. Snapshot tests compare the screens against recorded references, and CI records those references, not a local machine, because the Xcode and simulator version changes the pixels. The repository is public for reading, with all rights reserved.
+The project started on 2 October 2026 and the first release went out five days later. It [reached the App Store](https://apps.apple.com/us/app/kenet-journal-tasks/id6820208216) for iPhone and iPad on 8 December, and 1.0.1 followed on 16 December; the Mac version is in review. The release brought a short introduction before the vault is chosen, a map that opens around the last visited place, and fixes for most of the clipped text and weak contrast at large text sizes. The main open items are the Mac widgets, the layout for foldable screens and resolving conflicting versions inside the app.
+
+The app code is around 82 thousand lines of Swift; the test code is longer, at around 89 thousand. Snapshot tests compare the screens against recorded references, and CI records those references, not a local machine, because the Xcode and simulator version changes the pixels. The repository is public for reading, with all rights reserved.
 
 ## What I learned
 
