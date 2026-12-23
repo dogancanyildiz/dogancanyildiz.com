@@ -65,10 +65,10 @@
   "about": {
     "title": "About",
     "description": "How I work, and which jobs I turn down. I am the founder of Dravcore and a Full Stack & AI Product Engineer in Konya, Türkiye.",
-    "lead": "I am the founder of Dravcore, where I have been building my own products since August 2025. Since November 2024 I have also been a Full Stack developer at BerrSoft; I write the applications and put them into production.",
+    "lead": "I am the <dravcore>founder of Dravcore</dravcore>, where I have been building my own products since August 2025. Since November 2024 I have also been a Full Stack developer at BerrSoft; I write the applications and put them into production.",
     "body1": "When a job starts with me it stays with me to the end: I make the first architecture call, and I take the bug that turns up after launch. That leaves the client with something simple: when something breaks, nobody has to work out whose problem it is, and there is no coordination layer in between.",
-    "body2": "Networking and security turned into decisions here. After building a ticket purchasing application I ran a penetration test against my own code; the findings rewrote its input validation and its session handling, and moved the container off root. How a system is deployed and what it exposes decides as much as how the code is written.",
-    "body3": "The work I take is building a web application and putting it into production. I do not take paid security audits; the test above sat inside a training program. Networking and security are the layer underneath what I deliver. Outside work I spent two years organizing GDG Konya and sat on the GDG Cloud Konya core team.",
+    "body2": "Networking and security turned into decisions here. After building <bilet>a ticket purchasing application</bilet> I ran a penetration test against my own code; the findings rewrote its input validation and its session handling, and moved the container off root. How a system is deployed and what it exposes decides as much as how the code is written.",
+    "body3": "The work I take is <hizmetler>building a web application and putting it into production</hizmetler>. I do not take paid security audits; the test above sat inside a training program. Networking and security are the layer underneath what I deliver. Outside work I spent two years organizing GDG Konya and sat on the GDG Cloud Konya core team.",
     "nowLabel": "Now",
     "now": "I work full time at BerrSoft, and my Mathematics and Computer Science studies at Necmettin Erbakan University are still running.",
     "locationLabel": "Location",
@@ -101,6 +101,7 @@
   },
   "projects": {
     "title": "Projects",
+    "metaTitle": "Projects: Next.js, SwiftUI and 3D web work",
     "description": "Projects are listed by year; every card names the role I held and the stack I used. The outcome line says what changed once the work was done.",
     "role": "Role",
     "stack": "Stack",
@@ -108,6 +109,7 @@
     "yearCount": "{count, plural, one {# project} other {# projects}}",
     "outcome": "Outcome",
     "viewLive": "Live site",
+    "viewAppStore": "App Store",
     "viewSource": "Source",
     "empty": "No projects published yet.",
     "view": {
@@ -157,6 +159,7 @@
   },
   "blog": {
     "title": "Writing",
+    "metaTitle": "Writing: Docker, Coolify and web security",
     "description": "Posts that come out of the systems I set up and the mistakes I run into. I write in Turkish first and translate some of them into English later.",
     "readingTime": "{minutes} min read",
     "empty": "No posts yet.",
@@ -218,6 +221,7 @@
   },
   "notes": {
     "title": "Notes",
+    "metaTitle": "Notes: Next.js, Coolify and security decisions",
     "description": "Short technical decisions I made while building this site: what I picked, why, and where I stopped. Shorter than the posts, each one about a single decision.",
     "empty": "No notes yet.",
     "count": "{count, plural, one {# note} other {# notes}}",
@@ -253,6 +257,7 @@
   },
   "contact": {
     "title": "Contact",
+    "metaTitle": "Contact: website and app projects",
     "description": "Tell me about your website or app project; we can settle the scope and the first step from there.",
     "intro": "Tell me what you want built. I will say plainly whether it fits what I have on.",
     "ctaTitle": "Something you need built?",

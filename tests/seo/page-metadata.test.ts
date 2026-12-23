@@ -230,6 +230,23 @@ describe("page openGraph metadata", () => {
     }
   );
 
+  it("titles a project tab with seoTitle and falls back to the visible title", async () => {
+    const project = getProject("tr", "kenet");
+    if (!project?.seoTitle) throw new Error("kenet lost its seoTitle");
+    const { generateMetadata } =
+      await import("@/app/[lang]/projects/[slug]/page");
+    const params = Promise.resolve({ lang: "tr", slug: "kenet" });
+    const { seoTitle } = project;
+
+    expect(pageTitle(await generateMetadata({ params }))).toBe(seoTitle);
+    try {
+      project.seoTitle = undefined;
+      expect(pageTitle(await generateMetadata({ params }))).toBe("Kenet");
+    } finally {
+      project.seoTitle = seoTitle;
+    }
+  });
+
   it.each([...routing.locales])(
     "%s default title says what he does, not only who he is",
     async (locale) => {

@@ -22,6 +22,12 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 7. **Her detay sayfası kendi OG kartını basar.**
 8. **`NEXT_PUBLIC_SITE_URL` build'de zorunlu:** eksikse build düşer
    (`src/lib/env.ts`); yanlış domain'e sessiz fallback yok.
+9. **Sekme başlığı görünen başlıktan ayrılabilir** (2026-12-23): projede
+   isteğe bağlı `seoTitle` (en çok 50 karakter), liste sayfalarında ve
+   İletişim'de `metaTitle` mesajı. H1, kart, breadcrumb, şema `name` ve OG
+   kartı görünen başlıkta kalır; `og:title` sekme başlığını izler.
+10. **Hakkımda `ProfilePage`'dir**, tam `Person` düğümü `mainEntity` içinde
+    durur. `SoftwareApplication` eklenmez: Google puan ya da yorum istiyor.
 
 ## Uygulama
 
@@ -54,8 +60,9 @@ gerçek render yapıp PNG imzasını doğruluyor.
 `Person` `@id` `https://www.dogancanyildiz.com/#person`, `WebSite` `@id`
 `/#website`; ikisinin `url`'i varsayılan dilin kökü. Detay şemalarında `image`
 sayfanın kendi OG kartı, `publisher`/`author` `#person`'a referans,
-`dateModified = updated ?? date`. `CreativeWork` `sameAs` alanında projenin
-canlı adresi ve deposu; `TechArticle` `citation` alanı notun `sources`
+`dateModified = updated ?? date`. `WebSite` `alternateName` ana sayfada
+görünen `dogancanyildiz.com`. `CreativeWork` `sameAs` alanında projenin
+canlı adresi, varsa App Store sayfası ve deposu; `TechArticle` `citation` alanı notun `sources`
 listesi. Sertifikalar Person üzerinde `hasCredential`. Şemalar
 `src/lib/seo/jsonld.ts`'te; `JsonLd` bileşeni `<` karakterini kaçırıyor.
 

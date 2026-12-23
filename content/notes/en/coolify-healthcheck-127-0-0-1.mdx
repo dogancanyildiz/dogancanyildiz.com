@@ -39,4 +39,4 @@ The fix is a single field: I left the health check enabled in the Coolify UI and
 
 I wrote my own `HEALTHCHECK` line with the same lesson. It does not rely on curl or wget; it calls `http://127.0.0.1:<PORT>/api/health` with node's built-in `fetch`, which the image already has. That way I do not add a package to the image just for a health check. The container also runs as the image's ready made `node` user, not as root, and the standalone output carries only the `.next/standalone`, `.next/static` and `public` folders.
 
-I described the whole pipeline and where I stumbled in the [Coolify post](/en/blog/self-hosting-with-coolify); this note is the short record of one rough edge from it.
+I described the whole pipeline and where I stumbled in the [Coolify post](/blog/self-hosting-with-coolify); this note is the short record of one rough edge from it.

@@ -65,10 +65,10 @@
   "about": {
     "title": "Hakkımda",
     "description": "Dravcore'un kurucusuyum; Konya'da Full Stack geliştirici ve AI Product Engineer olarak çalışıyorum. Nasıl çalıştığımı ve hangi işi almadığımı yazdım.",
-    "lead": "Dravcore'un kurucusuyum, Ağustos 2025'ten beri kendi ürünlerimi orada geliştiriyorum. Kasım 2024'ten beri de BerrSoft'ta Full Stack geliştiriciyim; uygulamayı yazma ve yayına alma işi bende.",
+    "lead": "<dravcore>Dravcore'un kurucusuyum</dravcore>, Ağustos 2025'ten beri kendi ürünlerimi orada geliştiriyorum. Kasım 2024'ten beri de BerrSoft'ta Full Stack geliştiriciyim; uygulamayı yazma ve yayına alma işi bende.",
     "body1": "Bir iş bende başlıyorsa sonuna kadar bende kalıyor: ilk mimari kararını da ben veriyorum, yayından sonra gelen hatayı da ben karşılıyorum. Karşı taraf için sonucu basit: bir şey bozulduğunda kimin bakacağını sormak gerekmiyor, arada koordinasyon katmanı yok.",
-    "body2": "Ağ ve güvenlik tarafı bende karara dönüştü. Bilet satın alma uygulamasını yazdıktan sonra kendi koduma sızma testi yaptım; çıkan bulgular girdi doğrulamasını ve oturum yönetimini değiştirdi, konteyneri de root'tan çıkardı. Bir sistemin nasıl yayına çıktığı ve dışarıya neyi açtığı, kodun nasıl yazıldığı kadar belirleyici.",
-    "body3": "Aldığım iş web uygulamasını yazmak ve yayına almak. Ücretli güvenlik denetimi almıyorum; yukarıdaki test bir eğitim programı kapsamındaydı. Ağ ve güvenlik, teslim ettiğim işin altındaki katman. İşin dışında iki yıl GDG Konya organizatörlüğü yaptım ve GDG Cloud Konya çekirdek ekibindeydim.",
+    "body2": "Ağ ve güvenlik tarafı bende karara dönüştü. <bilet>Bilet satın alma uygulamasını</bilet> yazdıktan sonra kendi koduma sızma testi yaptım; çıkan bulgular girdi doğrulamasını ve oturum yönetimini değiştirdi, konteyneri de root'tan çıkardı. Bir sistemin nasıl yayına çıktığı ve dışarıya neyi açtığı, kodun nasıl yazıldığı kadar belirleyici.",
+    "body3": "Aldığım iş <hizmetler>web uygulamasını yazmak ve yayına almak</hizmetler>. Ücretli güvenlik denetimi almıyorum; yukarıdaki test bir eğitim programı kapsamındaydı. Ağ ve güvenlik, teslim ettiğim işin altındaki katman. İşin dışında iki yıl GDG Konya organizatörlüğü yaptım ve GDG Cloud Konya çekirdek ekibindeydim.",
     "nowLabel": "Şu anda",
     "now": "BerrSoft'ta tam zamanlı çalışıyorum, Necmettin Erbakan Üniversitesi'ndeki Matematik ve Bilgisayar Bilimleri öğrenimim de sürüyor.",
     "locationLabel": "Konum",
@@ -101,6 +101,7 @@
   },
   "projects": {
     "title": "Projeler",
+    "metaTitle": "Projeler: Next.js, SwiftUI ve 3B web işleri",
     "description": "Projeler yıllara göre sıralı; her kartta üstlendiğim rol ve kullandığım teknolojiler yazıyor. Sonuç satırı da işin bitiminde neyin değiştiğini söylüyor.",
     "role": "Rol",
     "stack": "Teknolojiler",
@@ -108,6 +109,7 @@
     "yearCount": "{count, plural, one {# proje} other {# proje}}",
     "outcome": "Sonuç",
     "viewLive": "Canlı site",
+    "viewAppStore": "App Store",
     "viewSource": "Kaynak kod",
     "empty": "Henüz yayımlanmış proje yok.",
     "view": {
@@ -157,6 +159,7 @@
   },
   "blog": {
     "title": "Yazılar",
+    "metaTitle": "Yazılar: Docker, Coolify ve web güvenliği",
     "description": "Kurduğum sistemlerden ve karşılaştığım hatalardan çıkan yazılar. Önce Türkçe yazıyorum, bir kısmını sonra İngilizceye çeviriyorum.",
     "readingTime": "{minutes} dakikalık okuma",
     "empty": "Henüz yazı yok.",
@@ -218,6 +221,7 @@
   },
   "notes": {
     "title": "Notlar",
+    "metaTitle": "Notlar: Next.js, Coolify ve güvenlik kararları",
     "description": "Bu siteyi kurarken verdiğim kısa teknik kararlar: neyi seçtim, neden seçtim, nerede durdum. Yazılardan kısa, her biri tek bir karara odaklı.",
     "empty": "Henüz not yok.",
     "count": "{count, plural, one {# not} other {# not}}",
@@ -253,6 +257,7 @@
   },
   "contact": {
     "title": "İletişim",
+    "metaTitle": "İletişim: web sitesi ve uygulama projeleri",
     "description": "Web sitesi veya uygulama işinizi yazın; kapsamı ve ilk adımı birlikte netleştirelim.",
     "intro": "Ne yaptırmak istediğinizi yazın. Elimdeki işlere göre uygun mu değil mi, açıkça söylerim.",
     "ctaTitle": "Aklınızda bir iş var mı?",
