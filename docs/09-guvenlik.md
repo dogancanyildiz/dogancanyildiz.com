@@ -41,11 +41,11 @@ fazla 20 rapor. `CSP_REPORT_ONLY=1` ile alınan bir deploy `'unsafe-inline'`
 içermeyen report-only politikayı da gönderir ve bütçeyi yükseltir; pencere
 kapanınca değişken kaldırılır (açık iş, [11](./11-acik-isler.md)).
 
-**HSTS.** Traefik middleware'i kurulmadığı için `next.config.ts`
-production'da `max-age=31536000; includeSubDomains` gönderiyor (`preload` yok,
-geri alması zor). Canlıda edge'in kendi HSTS değeri bunu eziyor; tek katmana
-indirmek açık iş ([11](./11-acik-isler.md)). `includeSubDomains` bütün alt
-alanları bir yıl https'e kilitler, hepsinin geçerli sertifikası olmalı.
+**HSTS.** Tek kaynak Cloudflare: `max-age=31536000`, `preload` ve
+`includeSubDomains` yok (2026-12-23). Uygulama başlığı göndermez, çünkü edge
+onu eziyordu ve apex yönlendirmesi uygulamaya hiç ulaşmıyor.
+`includeSubDomains` açılırsa bütün alt alanlar bir yıl https'e kilitlenir,
+hepsinin geçerli sertifikası olmalı.
 
 ### 3. `remotePatterns` tanımlanmaz
 
