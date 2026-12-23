@@ -67,8 +67,10 @@ ARG NEXT_PUBLIC_BUILD_DATE
 ARG NEXT_PUBLIC_STATUS_URL=""
 ARG UMAMI_SCRIPT_URL=""
 ARG UMAMI_WEBSITE_ID=""
-# Coolify passes SOURCE_COMMIT into every Dockerfile build automatically, so
-# an empty NEXT_PUBLIC_BUILD_SHA falls back to it instead of staying blank.
+# Coolify leaves SOURCE_COMMIT out of the build by default; it is passed only
+# when "Source commit availability" is "Available during build". An empty
+# NEXT_PUBLIC_BUILD_SHA then falls back to it. Otherwise it stays blank here
+# and src/lib/build-info.ts reads the runtime SOURCE_COMMIT.
 ARG SOURCE_COMMIT=""
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_BUILD_SHA=${NEXT_PUBLIC_BUILD_SHA:-$SOURCE_COMMIT}

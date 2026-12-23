@@ -53,11 +53,6 @@ Kalanlar:
 
 ## 4. Bakım ve kabul edilmiş teknik borç
 
-- [ ] **`npm audit` bir moderate bulgu** (2026-12-21, üretim ağacı): `sharp`'ın
-      kendi `semver` kopyası, `GHSA-rfgr-cjwv-66j6` (ReDoS). Düzeltme mevcut;
-      Dependabot PR'ı ya da `npm audit fix` ile kapanır. CI kapısı yalnızca
-      high'ta durduğu için engel değil.
-
 - **`sharp` `overrides` ile `^0.35.0`'a sabit.** velite hâlâ `^0.34.5`
   istiyor; override kalkarsa libvips zinciri (`GHSA-f88m-g3jw-g9cj`) geri
   gelir. velite aralığını `^0.35`'e taşıyınca override silinir

@@ -109,9 +109,9 @@ describe("Dockerfile", () => {
 
   it("falls back NEXT_PUBLIC_BUILD_SHA to Coolify's SOURCE_COMMIT build-arg", () => {
     const content = dockerfile();
-    // Coolify passes SOURCE_COMMIT into every Dockerfile build automatically,
-    // so an empty NEXT_PUBLIC_BUILD_SHA still resolves to a real commit
-    // without anything entered in the Coolify UI.
+    // Coolify passes SOURCE_COMMIT to the build only when its source commit
+    // availability setting says so; when it does, an empty
+    // NEXT_PUBLIC_BUILD_SHA resolves to that commit.
     expect(content).toMatch(/^ARG NEXT_PUBLIC_BUILD_SHA$/m);
     expect(content).toMatch(/^ARG SOURCE_COMMIT=""$/m);
     expect(content).toMatch(
