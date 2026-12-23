@@ -35,7 +35,7 @@ export async function generateMetadata({
     locale,
     { kind: "static", path: "/projects" },
     {
-      title: t("title"),
+      title: t("metaTitle"),
       description: t("description"),
     }
   );

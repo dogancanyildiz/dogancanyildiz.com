@@ -35,6 +35,6 @@ I recently added an `images` block to `next.config.ts` and put `image/avif` in i
 
 ## The self-hosting part of it
 
-When a flaw like this lands on a managed platform, the platform can switch on an edge mitigation for customers who have not patched yet. Nobody sends anything like that to a box I run myself with Coolify. So I rely on two things: regular patching through Dependabot, and decisions like this one that keep the attack surface small from the start.
+When a flaw like this lands on a managed platform, the platform can switch on an edge mitigation for customers who have not patched yet. Nobody sends anything like that to a box [I run myself with Coolify](/blog/self-hosting-with-coolify). So I rely on two things: regular patching through Dependabot, and decisions like this one that keep the attack surface small from the start.
 
 The security doc also lists this as a tripwire: a pull request that adds `remotePatterns` needs extra attention in review. If I ever really need an external image source, I will first write down why that host is trustworthy, and only then open the setting.

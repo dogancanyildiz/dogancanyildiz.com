@@ -175,9 +175,31 @@ export function buildWebSite(
     "@id": websiteId(),
     url: identityUrl(),
     name,
+    // Printed on the home page by the terminal card.
+    alternateName: "dogancanyildiz.com",
     description,
     inLanguage: locale,
     publisher: personRef(),
+  };
+}
+
+/**
+ * ProfilePage for the About page. The full Person node is nested as
+ * `mainEntity`, so the page prints it once and its `@id` stays the shared one.
+ */
+export function buildProfilePage(
+  locale: Locale,
+  person: Record<string, unknown>
+): Record<string, unknown> {
+  const url = absoluteUrl(locale, "/about");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": url,
+    url,
+    inLanguage: locale,
+    isPartOf: { "@id": websiteId() },
+    mainEntity: person,
   };
 }
 
@@ -340,7 +362,8 @@ export function buildProjectCreativeWork(
   locale: Locale,
   project: Project
 ): Record<string, unknown> {
-  const sameAs = [project.links.live, project.links.repo].filter(Boolean);
+  const { live, appStore, repo } = project.links;
+  const sameAs = [live, appStore, repo].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -350,8 +373,8 @@ export function buildProjectCreativeWork(
     dateCreated: String(project.year),
     ...(project.updated ? { dateModified: project.updated } : {}),
     keywords: project.stack.join(", "),
-    // The live site and the repository name the same project, so answer
-    // engines can tie this case study to the thing it describes.
+    // The live site, the store page and the repository name the same project,
+    // so answer engines can tie this case study to the thing it describes.
     ...(sameAs.length ? { sameAs } : {}),
     url: contentUrl(locale, "project", project.slug),
     image: `${siteUrl()}${ogImageHref(locale, "project", project.slug)}`,

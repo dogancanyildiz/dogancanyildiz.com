@@ -1,5 +1,6 @@
 ---
 title: Kenet
+seoTitle: "Kenet: a Markdown journal for iPhone, iPad and Mac"
 slug: kenet
 translationKey: kenet
 summary: "A journal that links short entries to people, places and time. Built with SwiftUI for iPhone, iPad and Mac; no account, data in plain Markdown files."
@@ -15,13 +16,14 @@ stack:
   - GitHub Actions
   - Next.js
 year: 2026
-updated: 2026-12-22
+updated: 2026-12-23
 links:
   live: https://www.kenet.app
+  appStore: https://apps.apple.com/app/kenet-journal-tasks/id6820208216
   repo: https://github.com/dogancanyildiz/kenet
 cover: ../../images/kenet-cover.png
 coverAlt: "Kenet on three devices, in Turkish: the task Kanban board on an iPhone, a person page with a last-seen chart, and an iPad with the sidebar, the journal calendar and the Today screen. The plum and black app icon sits top left."
-outcome: "Free on the App Store for iPhone and iPad, with the Mac version in review; the website kenet.app is live. A vault in iCloud Drive stays behind as plain files Obsidian opens, even if the app is deleted."
+outcome: "Free on the App Store for iPhone, iPad and Mac; the website kenet.app is live. A vault in iCloud Drive stays behind as plain files Obsidian opens, even if the app is deleted."
 featured: true
 order: 1
 ---
@@ -79,7 +81,7 @@ Three promises come before every decision: the data belongs to the user, nothing
 
 ## Where it stands
 
-The project started on 2 October 2026 and the first release went out five days later. It [reached the App Store](https://apps.apple.com/us/app/kenet-journal-tasks/id6820208216) for iPhone and iPad on 8 December, and 1.0.1 followed on 16 December; the Mac version is in review. The release brought a short introduction before the vault is chosen, a map that opens around the last visited place, and fixes for most of the clipped text and weak contrast at large text sizes. The main open items are the Mac widgets, the layout for foldable screens and resolving conflicting versions inside the app.
+The project started on 2 October 2026 and the first release went out five days later. It [reached the App Store](https://apps.apple.com/us/app/kenet-journal-tasks/id6820208216) for iPhone and iPad on 8 December, and 1.0.1 followed on 16 December; the Mac version arrived on 23 December. The release brought a short introduction before the vault is chosen, a map that opens around the last visited place, and fixes for most of the clipped text and weak contrast at large text sizes. The main open items are the Mac widgets, the layout for foldable screens and resolving conflicting versions inside the app.
 
 The app code is around 82 thousand lines of Swift; the test code is longer, at around 89 thousand. Snapshot tests compare the screens against recorded references, and CI records those references, not a local machine, because the Xcode and simulator version changes the pixels. The repository is public for reading, with all rights reserved.
 
