@@ -1,6 +1,6 @@
 # Açık İşler
 
-Durum: v0.18.0 canlıda (2026-12-23); aşağıdakiler kapanmamış işler · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
+Durum: v0.19.0 canlıda (2026-12-23); aşağıdakiler kapanmamış işler · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
 
 Kapanan madde bu dosyadan silinir; gerekiyorsa ilgili dokümana tek cümleyle
 işlenir. Kapsam dışı bırakılan ve reddedilen öneriler (ikinci alan adı, X
@@ -11,8 +11,8 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 - [ ] **Konuşmalar verisi.** `src/content/profile.ts` içindeki `speaking.en` ve
       `speaking.tr` boş; Hakkımda blok boşken render etmiyor. Her kayıt
       `{ event, topic, date }`.
-- [ ] **Beş proje kapağı:** Stack Cargo, Bilet Satın Alma Sistemi, Wikonya,
-      Hubit, Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
+- [ ] **Dört proje kapağı:** Stack Cargo, Bilet Satın Alma Sistemi, Wikonya,
+      Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
       görünüyorlar (`project-motif-cover.tsx`). Gerçek ekran görüntüsü gelirse
       `content/images/<slug>-cover.<ext>` ve frontmatter'a `cover` + `coverAlt`.
 - [ ] **Kurulum sayfası metni** (`/kurulum`, `messages/*.json` `setup`)

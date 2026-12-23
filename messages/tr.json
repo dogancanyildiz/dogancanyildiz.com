@@ -421,7 +421,7 @@
     "s1Kanit": "<koklu>Köklü Hukuk ve Danışmanlık</koklu>'ta böyle yürüdü: Ankara Etimesgut'ta çalışan bir hukuk bürosu için logo tasarımı, arayüz tasarımı, kod ve yayın bendeydi, içerik ve yasal metinler avukat onayıyla girildi. Site Temmuz 2024'ten beri yayında, Temmuz 2026'da mimariyi sıfırdan yeniden kurdum.",
     "s1p2": "Sitenin iki dilli olması yalnızca metinlerin çevrilmesi demek değil. Yollar da yerelleştirildi: /tr/calisma-alanlari ile /en/practice-areas ayrı adresler, yani her dilin sayfası aramada tek başına duruyor. Bunun üstünde on çalışma alanı sayfası, ekip ve avukat detayı, SSS, makaleler ve KVKK metinleri var.",
     "s1p3": "CMS ve veritabanı koymadım. Bir hukuk bürosu sitesinde içerik derleme zamanında biliniyor, ziyaretçiye göre değişen veri yok; metinler tipli içerik dosyalarında duruyor ve sayfalar statik render ediliyor. İletişim formu yerine telefon, e-posta ve WhatsApp bağlantıları var: sunucuda kişisel veri tutmamak KVKK yükünü azaltıyor.",
-    "s1p5": "Arayüz işi kurumsal sitelerle sınırlı değil: 3B ekip projesi <hubit>Hubit</hubit>'te performans panelini ve zemin düzenini ben yaptım.",
+    "s1p5": "Arayüz işi kurumsal sitelerle sınırlı değil: <ikonia>İkonia</ikonia>, Konya'yı arabayla gezdiren ve tarayıcıda çalışan 3B bir dünya.",
     "s1Limit": "Bu kurgu her siteye uymaz. İçeriğiniz haftada birkaç kez değişecekse yönetim katmanı gerekir, onu kapsamda konuşuruz.",
     "s1LinkLabel": "Köklü Hukuk vaka çalışmasını okuyun",
     "s2Title": "Next.js ve React ile uygulama geliştirme",
