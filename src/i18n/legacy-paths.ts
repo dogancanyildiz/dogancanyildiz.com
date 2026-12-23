@@ -48,7 +48,7 @@ export const LEGACY_UNPREFIXED: Readonly<Record<string, string>> = {
   "/blog/self-hosting-with-coolify": "/en/blog/self-hosting-with-coolify",
   "/blog/capt-sinavina-hazirlik": "/yazilar/capt-sinavina-hazirlik",
   "/blog/ccna-dan-web-guvenligine": "/yazilar/ccna-dan-web-guvenligine",
-  "/projects/cargo-pilot": "/en/projects/cargo-pilot",
+  "/projects/cargo-pilot": "/en/projects/stack-cargo",
   "/projects/hubit": "/en/projects/ikonia",
   "/projects/wikonya": "/en/projects/wikonya",
   "/projects/koklu-hukuk": "/en/projects/koklu-hukuk",
@@ -59,6 +59,8 @@ export const LEGACY_UNPREFIXED: Readonly<Record<string, string>> = {
   "/projeler/ticket-purchasing-system": "/projeler/bilet-satin-alma-sistemi",
   // Published until 2026-12-23, when İkonia replaced Hubit.
   "/projeler/hubit": "/projeler/ikonia",
+  // Cargo Pilot became Stack Cargo; both CV PDFs still link the old address.
+  "/projeler/cargo-pilot": "/projeler/stack-cargo",
 };
 
 /**
@@ -73,6 +75,7 @@ export const LEGACY_EN_PREFIXED: Readonly<Record<string, string>> = {
     "/en/blog/capt-preparation-in-a-docker-lab",
   "/en/blog/ccna-dan-web-guvenligine": "/en/blog/from-ccna-to-web-security",
   "/en/projects/hubit": "/en/projects/ikonia",
+  "/en/projects/cargo-pilot": "/en/projects/stack-cargo",
 };
 
 /**
@@ -94,7 +97,7 @@ export const LEGACY_TR_PREFIXED: Readonly<Record<string, string>> = {
   "/blog/capt-sinavina-hazirlik": "/yazilar/capt-sinavina-hazirlik",
   "/blog/ccna-dan-web-guvenligine": "/yazilar/ccna-dan-web-guvenligine",
   "/yazilar/self-hosting-with-coolify": "/yazilar/coolify-ile-kendi-sunucumda",
-  "/projects/cargo-pilot": "/projeler/cargo-pilot",
+  "/projects/cargo-pilot": "/projeler/stack-cargo",
   "/projects/hubit": "/projeler/ikonia",
   "/projects/wikonya": "/projeler/wikonya",
   "/projects/koklu-hukuk": "/projeler/koklu-hukuk",
@@ -103,6 +106,7 @@ export const LEGACY_TR_PREFIXED: Readonly<Record<string, string>> = {
   "/projeler/gpa-calculator": "/projeler/not-ortalamasi-hesaplayici",
   "/projeler/ticket-purchasing-system": "/projeler/bilet-satin-alma-sistemi",
   "/projeler/hubit": "/projeler/ikonia",
+  "/projeler/cargo-pilot": "/projeler/stack-cargo",
 };
 
 /**

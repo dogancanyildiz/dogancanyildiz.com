@@ -533,10 +533,12 @@ describe("no undefined project classes in src", () => {
   // Strings that share a project prefix but are not class names.
   // "status-page" is a path segment of Uptime Kuma's public JSON API
   // (/api/status-page/<slug>), not a class name.
+  // "stack-cargo" is a project slug.
   const NOT_CLASSES = new Set([
     "content-type",
     "content-length",
     "status-page",
+    "stack-cargo",
   ]);
 
   const offenders = new Map<string, Set<string>>();
