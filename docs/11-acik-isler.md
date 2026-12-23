@@ -24,15 +24,10 @@ Açık madde yok.
 Legacy 308 tablosu 2026-12-21'de canlıda doğrulandı (tek atlama, döngü yok).
 hreflang, JSON-LD ayrışması, OG görselleri, Lighthouse (SEO ve erişilebilirlik
 100), ekran görüntüsü turu ve form korumaları 2026-12-23'te geçti.
-Kalanlar:
-
-- [ ] Search Console: `www.dogancanyildiz.com` property'si, sitemap gönderimi,
-      `/` ve `/en` kapsamı, URL inceleme aracıyla birkaç sayfa.
-- [ ] Rich Results Test: `/` (Person + WebSite), bir yazı (BlogPosting +
-      BreadcrumbList), bir proje (CreativeWork), bir not (TechArticle).
-- [ ] Bir paylaşım önizlemesi (LinkedIn/Slack) doğru OG kartını göstermeli.
-- [ ] Contact formu: 2026-12-23 19:47 tarihli "Canlı deneme" iletisi
-      `me@dogancanyildiz.com` kutusuna düştü mü? Posta sunucusu kabul etti.
+Aynı gün sahibinin hesabıyla da bakıldı: Search Console site haritasını okuyor,
+Rich Results `/hakkimda` ve bir yazıda ikişer geçerli öğe buldu, LinkedIn kartı
+doğru, form iletisi kutuya ulaştı. Rich Results `/` için "öğe algılanmadı" der;
+Person ve WebSite o testin türlerinden değil, hata sayılmaz. Açık madde yok.
 
 ## 4. Bakım ve kabul edilmiş teknik borç
 
