@@ -241,8 +241,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     // Next 16 allowlists image qualities (default [75]) and coerces any
-    // other value to the closest entry. 90 is for the About portrait; a
-    // face shows compression long before a card cover does.
+    // other value to the closest entry. 90 is for the portrait, project
+    // covers and certificates: faces and UI text show compression first.
     qualities: [75, 90],
     // AVIF first, WebP fallback. Encoding only: inputs stay local files (no
     // remotePatterns), so the 2026-08 AVIF decode RCE surface stays closed.

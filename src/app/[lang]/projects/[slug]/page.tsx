@@ -158,6 +158,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             placeholder="blur"
             blurDataURL={project.cover.blurDataURL}
             sizes="(min-width: 1024px) 72rem, 100vw"
+            quality={90}
             className="w-full rounded-lg object-cover"
             priority
           />

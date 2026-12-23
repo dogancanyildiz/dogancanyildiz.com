@@ -176,7 +176,10 @@ export function CredentialPreview({
             width={width}
             height={height}
             sizes="(min-width: 768px) 600px, 90vw"
-            className="h-auto w-full object-contain"
+            quality={90}
+            // Half the pixel width at most, so a 600px badge stays sharp on 2x.
+            style={{ maxWidth: width / 2 }}
+            className="mx-auto h-auto w-full object-contain"
           />
 
           <p className="mt-4 text-sm leading-relaxed">{name}</p>
