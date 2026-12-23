@@ -10,6 +10,25 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-23
+
+### Features
+
+- `1ae6011` **projects**: bilet, Wikonya ve not ortalaması kapakları eklendi (#217)
+- `d73622e` **seo**: iç linkler, açıklayıcı sekme başlıkları ve ProfilePage (#215)
+
+### Fixes
+
+- `d45ce11` **images**: kapaklar ve sertifikalar retina ekranda net (#216)
+
+### Other
+
+- `e4321c5` **deps**: semver güvenlik yaması ve SOURCE_COMMIT notları (#213)
+- `b4932c3` **security**: HSTS tek katmana indi, Cloudflare gönderiyor (#212)
+- `7826632` **release**: sync version v0.20.0 (#211)
+
+**Tam değişiklik listesi**: [v0.20.0...v0.21.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...v0.21.0)
+
 ## [0.20.0] - 2026-12-23
 
 ### Features
@@ -470,7 +489,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...v0.18.0

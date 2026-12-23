@@ -12,12 +12,8 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
       `speaking.tr` boş; Hakkımda blok boşken render etmiyor. Her kayıt
       `{ event, topic, date }`.
 - [ ] **Stack Cargo kapağı.** Yeni arayüz canlıya çıkınca, son çekimlerden
-      3200x2000 üretilip `content/images/cargo-pilot-cover.png` olarak girer;
+      3200x2000 üretilip `content/images/stack-cargo-cover.png` olarak girer;
       o güne kadar çizgisel motif görünür (`project-motif-cover.tsx`).
-- [ ] **Etiket kararı.** `guvenlik`/`security` ve `sertifika`/`certificate`
-      ayrı etiket olarak kalıyor; etiket sayfasında dil değiştirici diğer
-      dilin yazılar köküne gidiyor. Öneri: böyle kalsın, sahibi onaylayınca
-      madde silinir.
 
 ## 2. Panel adımları
 

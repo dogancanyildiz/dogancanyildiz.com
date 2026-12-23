@@ -48,7 +48,7 @@ katmanlarına ve derleme loglarına sızdırır.
 | `NEXT_PUBLIC_STATUS_URL`                    | Build           | Hayır         | Systems panelinin link verdiği public status sayfası (Uptime Kuma). Yalnızca https kabul edilir; boşsa satır gizlenir.                                                                                                  |
 | `UMAMI_SCRIPT_URL`                          | Build           | Hayır         | Merkezi self-host Umami origin'i (`https://umami.dravcore.com`). CSP'nin izin verdiği origin ile aynı olmalı (`src/lib/analytics.ts`), aksi halde derleme düşer.                                                        |
 | `UMAMI_WEBSITE_ID`                          | Build           | Hayır         | Umami website UUID. Tag yalnızca iki Umami değeri de setken ve yalnızca production derlemesinde üretilir; script layout'a `<script defer>` olarak basılır ve izin beklemez (2026-09-03 kararı, aşağıya bakın). Basılır. |
-| `CSP_REPORT_ONLY`                           | Build           | Hayır         | Tek bir ölçüm deploy'u için `1`: sıkı report-only CSP'yi yayınlar, `/api/csp-report` bütçesini yükseltir. Pencere bitince kaldır.                                                                                       |
+| `CSP_REPORT_ONLY`                           | Build + Runtime | Hayır         | Tek bir ölçüm deploy'u için `1`: sıkı report-only CSP'yi yayınlar (Build), `/api/csp-report` bütçesini yükseltir (Runtime). Pencere bitince kaldır.                                                                                       |
 
 ## Uluslararasılaştırma
 
@@ -92,7 +92,7 @@ katmanlarına ve derleme loglarına sızdırır.
 - Zorunlu CSP `script-src 'unsafe-inline'` tutar çünkü App Router RSC
   payload'ını inline script ile stream eder; nonce her rotayı dinamik
   üretime iter. İhlaller `/api/csp-report`'a gider; sıkı report-only politika
-  derleme zamanında `CSP_REPORT_ONLY=1` ile ölçüm penceresi için yayınlanabilir.
+  build ve runtime'da `CSP_REPORT_ONLY=1` ile ölçüm penceresi için yayınlanabilir.
 - `/cv/*` bir günlük cache ile sunulur ve dizine açıktır (iki dilde PDF,
   sitemap'te listeli; eski `/cv/dogancanyildiz-cv.pdf` yolu İngilizce dosyaya 308),
   `/fonts/*` bir günlük cache (`immutable` yok, dosya adları hash'li değil).

@@ -73,7 +73,7 @@ public değer boş kalır.
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Runtime | Sır; Build işaretlenirse imaja ve loglara sızar |
 | `CONTACT_EMAIL`, `FROM_EMAIL` | Runtime | Yalnızca sunucu tarafında |
 | `TRUST_CF_CONNECTING_IP` | Runtime | Kodda varsayılan `false`, canlıda `true` (2026-09-05) |
-| `CSP_REPORT_ONLY` | Build, geçici | Tek bir ölçüm deploy'u için |
+| `CSP_REPORT_ONLY` | Build ve Runtime, geçici | Tek bir ölçüm deploy'u için |
 
 Tam açıklamalar `.env.example` ve
 [gelistirici-rehberi.md](./gelistirici-rehberi.md)'de.

@@ -42,7 +42,7 @@ seviyesinde tek satır düşer.
 | `CONTACT_EMAIL` | Runtime | `me@dogancanyildiz.com` |
 | `FROM_EMAIL` | Runtime | doğrulanmış gönderici adresi |
 | `TRUST_CF_CONNECTING_IP` | Runtime | `false`; origin Cloudflare'a kilitlenince `true` |
-| `CSP_REPORT_ONLY` | Build, geçici | `1` yalnızca tek bir ölçüm deploy'u için; sıkı report-only CSP'yi yayınlar, sonra kaldırılır |
+| `CSP_REPORT_ONLY` | Build ve Runtime, geçici | `1` yalnızca tek bir ölçüm deploy'u için, sonra kaldırılır. Build başlığı yayınlar, Runtime toplayıcının bütçesini yükseltir; yalnız Build verilirse raporların fazlası atılır |
 
 Posta değişkenlerinden biri eksikse container açılışta JSON hata satırı basar ve
 `/api/health` `"status":"degraded"` döner (HTTP 200). Umami tracker izin
