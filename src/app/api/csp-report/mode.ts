@@ -10,14 +10,15 @@
  * incomplete.
  *
  * So the header only ships while CSP_REPORT_ONLY=1 is set on the build, for a
- * bounded window, and the collector raises its budget for the same window.
+ * bounded window. The collector raises its budget only if the same variable is
+ * also set at runtime; with a build variable alone it drops most reports.
  *
  * Kept in a module with no imports because next.config.ts reads it at config
  * evaluation time and the route handler reads it at runtime; both have to see
  * one definition.
  */
 
-/** Build time variable that turns the measurement on. Any other value is off. */
+/** Build and runtime variable that turns the measurement on. Any other value is off. */
 export const CSP_REPORT_ONLY_ENV = "CSP_REPORT_ONLY";
 
 export function isCspMeasurementEnabled(
