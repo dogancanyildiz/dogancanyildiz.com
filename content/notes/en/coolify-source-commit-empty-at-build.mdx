@@ -1,0 +1,70 @@
+---
+title: "Why SOURCE_COMMIT is empty in Coolify builds"
+slug: coolify-source-commit-empty-at-build
+translationKey: coolify-source-commit-empty-at-build
+category: devops
+date: 2026-12-23
+draft: true
+summary: By default Coolify gives SOURCE_COMMIT to the running container, not to the build. A setting changes that; I read the value on the server at runtime.
+takeaways:
+  - "Adding ARG SOURCE_COMMIT to the Dockerfile is not enough; if Coolify doesn't send the value to the build, the ARG stays empty."
+  - "If the build needs it, set Advanced > Build > Source commit availability to Available during build."
+  - "If you only display the commit, reading it at runtime keeps the build cache intact, but a fully static page will never see it."
+terms:
+  - term: Build arg
+    definition: "A value passed in while a Docker image is being built and received in the Dockerfile with ARG."
+  - term: Prerender
+    definition: "Generating a page's HTML at build time, before any request comes in."
+  - term: ISR
+    definition: "Incremental Static Regeneration. Next.js regenerating a static page on the server at intervals, without a new build."
+sources:
+  - title: "Coolify: Advanced settings, Source commit availability"
+    url: https://coolify.io/docs/applications/configuration/advanced
+  - title: "Coolify: Environment variables"
+    url: https://coolify.io/docs/applications/configuration/environment-variables
+  - title: "Next.js: Environment Variables"
+    url: https://nextjs.org/docs/app/guides/environment-variables
+  - title: "This site's repository: build-info.ts"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/src/lib/build-info.ts
+---
+
+By default Coolify keeps `SOURCE_COMMIT` out of the Docker build and only sets it as an environment variable in the running container. If your build needs it, open the application's settings and, under Advanced > Build, set Source commit availability to "Available during build".
+
+The default is there for the cache: when a value that changes with every commit stays out of the build, layers whose inputs haven't changed can be reused.
+
+## How I ran into it
+
+The infrastructure panel on my home page shows the commit that is live. The Dockerfile had an `ARG SOURCE_COMMIT`, used as the fallback when `NEXT_PUBLIC_BUILD_SHA` was empty. I had assumed Coolify passed it to the build on its own. It didn't, and in production the cell kept saying there was no data.
+
+## Why I read it at runtime
+
+I only display the commit; nothing in the build depends on it. So I read it in a server component: `NEXT_PUBLIC_BUILD_SHA` first, then `SOURCE_COMMIT` if that is empty.
+
+```ts
+const SHA_PATTERN = /^[0-9a-f]{7,40}$/;
+
+const runtime = process.env.SOURCE_COMMIT?.trim().toLowerCase() ?? "";
+const sha = SHA_PATTERN.test(runtime) ? runtime : "";
+```
+
+I didn't give the variable a `NEXT_PUBLIC_` prefix. Next.js inlines prefixed values during `next build`, so an empty one would have been frozen in just the same.
+
+There is a limit to this. The build has no value, so the cell is still empty in the first prerendered HTML. The home page here uses ISR with a 60 second window, and the value arrives the first time the page is regenerated inside the container. A fully static page never gets that refresh; in that case either turn on the Coolify setting or read the value in a dynamic route.
+
+## How to check yours
+
+On the server, see whether the container has the value:
+
+```bash
+docker exec <container> printenv SOURCE_COMMIT
+```
+
+Then check from outside whether it reached the page. This site prints the commit as a GitHub link:
+
+```bash
+curl -s https://www.dogancanyildiz.com/ | grep -oE 'commit/[0-9a-f]{40}' | sort -u
+```
+
+If the first command prints a value and the second prints nothing, you are still looking at the page from the build. Right after a deploy, wait a minute and try again.
+
+The whole pipeline is in the [Coolify post](/en/blog/self-hosting-with-coolify), and another rough edge from the same setup is in the [health check note](/en/notes/coolify-healthcheck-127-0-0-1).

@@ -1,0 +1,70 @@
+---
+title: "Coolify'da SOURCE_COMMIT build sırasında neden boş?"
+slug: coolify-source-commit-build-sirasinda-bos
+translationKey: coolify-source-commit-empty-at-build
+category: devops
+date: 2026-12-23
+draft: true
+summary: Coolify SOURCE_COMMIT'i varsayılan olarak yalnız çalışan konteynere veriyor, build'e değil. Açan ayar var; ben değeri sunucuda, çalışma anında okuyorum.
+takeaways:
+  - "Dockerfile'a ARG SOURCE_COMMIT yazmak yetmez; Coolify değeri build'e göndermiyorsa ARG boş kalır."
+  - "Build'de gerekiyorsa Advanced > Build > Source commit availability ayarını Available during build yap."
+  - "Commit'i yalnız göstermek için çalışma anında okumak build önbelleğini korur; ama tamamen statik bir sayfa bu değeri görmez."
+terms:
+  - term: Build arg
+    definition: "Docker imajı derlenirken dışarıdan verilen ve Dockerfile'da ARG ile karşılanan değer."
+  - term: Prerender
+    definition: "Sayfanın HTML'ini istek gelmeden önce, derleme sırasında üretmek."
+  - term: ISR
+    definition: "Incremental Static Regeneration. Next.js'in statik bir sayfayı yeniden derleme almadan, belli aralıklarla sunucuda tekrar üretmesi."
+sources:
+  - title: "Coolify: Advanced settings, Source commit availability"
+    url: https://coolify.io/docs/applications/configuration/advanced
+  - title: "Coolify: Environment variables"
+    url: https://coolify.io/docs/applications/configuration/environment-variables
+  - title: "Next.js: Environment Variables"
+    url: https://nextjs.org/docs/app/guides/environment-variables
+  - title: "Bu sitenin deposu: build-info.ts"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/src/lib/build-info.ts
+---
+
+Coolify `SOURCE_COMMIT`'i varsayılan olarak Docker build'ine vermiyor, yalnız çalışan konteynere ortam değişkeni olarak ekliyor. Build sırasında gerekiyorsa uygulamanın ayarlarında Advanced > Build altındaki Source commit availability seçeneğini "Available during build" yapman gerekiyor.
+
+Varsayılanın nedeni önbellek: her commit'te değişen bir değer build'e girmeyince, girdileri aynı kalan katmanlar yeniden kullanılabiliyor.
+
+## Bende nasıl ortaya çıktı
+
+Ana sayfadaki altyapı panelinde yayındaki commit'i gösteriyorum. Dockerfile'da `ARG SOURCE_COMMIT` vardı ve `NEXT_PUBLIC_BUILD_SHA` boşsa ona düşüyordu. Coolify'ın bu değeri build'e kendiliğinden geçirdiğini varsaymıştım. Geçirmiyordu; hücre canlıda "Veri yok" olarak kaldı.
+
+## Neden çalışma anında okuyorum
+
+Commit'i derlemek için değil, yalnız göstermek için kullanıyorum. Bu yüzden değeri sunucu bileşeninde okuyorum: önce `NEXT_PUBLIC_BUILD_SHA`'ya bakılıyor, o boşsa `SOURCE_COMMIT`'e.
+
+```ts
+const SHA_PATTERN = /^[0-9a-f]{7,40}$/;
+
+const runtime = process.env.SOURCE_COMMIT?.trim().toLowerCase() ?? "";
+const sha = SHA_PATTERN.test(runtime) ? runtime : "";
+```
+
+Değişkene `NEXT_PUBLIC_` ön eki vermedim. Next.js o ön ekli değerleri `next build` sırasında koda gömüyor, yani boş değer de öyle donardı.
+
+Bunun bir sınırı var. Build'de değer olmadığı için prerender edilen ilk HTML'de hücre hâlâ boş. Bu sitede ana sayfa 60 saniyelik ISR ile yenileniyor ve değer konteynerdeki ilk yeniden üretimde geliyor. Sayfan tamamen statikse böyle bir yenileme olmaz; o zaman ya Coolify'daki ayarı aç ya da değeri dinamik bir rotada oku.
+
+## Nasıl doğrulanır
+
+Değerin konteynerde olup olmadığına sunucuda bak:
+
+```bash
+docker exec <konteyner> printenv SOURCE_COMMIT
+```
+
+Sayfaya ulaşıp ulaşmadığını da dışarıdan kontrol et. Bu sitede commit bir GitHub bağlantısı olarak basılıyor:
+
+```bash
+curl -s https://www.dogancanyildiz.com/ | grep -oE 'commit/[0-9a-f]{40}' | sort -u
+```
+
+İlk komut değer döndürüyor, ikincisi boşsa sayfa build'deki hâliyle duruyordur. Yeni yayından hemen sonra bir dakika bekleyip tekrar dene.
+
+Yayın hattının tamamı [Coolify yazısında](/yazilar/coolify-ile-kendi-sunucumda), aynı kurulumdaki başka bir pürüz de [sağlık kontrolü notunda](/notlar/coolify-healthcheck-127-0-0-1).
