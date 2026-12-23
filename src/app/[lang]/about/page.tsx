@@ -7,6 +7,7 @@ import { SkillCategoryList } from "@/components/sections/skill-group-grid";
 import { AboutSubnav } from "@/components/sections/about-subnav";
 import { CertificateList } from "@/components/sections/certificate-list";
 import { TestimonialsBand } from "@/components/sections/testimonials-band";
+import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { ProfilePortrait } from "@/components/ui/profile-portrait";
 import {
   ContentEntryBody,
@@ -25,11 +26,13 @@ import {
   skills,
   speaking,
 } from "@/content/profile";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { UMAMI_EVENT, umamiEvent } from "@/lib/analytics-events";
+import { UMAMI_EVENT, outboundEvent, umamiEvent } from "@/lib/analytics-events";
 import { availableCvLocales } from "@/lib/cv";
 import { profileImagePath } from "@/lib/profile-image";
 import { CV_PATHS } from "@/lib/site";
+import { siteConfig } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { resolveLocale } from "@/lib/route-params";
 
@@ -79,7 +82,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
           belongs here as well as on the home page. Same @id, so the two renders
           describe one entity; description is the visible lead below, never a
           hidden string. */}
-      <PersonJsonLd locale={locale} description={t("lead")} />
+      <PersonJsonLd
+        locale={locale}
+        description={t.markup("lead", { dravcore: (chunks) => chunks })}
+        profilePage
+      />
       <Breadcrumb locale={locale} items={[{ name: t("title") }]} />
       {/* Title and lead on the left, the portrait on the right from sm up; on
           a phone the portrait comes first so the page opens on the person,
@@ -90,7 +97,24 @@ export default async function AboutPage({ params }: AboutPageProps) {
             beside the portrait; before 2026-09-08 the CV sat further down
             and the space under the lead stood empty. */}
         <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <PageHeader as="h1" title={t("title")} description={t("lead")} />
+          <PageHeader
+            as="h1"
+            title={t("title")}
+            description={t.rich("lead", {
+              dravcore: (chunks) => (
+                <a
+                  href={siteConfig.person.founderOf.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-text"
+                  {...outboundEvent(siteConfig.person.founderOf.url)}
+                >
+                  {chunks}
+                  <NewTabHint text={newTabHint} />
+                </a>
+              ),
+            })}
+          />
           <ProfileLinks
             label={t("profilesLabel")}
             groupLabels={{
@@ -144,8 +168,35 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       <div className="max-w-3xl space-y-4">
         <p className="section-copy">{t("body1")}</p>
-        <p className="section-copy">{t("body2")}</p>
-        <p className="section-copy">{t("body3")}</p>
+        <p className="section-copy">
+          {t.rich("body2", {
+            bilet: (chunks) => (
+              <Link
+                href={{
+                  pathname: "/projects/[slug]",
+                  params: {
+                    slug:
+                      locale === "tr"
+                        ? "bilet-satin-alma-sistemi"
+                        : "ticket-purchasing-system",
+                  },
+                }}
+                className="link-text"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+        <p className="section-copy">
+          {t.rich("body3", {
+            hizmetler: (chunks) => (
+              <Link href="/services" className="link-text">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </div>
 
       <div className="flex flex-wrap gap-x-8 gap-y-4 border-t border-border pt-5">

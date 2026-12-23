@@ -1,5 +1,6 @@
 ---
 title: Herdr Agent HQ
+seoTitle: "Herdr Agent HQ: a dashboard for coding agents"
 slug: herdr-agent-hq
 translationKey: herdr-agent-hq
 summary: "An open source Herdr mod that seats parallel coding agents in a pixel-art office, with quota, token and machine dashboards. Everything is read locally."
@@ -74,7 +75,7 @@ The first release went out on 1 December 2026. The code is around 12 thousand li
 
 ## What I learned
 
-This mod is a mirror of how I work. Speed comes easily with agents; the hard part is seeing what is going on. Missing that an agent has been waiting for permission for half an hour means losing that half hour, which is why the waiting banner sits at the very top of the floor: it says which agent is waiting for what in which project, and one click takes you to its terminal.
+This mod is a mirror of how I work. [Speed comes easily with agents](/projects/kenet); the hard part is seeing what is going on. Missing that an agent has been waiting for permission for half an hour means losing that half hour, which is why the waiting banner sits at the very top of the floor: it says which agent is waiting for what in which project, and one click takes you to its terminal.
 
 The second lesson is about an unfamiliar runtime. In QuickJS `a ?? b || c` is a syntax error, changing shared state during a render sends the screen into an endless redraw, and every clickable element needs a unique id. So that I would not rediscover these each time, I wrote them down one by one in the repository's `AGENTS.md`; the agents working in the same repository read the traps from there too.
 

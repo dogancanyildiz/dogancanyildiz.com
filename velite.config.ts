@@ -75,6 +75,9 @@ const projects = defineCollection({
   schema: s
     .object({
       title: s.string().min(1).max(120),
+      // Browser tab and search result title; everything visible keeps `title`.
+      // 50 keeps it under 70 once " | Doğan Can YILDIZ" is appended.
+      seoTitle: s.string().min(1).max(50).optional(),
       slug: s.string().regex(SLUG_PATTERN),
       // The locale independent identity of this project. Two files that
       // describe the same project (one per locale) share this value even
@@ -95,6 +98,7 @@ const projects = defineCollection({
       links: s
         .object({
           live: httpsUrl().optional(),
+          appStore: httpsUrl().optional(),
           repo: httpsUrl().optional(),
         })
         .default({}),

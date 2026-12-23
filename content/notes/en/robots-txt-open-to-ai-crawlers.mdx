@@ -31,7 +31,7 @@ Over the past year a lot of `robots.txt` files grew longer: separate `Disallow` 
 
 ## Why I leave it open
 
-This is a GEO decision. When someone asks an AI assistant "how do I run Next.js in Docker without root", an answer that quotes [the post on this site](/en/blog/nextjs-docker-multi-stage-non-root) is worth more than anything I would protect by blocking that crawler. There is also nothing on the site to hide from a model: every page here is already open to a search index. Trying to keep text that a search engine can read away from a model gains me nothing.
+This is a GEO decision. When someone asks an AI assistant "how do I run Next.js in Docker without root", an answer that quotes [the post on this site](/blog/nextjs-docker-multi-stage-non-root) is worth more than anything I would protect by blocking that crawler. There is also nothing on the site to hide from a model: every page here is already open to a search index. Trying to keep text that a search engine can read away from a model gains me nothing.
 
 The same thinking runs through the structured data. The JSON-LD on the pages ties the author and the publisher of every article to the same `Person` node. The `FAQPage` on the services page stays even though Google no longer shows a rich result for it, because answer engines and assistants that read the graph directly still use it.
 

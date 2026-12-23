@@ -1,8 +1,10 @@
 import type { AppLocale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/json-ld";
 import { siteUrl } from "@/lib/env";
 import { profileImagePath } from "@/lib/profile-image";
 import {
   buildCredentials,
+  buildProfilePage,
   identityUrl,
   personId,
   personRef,
@@ -28,20 +30,19 @@ import { siteConfig } from "@/lib/site-config";
  * is hidden content. `knowsLanguage`, `hasOccupation` and `email` all have a
  * visible home too, the languages section, the role line, and the footer
  * mailto respectively, so they ride on every render.
- *
- * The payload is fully static, but "<" is escaped anyway so the JSON can never
- * terminate the surrounding script tag.
  */
 export function PersonJsonLd({
   locale,
   description,
+  profilePage = false,
 }: {
   locale: AppLocale;
   description?: string;
+  /** Wraps the node in a ProfilePage; only the About page is one. */
+  profilePage?: boolean;
 }) {
   const imageSrc = profileImagePath();
-  const data = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
     "@id": personId(),
     name: siteConfig.person.name,
@@ -98,11 +99,12 @@ export function PersonJsonLd({
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-      }}
+    <JsonLd
+      data={
+        profilePage
+          ? buildProfilePage(locale, person)
+          : { "@context": "https://schema.org", ...person }
+      }
     />
   );
 }

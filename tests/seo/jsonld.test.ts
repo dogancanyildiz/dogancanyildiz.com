@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { PersonJsonLd } from "@/components/seo/person-jsonld";
 import { certificates } from "@/content/profile";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/site-config";
@@ -45,6 +48,7 @@ describe("identity nodes", () => {
       expect(site["@type"]).toBe("WebSite");
       expect(site.inLanguage).toBe(locale);
       expect(site.publisher).toEqual(personRef());
+      expect(site.alternateName).toBe("dogancanyildiz.com");
       return site["@id"];
     });
 
@@ -221,9 +225,52 @@ describe("project schema", () => {
       // No updated field means no dateModified at all, rather than a repeat
       // of the creation year.
       expect("dateModified" in data).toBe(Boolean(project.updated));
-      const links = [project.links.live, project.links.repo].filter(Boolean);
+      const { live, appStore, repo } = project.links;
+      const links = [live, appStore, repo].filter(Boolean);
       expect(data.sameAs).toEqual(links.length ? links : undefined);
     }
+  });
+
+  it("lists the App Store page next to the live site and the repository", async () => {
+    const { getProject } = await import("@/lib/content");
+    const kenet = getProject("tr", "kenet");
+    if (!kenet) throw new Error("the kenet case study is gone");
+
+    expect(buildProjectCreativeWork("tr", kenet).sameAs).toEqual([
+      "https://www.kenet.app",
+      "https://apps.apple.com/app/kenet-journal-tasks/id6820208216",
+      "https://github.com/dogancanyildiz/kenet",
+    ]);
+  });
+});
+
+describe("profile page", () => {
+  const nodeOf = (props: Parameters<typeof PersonJsonLd>[0]) => {
+    const html = renderToStaticMarkup(createElement(PersonJsonLd, props));
+    return JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ""));
+  };
+
+  it("nests the one Person node of the About page as mainEntity", () => {
+    const page = nodeOf({
+      locale: "tr",
+      description: "Görünen giriş",
+      profilePage: true,
+    });
+
+    expect(page["@type"]).toBe("ProfilePage");
+    expect(page.url).toBe("https://dogancanyildiz.com/hakkimda");
+    expect(page.mainEntity["@type"]).toBe("Person");
+    expect(page.mainEntity["@id"]).toBe(personId());
+    expect(page.mainEntity.name).toBe(siteConfig.person.name);
+    expect(page.mainEntity.description).toBe("Görünen giriş");
+  });
+
+  it("leaves the home page with a bare Person", () => {
+    const person = nodeOf({ locale: "tr" });
+
+    expect(person["@context"]).toBe("https://schema.org");
+    expect(person["@type"]).toBe("Person");
+    expect(person["@id"]).toBe(personId());
   });
 });
 
