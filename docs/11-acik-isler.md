@@ -15,10 +15,6 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
       Hubit, Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
       görünüyorlar (`project-motif-cover.tsx`). Gerçek ekran görüntüsü gelirse
       `content/images/<slug>-cover.<ext>` ve frontmatter'a `cover` + `coverAlt`.
-- [ ] **Stack Cargo linki.** Eski demo (`cargopilot.divizyon.org`) 404 verdiği
-      için kaldırıldı. Yeni adres canlıya çıkıp dışarıdan 200 verince
-      `content/projects/*/cargo-pilot.mdx` dosyalarına `links.live` eklenir ve
-      `outcome`'daki "henüz yayında değil" silinir.
 - [ ] **Kurulum sayfası metni** (`/kurulum`, `messages/*.json` `setup`)
       sahibinin ağzından yazıldı ve henüz okunmadı; donanım bilgisi yok.
 - [ ] **Wikonya linki.** `https://wikonya.vercel.app` artık "Konya Genç - Bilgi
