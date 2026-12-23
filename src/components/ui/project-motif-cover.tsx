@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export const PROJECT_MOTIFS: Record<string, ReactNode> = {
   // A load space filling up, the next box above its slot.
-  "cargo-pilot": (
+  "stack-cargo": (
     <>
       <path
         className="opacity-50"

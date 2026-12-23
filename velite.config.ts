@@ -15,7 +15,7 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // a fixture path, in a filename, so the same character set applies.
 const TRANSLATION_KEY_PATTERN = SLUG_PATTERN;
 
-// content/projects/en/cargo-pilot.mdx -> ["projects", "en", "cargo-pilot"]
+// content/projects/en/stack-cargo.mdx -> ["projects", "en", "stack-cargo"]
 function localeFromPath(path: string): "en" | "tr" {
   const segment = path.split("/")[1];
   return segment === "tr" ? "tr" : "en";

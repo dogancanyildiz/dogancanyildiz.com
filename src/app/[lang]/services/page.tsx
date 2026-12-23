@@ -62,7 +62,7 @@ function projectSlugs(locale: Locale) {
     koklu: "koklu-hukuk",
     ikonia: "ikonia",
     wikonya: "wikonya",
-    cargoPilot: "cargo-pilot",
+    cargoPilot: "stack-cargo",
     ticket:
       locale === "tr" ? "bilet-satin-alma-sistemi" : "ticket-purchasing-system",
   };

@@ -26,16 +26,16 @@ describe("localePath", () => {
     expect(localePath("tr", "/")).toBe("/");
     expect(localePath("tr", "/about")).toBe("/hakkimda");
     expect(localePath("tr", "/contact")).toBe("/iletisim");
-    expect(localePath("tr", "/projects/cargo-pilot")).toBe(
-      "/projects/cargo-pilot"
+    expect(localePath("tr", "/projects/stack-cargo")).toBe(
+      "/projects/stack-cargo"
     );
   });
 
   it("prefixes english with /en", () => {
     expect(localePath("en", "/")).toBe("/en");
     expect(localePath("en", "/about")).toBe("/en/about");
-    expect(localePath("en", "/projects/cargo-pilot")).toBe(
-      "/en/projects/cargo-pilot"
+    expect(localePath("en", "/projects/stack-cargo")).toBe(
+      "/en/projects/stack-cargo"
     );
   });
 
