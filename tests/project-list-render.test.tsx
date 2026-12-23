@@ -95,18 +95,37 @@ describe("ArticleBody", () => {
 });
 
 describe("SkillsStrip", () => {
-  it("lists the most used technology first", async () => {
-    const tech = (name: string, count: number) => ({
+  it("lists the most used first and breaks ties by featured project", async () => {
+    const tech = (name: string, count: number, project: string) => ({
       name,
       count,
+      projects: [project],
       abbr: name,
       iconPath: null,
     });
     const columns = [
-      { id: "frontend", groups: [{ techs: [tech("Az", 1), tech("Çok", 4)] }] },
+      {
+        id: "backend",
+        groups: [
+          {
+            techs: [
+              tech("Az", 1, "eski"),
+              tech("Öne çıkan", 1, "vitrin"),
+              tech("Çok", 4, "eski"),
+            ],
+          },
+        ],
+      },
     ] as unknown as TechStackColumn[];
-    render(await resolveServerTree(await SkillsStrip({ columns })));
-    expect(screen.getAllByRole("listitem")[0]!.textContent).toContain("Çok");
+    render(
+      await resolveServerTree(
+        await SkillsStrip({ columns, featured: ["vitrin"] })
+      )
+    );
+    const names = screen
+      .getAllByRole("listitem")
+      .map((item) => item.querySelector(".text-sm")!.textContent);
+    expect(names).toEqual(["Çok", "Öne çıkan", "Az"]);
   });
 });
 

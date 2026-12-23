@@ -1,6 +1,6 @@
 # dogancanyildiz.com Dokümanları
 
-Durum: v0.17.0 canlıda · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
+Durum: v0.18.0 canlıda · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
 
 Sitenin kararları, panel checklist'leri ve açık işler. Başlangıç noktası
 [00-ozet-ve-karar.md](00-ozet-ve-karar.md). Sürüm geçmişi kökteki
