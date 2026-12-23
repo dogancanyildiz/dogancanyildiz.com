@@ -69,11 +69,11 @@ describe("contentHref", () => {
 
 describe("ogImageHref", () => {
   it("hangs the card off the localized detail path", () => {
-    expect(ogImageHref("tr", "project", "hubit")).toBe(
-      "/projeler/hubit/opengraph-image/default"
+    expect(ogImageHref("tr", "project", "ikonia")).toBe(
+      "/projeler/ikonia/opengraph-image/default"
     );
-    expect(ogImageHref("en", "project", "hubit")).toBe(
-      "/en/projects/hubit/opengraph-image/default"
+    expect(ogImageHref("en", "project", "ikonia")).toBe(
+      "/en/projects/ikonia/opengraph-image/default"
     );
     expect(ogImageHref("tr", "post", "ccna-dan-web-guvenligine")).toBe(
       "/yazilar/ccna-dan-web-guvenligine/opengraph-image/default"

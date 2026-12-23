@@ -33,8 +33,8 @@
  * `/blog/capt-sinavina-hazirlik` is a Turkish slug, so it goes to the
  * Turkish page; `/projects/<slug>` is English-shaped, so it goes to `/en`.
  *
- * The last three rows are the Turkish content whose slug changed, keyed by
- * the new Turkish section path. Those addresses were never published (the
+ * The three rows before Hubit are the Turkish content whose slug changed,
+ * keyed by the new Turkish section path. Those addresses were never published (the
  * Turkish sections were `/blog` and `/projects` until 2026-09-02), so nothing
  * links to them; they are here because under dynamicParams = false the old
  * slug under the new section is a 404, and answering it costs one line.
@@ -49,7 +49,7 @@ export const LEGACY_UNPREFIXED: Readonly<Record<string, string>> = {
   "/blog/capt-sinavina-hazirlik": "/yazilar/capt-sinavina-hazirlik",
   "/blog/ccna-dan-web-guvenligine": "/yazilar/ccna-dan-web-guvenligine",
   "/projects/cargo-pilot": "/en/projects/cargo-pilot",
-  "/projects/hubit": "/en/projects/hubit",
+  "/projects/hubit": "/en/projects/ikonia",
   "/projects/wikonya": "/en/projects/wikonya",
   "/projects/koklu-hukuk": "/en/projects/koklu-hukuk",
   "/projects/gpa-calculator": "/en/projects/gpa-calculator",
@@ -57,19 +57,22 @@ export const LEGACY_UNPREFIXED: Readonly<Record<string, string>> = {
   "/yazilar/self-hosting-with-coolify": "/yazilar/coolify-ile-kendi-sunucumda",
   "/projeler/gpa-calculator": "/projeler/not-ortalamasi-hesaplayici",
   "/projeler/ticket-purchasing-system": "/projeler/bilet-satin-alma-sistemi",
+  // Published until 2026-12-23, when İkonia replaced Hubit.
+  "/projeler/hubit": "/projeler/ikonia",
 };
 
 /**
  * `/en` prefixed pages whose English slug changed.
  *
- * Only the two posts that used to be published under their Turkish slug in
- * English; every other English address is unchanged and must stay out, or
+ * The two posts that used to be published under their Turkish slug in
+ * English, and Hubit, which İkonia replaced; every other English address is unchanged and must stay out, or
  * the canonical page would be redirected off its own URL.
  */
 export const LEGACY_EN_PREFIXED: Readonly<Record<string, string>> = {
   "/en/blog/capt-sinavina-hazirlik":
     "/en/blog/capt-preparation-in-a-docker-lab",
   "/en/blog/ccna-dan-web-guvenligine": "/en/blog/from-ccna-to-web-security",
+  "/en/projects/hubit": "/en/projects/ikonia",
 };
 
 /**
@@ -79,7 +82,7 @@ export const LEGACY_EN_PREFIXED: Readonly<Record<string, string>> = {
  * stripped down to `/projects/gpa-calculator` would hit the unprefixed table
  * and land a Turkish visitor on the English page. Anything not listed falls
  * back to the remainder itself, which is already the Turkish canonical
- * (`/tr/projeler/hubit` -> `/projeler/hubit`).
+ * (`/tr/projeler/wikonya` -> `/projeler/wikonya`).
  */
 export const LEGACY_TR_PREFIXED: Readonly<Record<string, string>> = {
   "/about": "/hakkimda",
@@ -92,13 +95,14 @@ export const LEGACY_TR_PREFIXED: Readonly<Record<string, string>> = {
   "/blog/ccna-dan-web-guvenligine": "/yazilar/ccna-dan-web-guvenligine",
   "/yazilar/self-hosting-with-coolify": "/yazilar/coolify-ile-kendi-sunucumda",
   "/projects/cargo-pilot": "/projeler/cargo-pilot",
-  "/projects/hubit": "/projeler/hubit",
+  "/projects/hubit": "/projeler/ikonia",
   "/projects/wikonya": "/projeler/wikonya",
   "/projects/koklu-hukuk": "/projeler/koklu-hukuk",
   "/projects/gpa-calculator": "/projeler/not-ortalamasi-hesaplayici",
   "/projects/ticket-purchasing-system": "/projeler/bilet-satin-alma-sistemi",
   "/projeler/gpa-calculator": "/projeler/not-ortalamasi-hesaplayici",
   "/projeler/ticket-purchasing-system": "/projeler/bilet-satin-alma-sistemi",
+  "/projeler/hubit": "/projeler/ikonia",
 };
 
 /**

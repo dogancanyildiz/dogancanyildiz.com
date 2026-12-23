@@ -60,7 +60,7 @@ export async function generateMetadata({
 function projectSlugs(locale: Locale) {
   return {
     koklu: "koklu-hukuk",
-    hubit: "hubit",
+    ikonia: "ikonia",
     wikonya: "wikonya",
     cargoPilot: "cargo-pilot",
     ticket:
@@ -156,7 +156,7 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         t("s1p2"),
         t("s1p3"),
         t.rich("s1p5", {
-          hubit: (chunks) => renderProjectLink(project.hubit, chunks),
+          ikonia: (chunks) => renderProjectLink(project.ikonia, chunks),
         }),
       ],
       limit: t("s1Limit"),

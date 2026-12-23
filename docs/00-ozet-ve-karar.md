@@ -1,6 +1,6 @@
 # Özet, Stack ve Kararlar
 
-Durum: v0.18.0 canlıda (2026-12-23) · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
+Durum: v0.19.0 canlıda (2026-12-23) · Güncelleme: 2026-12-23 · Kapsam: dogancanyildiz.com
 
 Projenin giriş noktası: bugünkü durum, ana kararlar, stack, karar geçmişi ve
 kapsam dışı bırakılanlar. Konu ayrıntıları numaralı dokümanlarda, açık işler

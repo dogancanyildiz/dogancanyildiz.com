@@ -93,7 +93,9 @@ describe("proxy x-pathname", () => {
       ["/blog/capt-sinavina-hazirlik", "/yazilar/capt-sinavina-hazirlik"],
       ["/blog/ccna-dan-web-guvenligine", "/yazilar/ccna-dan-web-guvenligine"],
       ["/projects/cargo-pilot", "/en/projects/cargo-pilot"],
-      ["/projects/hubit", "/en/projects/hubit"],
+      ["/projects/hubit", "/en/projects/ikonia"],
+      ["/projeler/hubit", "/projeler/ikonia"],
+      ["/en/projects/hubit", "/en/projects/ikonia"],
       ["/projects/wikonya", "/en/projects/wikonya"],
       ["/projects/koklu-hukuk", "/en/projects/koklu-hukuk"],
       ["/projects/gpa-calculator", "/en/projects/gpa-calculator"],
@@ -164,7 +166,7 @@ describe("proxy x-pathname", () => {
       "/yazilar/ccna-dan-web-guvenligine",
       "/yazilar/coolify-ile-kendi-sunucumda",
       "/projeler/cargo-pilot",
-      "/projeler/hubit",
+      "/projeler/ikonia",
       "/projeler/wikonya",
       "/projeler/koklu-hukuk",
       "/projeler/not-ortalamasi-hesaplayici",
@@ -180,7 +182,7 @@ describe("proxy x-pathname", () => {
       "/en/blog/capt-preparation-in-a-docker-lab",
       "/en/blog/from-ccna-to-web-security",
       "/en/projects/cargo-pilot",
-      "/en/projects/hubit",
+      "/en/projects/ikonia",
       "/en/projects/wikonya",
       "/en/projects/koklu-hukuk",
       "/en/projects/gpa-calculator",
@@ -242,7 +244,7 @@ describe("proxy x-pathname", () => {
     );
     expect(response.status).toBe(308);
     expect(response.headers.get("location")).toBe(
-      "https://dogancanyildiz.com/en/projects/hubit"
+      "https://dogancanyildiz.com/en/projects/ikonia"
     );
   });
 
@@ -268,7 +270,8 @@ describe("proxy x-pathname", () => {
         "/yazilar/coolify-ile-kendi-sunucumda",
       ],
       ["/tr/projects/cargo-pilot", "/projeler/cargo-pilot"],
-      ["/tr/projects/hubit", "/projeler/hubit"],
+      ["/tr/projects/hubit", "/projeler/ikonia"],
+      ["/tr/projeler/hubit", "/projeler/ikonia"],
       ["/tr/projects/wikonya", "/projeler/wikonya"],
       ["/tr/projects/koklu-hukuk", "/projeler/koklu-hukuk"],
       ["/tr/projects/gpa-calculator", "/projeler/not-ortalamasi-hesaplayici"],
@@ -298,7 +301,7 @@ describe("proxy x-pathname", () => {
     // the English page instead of its own.
     for (const path of [
       "/tr/yazilar/capt-sinavina-hazirlik",
-      "/tr/projeler/hubit",
+      "/tr/projeler/wikonya",
       "/tr/hakkimda",
     ] as const) {
       const response = proxy(
