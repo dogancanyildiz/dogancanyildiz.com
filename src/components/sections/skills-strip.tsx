@@ -2,13 +2,15 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/ui/page-header";
 import { TechMark } from "@/components/ui/tech-mark";
-import type { TechStackColumn } from "@/lib/tech-stack";
+import type { TechStackColumn, TechStackEntry } from "@/lib/tech-stack";
 
 /** Technologies shown per column; the projects page has the rest. */
 const TECH_LIMIT = 4;
 
 interface SkillsStripProps {
   columns: TechStackColumn[];
+  /** Slugs of the featured projects; their technologies win a tie. */
+  featured: string[];
 }
 
 /**
@@ -16,11 +18,14 @@ interface SkillsStripProps {
  * columns and counts, most used first. Server rendered on purpose, so neither
  * the view's script nor the simple-icons table reaches the browser from here.
  */
-export async function SkillsStrip({ columns }: SkillsStripProps) {
+export async function SkillsStrip({ columns, featured }: SkillsStripProps) {
   const [t, tProjects] = await Promise.all([
     getTranslations("home"),
     getTranslations("projects"),
   ]);
+
+  const isFeatured = (tech: TechStackEntry) =>
+    Number(tech.projects.some((slug) => featured.includes(slug)));
 
   return (
     <div className="space-y-8">
@@ -53,7 +58,9 @@ export async function SkillsStrip({ columns }: SkillsStripProps) {
             <ul className="space-y-2">
               {column.groups
                 .flatMap((group) => group.techs)
-                .sort((a, b) => b.count - a.count)
+                .sort(
+                  (a, b) => b.count - a.count || isFeatured(b) - isFeatured(a)
+                )
                 .slice(0, TECH_LIMIT)
                 .map((tech) => (
                   <li key={tech.name} className="flex items-center gap-2.5">
