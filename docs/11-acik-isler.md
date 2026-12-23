@@ -17,29 +17,22 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 
 ## 2. Panel adımları
 
-- [ ] **CSP ölçüm penceresi.** `CSP_REPORT_ONLY=1` ile tek deploy,
-      `csp-violation` log satırları 1-2 saat izlenir, sonra değişken kaldırılır
-      ([09](./09-guvenlik.md)).
+Açık madde yok.
 
 ## 3. Canlı doğrulamalar
 
 Legacy 308 tablosu 2026-12-21'de canlıda doğrulandı (tek atlama, döngü yok).
+hreflang, JSON-LD ayrışması, OG görselleri, Lighthouse (SEO ve erişilebilirlik
+100), ekran görüntüsü turu ve form korumaları 2026-12-23'te geçti.
 Kalanlar:
 
 - [ ] Search Console: `www.dogancanyildiz.com` property'si, sitemap gönderimi,
       `/` ve `/en` kapsamı, URL inceleme aracıyla birkaç sayfa.
-- [ ] Bağımsız bir hreflang aracıyla ana sayfa, `/hakkimda`, `/en/about`, bir
-      proje, bir yazı ve bir etiket sayfası.
 - [ ] Rich Results Test: `/` (Person + WebSite), bir yazı (BlogPosting +
       BreadcrumbList), bir proje (CreativeWork), bir not (TechArticle).
 - [ ] Bir paylaşım önizlemesi (LinkedIn/Slack) doğru OG kartını göstermeli.
-- [ ] Lighthouse (mobil, production): SEO 100, Accessibility 95 altına
-      düşmemeli; CLS ve LCP not edilir.
-- [ ] Kırılım noktalarında (320, 375, 768, 1280) ekran görüntüsü turu.
-- [ ] Contact formu uçtan uca: gerçek gönderim `me@dogancanyildiz.com`'a
-      ulaşmalı, yanıttaki `X-Request-Id` Coolify logunda görünmeli; `Origin`
-      başlığı olmayan POST 403, honeypot dolu istek 200 alıp posta
-      göndermemeli.
+- [ ] Contact formu: 2026-12-23 19:47 tarihli "Canlı deneme" iletisi
+      `me@dogancanyildiz.com` kutusuna düştü mü? Posta sunucusu kabul etti.
 
 ## 4. Bakım ve kabul edilmiş teknik borç
 
