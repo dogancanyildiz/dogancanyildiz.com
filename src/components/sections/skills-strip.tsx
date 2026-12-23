@@ -5,7 +5,7 @@ import { TechMark } from "@/components/ui/tech-mark";
 import type { TechStackColumn } from "@/lib/tech-stack";
 
 /** Technologies shown per column; the projects page has the rest. */
-const TECH_LIMIT = 7;
+const TECH_LIMIT = 4;
 
 interface SkillsStripProps {
   columns: TechStackColumn[];
