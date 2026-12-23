@@ -1,0 +1,61 @@
+---
+title: "Cloudflare HSTS başlığı uygulamanınkini neden eziyor?"
+slug: cloudflare-hsts-basligi-uygulamayi-eziyor
+translationKey: cloudflare-hsts-overrides-app
+category: security
+date: 2026-12-23
+summary: Uygulama includeSubDomains gönderiyordu, canlı yanıtta yoktu. Cloudflare'da HSTS açıksa ziyaretçiye onun değeri gidiyor; başlığı tek katmana indirdim.
+takeaways:
+  - "Cloudflare'da HSTS açıksa geçerli değer paneldekidir; uygulamadaki satırı değiştirmek canlıda bir şey değiştirmez."
+  - "Yönlendirme edge'de yapılıyorsa o yanıt uygulamaya hiç uğramaz, uygulamanın başlıkları da ona eklenmez."
+  - "includeSubDomains'i açmadan önce bütün alt alanların geçerli bir sertifikayla HTTPS sunduğundan emin ol."
+terms:
+  - term: HSTS
+    definition: "HTTP Strict Transport Security. Tarayıcıya bir alan adına belirli bir süre yalnız HTTPS ile bağlanmasını söyleyen yanıt başlığı."
+  - term: includeSubDomains
+    definition: "HSTS kuralını alan adının bütün alt alanlarına da uygulayan seçenek."
+  - term: Apex
+    definition: "Alan adının www gibi bir ön ek almayan hâli."
+sources:
+  - title: "Cloudflare: HTTP Strict Transport Security (HSTS)"
+    url: https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/
+  - title: "RFC 6797: HTTP Strict Transport Security"
+    url: https://www.rfc-editor.org/rfc/rfc6797
+  - title: "Bu sitenin deposu: HSTS'yi tek katmana indiren commit"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/commit/b4932c3641e47ee886eab366520372c6a5b318ea
+---
+
+Cloudflare'da HSTS ayarı açıksa ziyaretçiye giden `Strict-Transport-Security` başlığını Cloudflare yazıyor; uygulamanın gönderdiği değer canlı yanıtta görünmüyor. Bu sitede `next.config.ts` `max-age=31536000; includeSubDomains` gönderiyordu. Canlıda ise tek bir başlık vardı: `max-age=31536000`.
+
+Cloudflare'ın belgesi ayarın bütün HTTPS isteklerinde HSTS başlığı sunduğunu yazıyor, origin'den gelen başlığa ne olduğunu ayrıca söylemiyor. Ezme kısmı benim bu sitede ölçtüğüm davranış.
+
+## Neden Cloudflare'da bıraktım
+
+İki katmanda iki farklı değer durunca kodu okuyan biri `includeSubDomains`'in açık olduğunu sanıyor. Tek kaynak seçmem gerekiyordu, belirleyici olan da apex oldu. `dogancanyildiz.com` isteğini `www`'ya Cloudflare yönlendiriyor. Bu 301 uygulamaya hiç ulaşmadığı için `next.config.ts`'teki bir başlık onu kapsayamaz.
+
+Uygulamadaki HSTS satırını kaldırdım ve yerine nedenini anlatan bir yorum bıraktım. Karşılığında bir bağımlılık kabul ettim: Cloudflare'daki ayar kapatılırsa sitede HSTS hiç kalmaz.
+
+`includeSubDomains` şimdilik kapalı. Açılırsa bütün alt alanlar bir yıl boyunca HTTPS'e kilitlenir; geçerli sertifikası olmayan bir alt alana tarayıcı bağlanmaz.
+
+## Nasıl doğrulanır
+
+Önce canlı yanıta, hem `www` hem apex için bak. Alan adını kendininkiyle değiştir:
+
+```bash
+for url in https://www.dogancanyildiz.com/ https://dogancanyildiz.com/; do
+  echo "$url"
+  curl -sI "$url" | grep -i -E '^(HTTP|location|strict-transport-security)'
+done
+```
+
+Bu sitede ikisinde de `strict-transport-security: max-age=31536000` dönüyor; ilki 200, ikincisi 301. Sorguyu `https://` ile yap: HSTS başlığı düz HTTP yanıtında bulunmaz.
+
+Sonra uygulamanın ne gönderdiğine Cloudflare'ı araya sokmadan bak. Üretim build'ini kendi makinende çalıştırman yeter:
+
+```bash
+curl -sI http://localhost:3000/ | grep -i strict-transport-security
+```
+
+İki değer farklıysa canlıdaki başka bir katmandan geliyordur. Düzeltmeden sonra bu ikinci komutun boş dönmesi gerekiyor.
+
+Aynı zincirde katmanların birbirinin başlığına nasıl karıştığını [gerçek istemci IP'si yazısında](/yazilar/cloudflare-traefik-arkasinda-gercek-istemci-ip) da anlattım. Uygulamada kalan başlıklardan CSP'nin hikâyesi ise [report-only notunda](/notlar/csp-report-only-olcum-penceresi).

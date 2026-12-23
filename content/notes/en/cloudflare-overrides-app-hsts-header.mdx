@@ -1,0 +1,61 @@
+---
+title: "Why Cloudflare overrides your app's HSTS header"
+slug: cloudflare-overrides-app-hsts-header
+translationKey: cloudflare-hsts-overrides-app
+category: security
+date: 2026-12-23
+summary: My app sent includeSubDomains, but the live response didn't have it. With HSTS on in Cloudflare, visitors get its value, so I kept the header in one layer.
+takeaways:
+  - "With HSTS on in Cloudflare, the dashboard value is the one that counts; editing the line in your app changes nothing in production."
+  - "If a redirect happens at the edge, that response never touches your app, so it never gets your app's headers."
+  - "Before turning on includeSubDomains, make sure every subdomain serves HTTPS with a valid certificate."
+terms:
+  - term: HSTS
+    definition: "HTTP Strict Transport Security. A response header that tells the browser to use only HTTPS for a domain for a set period."
+  - term: includeSubDomains
+    definition: "The option that extends the HSTS rule to every subdomain of the domain."
+  - term: Apex
+    definition: "The bare domain, without a prefix such as www."
+sources:
+  - title: "Cloudflare: HTTP Strict Transport Security (HSTS)"
+    url: https://developers.cloudflare.com/ssl/edge-certificates/additional-options/http-strict-transport-security/
+  - title: "RFC 6797: HTTP Strict Transport Security"
+    url: https://www.rfc-editor.org/rfc/rfc6797
+  - title: "This site's repository: the commit that moved HSTS to one layer"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/commit/b4932c3641e47ee886eab366520372c6a5b318ea
+---
+
+When the HSTS setting is on in Cloudflare, Cloudflare writes the `Strict-Transport-Security` header your visitors receive, and the value from your app doesn't show up in the live response. On this site `next.config.ts` was sending `max-age=31536000; includeSubDomains`. Production returned a single header: `max-age=31536000`.
+
+Cloudflare's docs say the setting serves HSTS headers for all HTTPS requests. They don't spell out what happens to a header coming from the origin. The override is what I measured on this site.
+
+## Why I kept it in Cloudflare
+
+With two layers holding two different values, anyone reading the code would assume `includeSubDomains` was on. I had to pick one source, and the apex domain settled it. Cloudflare redirects `dogancanyildiz.com` to `www`. That 301 never reaches the app, so a header in `next.config.ts` can't cover it.
+
+I removed the HSTS line from the app and left a comment explaining why. The price is a dependency: if someone turns the Cloudflare setting off, the site has no HSTS at all.
+
+`includeSubDomains` is off for now. Turning it on would lock every subdomain to HTTPS for a year, and browsers would refuse to connect to any subdomain without a valid certificate.
+
+## How to check yours
+
+Start with the live response, for both `www` and the apex. Swap in your own domain:
+
+```bash
+for url in https://www.dogancanyildiz.com/ https://dogancanyildiz.com/; do
+  echo "$url"
+  curl -sI "$url" | grep -i -E '^(HTTP|location|strict-transport-security)'
+done
+```
+
+Here both return `strict-transport-security: max-age=31536000`, the first with a 200 and the second with a 301. Use `https://` in the request: the HSTS header isn't sent over plain HTTP.
+
+Then look at what the app itself sends, with Cloudflare out of the way. Running the production build on your own machine is enough:
+
+```bash
+curl -sI http://localhost:3000/ | grep -i strict-transport-security
+```
+
+If the two values differ, the live one comes from another layer. After the fix, this second command should print nothing.
+
+I ran into layers rewriting each other's headers in the same chain when [reading the real client IP](/blog/reading-the-real-client-ip). For CSP, one of the headers that stayed in the app, see the [report-only note](/notes/csp-report-only-measurement-window).

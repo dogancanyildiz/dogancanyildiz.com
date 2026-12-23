@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import tr from "../../messages/tr.json";
@@ -105,5 +107,18 @@ describe("static page descriptions", () => {
         text.length < DESCRIPTION_MIN || text.length > DESCRIPTION_MAX
     );
     expect(outside).toEqual([]);
+  });
+});
+
+describe("internal links in content", () => {
+  it("leaves the locale prefix to the site, or English links 404 as /en/en", () => {
+    const offenders = readdirSync("content", { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith(".mdx"))
+      .filter((file) =>
+        readFileSync(join("content", file), "utf8").includes("](/en/")
+      );
+
+    expect(offenders).toEqual([]);
   });
 });

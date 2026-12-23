@@ -59,6 +59,9 @@ Yeni içerik veya sertifika eklerken:
 - Case study'de künye alanları dolu, `translationKey` iki dilde aynı.
 - Kapaklı projede `coverAlt` var (`tests/content-layer.test.ts`).
 - Yazı etiketi `POST_TAGS` listesinde ve iki dilin `tags` mesajlarında.
+- Etiketler iki dilde ayrı kalır (`guvenlik`/`security`, sahibin kararı,
+  2026-12-23); etiket sayfasında dil değiştirici diğer dilin yazılar köküne gider.
+- İngilizce içerikte iç link `/en` ön eki almaz (`/blog/...`), ön eki site ekler.
 - Sertifika rozeti `public/images/badges/` altında, veri katmanındaki boyut
   dosyanın boyutuyla aynı (`tests/profile.test.ts`).
 - Her sertifikada iki dilde eşit sayıda, en çok altı anahtar kelime
