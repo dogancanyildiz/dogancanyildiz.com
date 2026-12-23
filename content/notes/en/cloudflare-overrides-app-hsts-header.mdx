@@ -4,7 +4,6 @@ slug: cloudflare-overrides-app-hsts-header
 translationKey: cloudflare-hsts-overrides-app
 category: security
 date: 2026-12-23
-draft: true
 summary: My app sent includeSubDomains, but the live response didn't have it. With HSTS on in Cloudflare, visitors get its value, so I kept the header in one layer.
 takeaways:
   - "With HSTS on in Cloudflare, the dashboard value is the one that counts; editing the line in your app changes nothing in production."
@@ -59,4 +58,4 @@ curl -sI http://localhost:3000/ | grep -i strict-transport-security
 
 If the two values differ, the live one comes from another layer. After the fix, this second command should print nothing.
 
-I ran into layers rewriting each other's headers in the same chain when [reading the real client IP](/en/blog/reading-the-real-client-ip). For CSP, one of the headers that stayed in the app, see the [report-only note](/en/notes/csp-report-only-measurement-window).
+I ran into layers rewriting each other's headers in the same chain when [reading the real client IP](/blog/reading-the-real-client-ip). For CSP, one of the headers that stayed in the app, see the [report-only note](/notes/csp-report-only-measurement-window).

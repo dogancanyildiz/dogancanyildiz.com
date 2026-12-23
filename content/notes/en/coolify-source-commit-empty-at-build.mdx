@@ -4,7 +4,6 @@ slug: coolify-source-commit-empty-at-build
 translationKey: coolify-source-commit-empty-at-build
 category: devops
 date: 2026-12-23
-draft: true
 summary: By default Coolify gives SOURCE_COMMIT to the running container, not to the build. A setting changes that; I read the value on the server at runtime.
 takeaways:
   - "Adding ARG SOURCE_COMMIT to the Dockerfile is not enough; if Coolify doesn't send the value to the build, the ARG stays empty."
@@ -67,4 +66,4 @@ curl -s https://www.dogancanyildiz.com/ | grep -oE 'commit/[0-9a-f]{40}' | sort 
 
 If the first command prints a value and the second prints nothing, you are still looking at the page from the build. Right after a deploy, wait a minute and try again.
 
-The whole pipeline is in the [Coolify post](/en/blog/self-hosting-with-coolify), and another rough edge from the same setup is in the [health check note](/en/notes/coolify-healthcheck-127-0-0-1).
+The whole pipeline is in the [Coolify post](/blog/self-hosting-with-coolify), and another rough edge from the same setup is in the [health check note](/notes/coolify-healthcheck-127-0-0-1).
