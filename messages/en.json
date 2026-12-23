@@ -1,8 +1,8 @@
 {
   "brand": {
     "name": "Doğan Can YILDIZ",
-    "tagline": "Full Stack · DevOps",
-    "role": "Full Stack Web Developer and DevOps Specialist"
+    "tagline": "Full Stack · AI Product",
+    "role": "Founder @ Dravcore · Full Stack & AI Product Engineer"
   },
   "nav": {
     "home": "Home",
@@ -22,7 +22,7 @@
   "hero": {
     "location": "Konya, Türkiye",
     "tagline": "I build the application and run the Linux server it ships on.",
-    "intro": "I write the application in Next.js and Node.js, package it with Docker and ship it through GitHub Actions. There is one person to answer for it: the architecture call and the maintenance after launch are both mine.",
+    "intro": "I am a Full Stack developer in Konya, Türkiye: I write web applications in Next.js and Node.js, package them with Docker and ship them through GitHub Actions. I build my own products with AI at Dravcore. There is one person to answer for it: the architecture call and the maintenance after launch are both mine.",
     "availableForWork": "Taking project and freelance work",
     "metricYearsLabel": "In production",
     "metricYearsValue": "5 years",
@@ -64,8 +64,8 @@
   },
   "about": {
     "title": "About",
-    "description": "How I work, and which jobs I turn down. I am a Full Stack developer in Konya, Türkiye.",
-    "lead": "Since November 2024 I have been a Full Stack developer at BerrSoft. I write the applications and put them into production.",
+    "description": "How I work, and which jobs I turn down. I am the founder of Dravcore and a Full Stack & AI Product Engineer in Konya, Türkiye.",
+    "lead": "I am the founder of Dravcore, where I have been building my own products since August 2025. Since November 2024 I have also been a Full Stack developer at BerrSoft; I write the applications and put them into production.",
     "body1": "When a job starts with me it stays with me to the end: I make the first architecture call, and I take the bug that turns up after launch. That leaves the client with something simple: when something breaks, nobody has to work out whose problem it is, and there is no coordination layer in between.",
     "body2": "Networking and security turned into decisions here. After building a ticket purchasing application I ran a penetration test against my own code; the findings rewrote its input validation and its session handling, and moved the container off root. How a system is deployed and what it exposes decides as much as how the code is written.",
     "body3": "The work I take is building a web application and putting it into production. I do not take paid security audits; the test above sat inside a training program. Networking and security are the layer underneath what I deliver. Outside work I spent two years organizing GDG Konya and sat on the GDG Cloud Konya core team.",
@@ -348,11 +348,11 @@
     "digestLabel": "Error reference"
   },
   "metadata": {
-    "defaultTitle": "Doğan Can YILDIZ | Full Stack Web Developer and DevOps Specialist",
+    "defaultTitle": "Doğan Can YILDIZ | Full Stack & AI Product Engineer @ Dravcore",
     "siteName": "Doğan Can YILDIZ",
-    "defaultDescription": "I take on corporate website and Next.js application work. At BerrSoft I delivered five production apps from architecture to maintenance, solo. Konya, Türkiye.",
-    "ogAlt": "Doğan Can YILDIZ, Full Stack Web Developer and DevOps Specialist",
-    "ogAltPage": "{title}. Doğan Can YILDIZ, Full Stack Web Developer and DevOps Specialist"
+    "defaultDescription": "Full Stack developer in Konya, Türkiye and founder of Dravcore. I take on company websites and Next.js applications, and build my own products with AI.",
+    "ogAlt": "Doğan Can YILDIZ, Founder @ Dravcore · Full Stack & AI Product Engineer",
+    "ogAltPage": "{title}. Doğan Can YILDIZ, Founder @ Dravcore · Full Stack & AI Product Engineer"
   },
   "api": {
     "invalidRequest": "Invalid request. Name, email, topic and message are required.",
@@ -384,7 +384,7 @@
     "liveUnknown": "Unknown",
     "liveUptimeWindow": "last 24 hours",
     "liveChecks": "Last {count} checks",
-    "terminalWhoami": "dogancanyildiz · full stack · devops · Konya, Türkiye",
+    "terminalWhoami": "founder @ dravcore · full stack · ai product · Konya, Türkiye",
     "terminalStack": "Next.js · Node.js · PostgreSQL · Docker · Coolify · Traefik · Cloudflare · Linux",
     "terminalCurl": "HTTP/2 200 · server: cloudflare · origin: Coolify on my own box",
     "livePing": "{ping} ms"

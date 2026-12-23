@@ -15,8 +15,12 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
 5. **JSON-LD:** ana sayfada `Person` + `WebSite`, yazıda `BlogPosting`, projede
    `CreativeWork`, notta `TechArticle`, detay sayfalarında `BreadcrumbList`;
    liste ve etiket sayfalarında koleksiyon şemaları.
-6. **Her detay sayfası kendi OG kartını basar.**
-7. **`NEXT_PUBLIC_SITE_URL` build'de zorunlu:** eksikse build düşer
+6. **Unvan iki dilde de İngilizce, arama terimi sayfanın dilinde**
+   (2026-12-23): `jobTitle` LinkedIn'le aynı; Türkçe sekme başlığı, ana sayfa
+   girişi, Hakkımda metni ve `hasOccupation` "Full Stack Geliştirici" ile
+   "yapay zeka" terimlerini taşır. `worksFor` Dravcore'u kurucusuyla bağlar.
+7. **Her detay sayfası kendi OG kartını basar.**
+8. **`NEXT_PUBLIC_SITE_URL` build'de zorunlu:** eksikse build düşer
    (`src/lib/env.ts`); yanlış domain'e sessiz fallback yok.
 
 ## Uygulama
