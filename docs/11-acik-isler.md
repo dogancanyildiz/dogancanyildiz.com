@@ -27,12 +27,6 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 
 ## 2. Panel adımları
 
-- [ ] **Traefik `forwardedHeaders.trustedIPs`** Cloudflare IP listesiyle set
-      edilmeli ([deploy/traefik-ve-origin.md](./deploy/traefik-ve-origin.md)).
-- [ ] **`TRUST_CF_CONNECTING_IP=true`** (Coolify, Runtime), sonra redeploy.
-      Origin kilidi 2026-09-05'te tamamlandı, kalan tek adım bu. Bugün rate
-      limit `X-Forwarded-For`'un son hop'una, yani Cloudflare edge adresine
-      göre sayıyor.
 - [ ] **HSTS tek katmana inmeli.** 2026-12-21 ölçümü: canlı yanıtta tek
       başlık `strict-transport-security: max-age=31536000` (`includeSubDomains`
       yok), yani edge'in ayarı uygulamanın `max-age=31536000;

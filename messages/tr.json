@@ -1,8 +1,8 @@
 {
   "brand": {
     "name": "Doğan Can YILDIZ",
-    "tagline": "Full Stack · DevOps",
-    "role": "Full Stack Web Geliştirici ve DevOps Uzmanı"
+    "tagline": "Full Stack · AI Product",
+    "role": "Founder @ Dravcore · Full Stack & AI Product Engineer"
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -22,7 +22,7 @@
   "hero": {
     "location": "Konya, Türkiye",
     "tagline": "Uygulamayı ben yazıyorum, çalıştığı Linux sunucuyu da ben işletiyorum.",
-    "intro": "Next.js ve Node.js ile yazdığım uygulamayı Docker ile paketliyor, GitHub Actions üzerinden yayına alıyorum. Tek muhatap var: mimari kararını veren de yayından sonra bakımı yapan da aynı kişi.",
+    "intro": "Konya'da Full Stack geliştiriciyim: web uygulamasını Next.js ve Node.js ile yazıyor, Docker ile paketliyor, GitHub Actions üzerinden yayına alıyorum. Kendi ürünlerimi Dravcore'da yapay zekayla geliştiriyorum. Tek muhatap var: mimari kararını veren de yayından sonra bakımı yapan da aynı kişi.",
     "availableForWork": "Proje ve serbest iş alıyorum",
     "metricYearsLabel": "Üretim deneyimi",
     "metricYearsValue": "5 yıl",
@@ -64,8 +64,8 @@
   },
   "about": {
     "title": "Hakkımda",
-    "description": "Nasıl çalıştığımı ve hangi işi almadığımı yazdım. Konya, Türkiye'de Full Stack geliştiriciyim.",
-    "lead": "Kasım 2024'ten beri BerrSoft'ta Full Stack geliştiriciyim; uygulamayı yazma ve yayına alma işi bende.",
+    "description": "Dravcore'un kurucusuyum; Konya'da Full Stack geliştirici ve AI Product Engineer olarak çalışıyorum. Nasıl çalıştığımı ve hangi işi almadığımı yazdım.",
+    "lead": "Dravcore'un kurucusuyum, Ağustos 2025'ten beri kendi ürünlerimi orada geliştiriyorum. Kasım 2024'ten beri de BerrSoft'ta Full Stack geliştiriciyim; uygulamayı yazma ve yayına alma işi bende.",
     "body1": "Bir iş bende başlıyorsa sonuna kadar bende kalıyor: ilk mimari kararını da ben veriyorum, yayından sonra gelen hatayı da ben karşılıyorum. Karşı taraf için sonucu basit: bir şey bozulduğunda kimin bakacağını sormak gerekmiyor, arada koordinasyon katmanı yok.",
     "body2": "Ağ ve güvenlik tarafı bende karara dönüştü. Bilet satın alma uygulamasını yazdıktan sonra kendi koduma sızma testi yaptım; çıkan bulgular girdi doğrulamasını ve oturum yönetimini değiştirdi, konteyneri de root'tan çıkardı. Bir sistemin nasıl yayına çıktığı ve dışarıya neyi açtığı, kodun nasıl yazıldığı kadar belirleyici.",
     "body3": "Aldığım iş web uygulamasını yazmak ve yayına almak. Ücretli güvenlik denetimi almıyorum; yukarıdaki test bir eğitim programı kapsamındaydı. Ağ ve güvenlik, teslim ettiğim işin altındaki katman. İşin dışında iki yıl GDG Konya organizatörlüğü yaptım ve GDG Cloud Konya çekirdek ekibindeydim.",
@@ -348,11 +348,11 @@
     "digestLabel": "Hata referansı"
   },
   "metadata": {
-    "defaultTitle": "Doğan Can YILDIZ | Full Stack Web Geliştirici ve DevOps Uzmanı",
+    "defaultTitle": "Doğan Can YILDIZ | Full Stack Geliştirici & AI Product Engineer",
     "siteName": "Doğan Can YILDIZ",
-    "defaultDescription": "Kurumsal web sitesi ve Next.js uygulaması işi alıyorum. BerrSoft'ta beş üretim uygulamasını mimariden bakıma kadar tek başıma teslim ettim. Konya, Türkiye.",
-    "ogAlt": "Doğan Can YILDIZ, Full Stack Web Geliştirici ve DevOps Uzmanı",
-    "ogAltPage": "{title}. Doğan Can YILDIZ, Full Stack Web Geliştirici ve DevOps Uzmanı"
+    "defaultDescription": "Konya'da Full Stack geliştiriciyim, Dravcore'un kurucusuyum. Kurumsal web sitesi ve Next.js işi alıyor, kendi ürünlerimi yapay zekayla geliştiriyorum.",
+    "ogAlt": "Doğan Can YILDIZ, Founder @ Dravcore · Full Stack & AI Product Engineer",
+    "ogAltPage": "{title}. Doğan Can YILDIZ, Founder @ Dravcore · Full Stack & AI Product Engineer"
   },
   "api": {
     "invalidRequest": "Geçersiz istek. Ad, e-posta, konu ve mesaj alanları zorunlu.",
@@ -384,7 +384,7 @@
     "liveUnknown": "Bilinmiyor",
     "liveUptimeWindow": "son 24 saat",
     "liveChecks": "Son {count} kontrol",
-    "terminalWhoami": "dogancanyildiz · full stack · devops · Konya",
+    "terminalWhoami": "founder @ dravcore · full stack · ai product · Konya",
     "terminalStack": "Next.js · Node.js · PostgreSQL · Docker · Coolify · Traefik · Cloudflare · Linux",
     "terminalCurl": "HTTP/2 200 · server: cloudflare · origin: Coolify, kendi sunucum",
     "livePing": "{ping} ms"

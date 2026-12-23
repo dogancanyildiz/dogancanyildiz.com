@@ -71,7 +71,7 @@ public değer boş kalır.
 | `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` | Build | Layout prerender ediliyor |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | Runtime | Sır; Build işaretlenirse imaja ve loglara sızar |
 | `CONTACT_EMAIL`, `FROM_EMAIL` | Runtime | Yalnızca sunucu tarafında |
-| `TRUST_CF_CONNECTING_IP` | Runtime | Varsayılan `false` ([11](./11-acik-isler.md)) |
+| `TRUST_CF_CONNECTING_IP` | Runtime | Kodda varsayılan `false`, canlıda `true` (2026-09-05) |
 | `CSP_REPORT_ONLY` | Build, geçici | Tek bir ölçüm deploy'u için |
 
 Tam açıklamalar `.env.example` ve
@@ -93,8 +93,8 @@ Tam açıklamalar `.env.example` ve
 DNS Cloudflare'da, proxied, SSL modu Full (strict).
 
 - **Gerçek ziyaretçi IP'si `CF-Connecting-IP`'de,** ama başlık taklit
-  edilebilir; Traefik'te `forwardedHeaders.trustedIPs` Cloudflare listesiyle
-  set edilmeli.
+  edilebilir; güveni aşağıdaki origin kilidi sağlar. Canlıda
+  `TRUST_CF_CONNECTING_IP=true`.
 - **Origin yalnızca Cloudflare'dan erişilebilir:** Hetzner Cloud Firewall'da
   80/443 yalnızca Cloudflare aralıklarına açık (2026-09-05). `DOCKER-USER`
   alternatif olarak checklist'te; ufw tek başına yetmez, Docker'ın DNAT'ı

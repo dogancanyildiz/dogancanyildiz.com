@@ -885,6 +885,16 @@ export const education: Record<Locale, EducationEntry[]> = {
       },
     },
     {
+      program: "Management Information Systems",
+      school: "Anadolu University",
+      period: "10/2026 - Present",
+      logo: {
+        src: "/images/schools/anadolu-universitesi.svg",
+        width: 861,
+        height: 200,
+      },
+    },
+    {
       program: "Computer Programming, associate degree",
       school: "Konya Technical University",
       period: "09/2023 - 06/2025",
@@ -924,6 +934,16 @@ export const education: Record<Locale, EducationEntry[]> = {
         src: "/images/schools/necmettin-erbakan-universitesi.png",
         width: 300,
         height: 300,
+      },
+    },
+    {
+      program: "Yönetim Bilişim Sistemleri",
+      school: "Anadolu Üniversitesi",
+      period: "10/2026 - Devam ediyor",
+      logo: {
+        src: "/images/schools/anadolu-universitesi.svg",
+        width: 861,
+        height: 200,
       },
     },
     {

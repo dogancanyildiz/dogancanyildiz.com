@@ -71,8 +71,8 @@ Kurulum: [deploy/mailcow-smtp.md](./deploy/mailcow-smtp.md).
 2. **IP bazlı in-memory sliding window** (`src/lib/rate-limit.ts`).
    Çözümlenmiş IP için 5 istek / 10 dakika, paylaşılan `unknown` anahtarı
    için 30 / 10 dakika, `maxKeys` ile tahliye. Anahtar `CF-Connecting-IP`
-   yalnızca `TRUST_CF_CONNECTING_IP=true` iken; bugün `X-Forwarded-For`'un
-   son hop'u (soldaki hop'lar sahtelenebilir). IP canonical forma getiriliyor.
+   yalnızca `TRUST_CF_CONNECTING_IP=true` iken (canlıda açık); değilse
+   `X-Forwarded-For`'un son hop'u (soldaki hop'lar sahtelenebilir). IP canonical forma getiriliyor.
 3. **Uzunluk ve taşıma kontrolleri.** `name<=100`, `email<=200`,
    `message<=5000`; `src/lib/request-body.ts` `Content-Length`'i erken ve
    gövde okunurken gerçek byte'ı sayıyor (413). `Content-Type:

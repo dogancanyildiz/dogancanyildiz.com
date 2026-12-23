@@ -43,7 +43,9 @@ IPv6 (7 blok):
 2c0f:f248::/32
 ```
 
-## 2. forwardedHeaders.trustedIPs (Traefik static config)
+## 2. forwardedHeaders.trustedIPs (Traefik static config, isteğe bağlı)
+
+**Durum (2026-12-23):** rate limit için gerekmiyor. `TRUST_CF_CONNECTING_IP` canlıda `true`, uygulama ziyaretçi IP'sini `CF-Connecting-IP`'den okuyor ve bu başlığı bölüm 5'teki origin kısıtı koruyor. Aşağıdaki adım yalnızca Traefik'in `X-Forwarded-*` başlıklarına ihtiyaç duyulursa uygulanır; proxy yeniden başlarken sunucudaki bütün siteler etkilenir.
 
 `trustedIPs` bir entrypoint ayarıdır, yani Traefik'in static config'ine girer. Coolify'da bu dosya `/data/coolify/proxy/docker-compose.yml` içindedir ve panelden Server -> Proxy -> Configuration ekranından düzenlenir.
 
@@ -55,7 +57,7 @@ IPv6 (7 blok):
 ```
 
 - [ ] Proxy yeniden başlatılır (Coolify -> Server -> Proxy -> Restart).
-- [ ] Bu ayar olmadan Traefik gerçek ziyaretçi IP'sini Cloudflare edge IP'si sanar; contact formunun IP bazlı rate limit'i aynı edge adresinden gelen ziyaretçileri tek kovada toplar. `CF-Connecting-IP` ise bu ayardan bağımsız olarak, origin Cloudflare dışına açık kaldığı sürece taklit edilebilir bir header olarak kalır, bkz. bölüm 5.
+- [ ] Bu ayar olmadan Traefik gerçek ziyaretçi IP'sini Cloudflare edge IP'si sanar (`X-Forwarded-*` için). `CF-Connecting-IP` ise bu ayardan bağımsız olarak, origin Cloudflare dışına açık kaldığı sürece taklit edilebilir bir header olarak kalır, bkz. bölüm 5.
 
 Doğrulama:
 
@@ -65,12 +67,12 @@ docker inspect coolify-proxy --format '{{range .Config.Cmd}}{{println .}}{{end}}
 
 Beklenen: yukarıdaki iki satırın karşılığı çıktıda görünür.
 
-- [ ] **Ancak bu doğrulama geçtikten VE bölüm 5'teki origin kısıtı uygulandıktan sonra**: Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `false`'tan `true`'ya çevrilir ve uygulama redeploy edilir. Bu, `trustsCloudflareHeaders()` kapısını (`src/lib/env.ts`) açar ve contact rate limit anahtarı `CF-Connecting-IP`'den türemeye başlar. Sıra ters çevrilirse (`true` önce, `trustedIPs` veya origin kısıtı sonra) herhangi bir peer uydurma bir başlıkla istek başına yeni kova açabilir ve rate limit tamamen atlanabilir hale gelir; `trustedIPs` yalnızca `X-Forwarded-*` ailesini yönetir, `CF-Connecting-IP`'yi korumaz.
+- [ ] **Yalnızca bölüm 5'teki origin kısıtı doğrulandıktan sonra** (tamamlandı, 2026-09-05): Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `false`'tan `true`'ya çevrilir ve uygulama redeploy edilir. Bu, `trustsCloudflareHeaders()` kapısını (`src/lib/env.ts`) açar ve contact rate limit anahtarı `CF-Connecting-IP`'den türemeye başlar. Sıra ters çevrilirse (`true` önce, origin kısıtı sonra) herhangi bir peer uydurma bir başlıkla istek başına yeni kova açabilir ve rate limit tamamen atlanabilir hale gelir; `trustedIPs` yalnızca `X-Forwarded-*` ailesini yönetir, `CF-Connecting-IP`'yi korumaz.
 - [ ] Doğrulama üç ayrı kanıttan oluşur ve hiçbiri diğerinin yerine geçmez. Cloudflare üzerinden atılan `CF-Connecting-IP` başlıklı bir döngü bu kanıtlardan biri **değildir**: edge, istemcinin gönderdiği başlığı kendi değeriyle ezer, üstelik `docs/deploy/cloudflare-kurulum.md` bölüm 5'teki rate limiting kuralı (10 saniyede 3 istek) dördüncü istekten itibaren zaten `429` döndürür. Böyle bir döngü `trustedIPs` de origin kısıtı da hiç yapılandırılmamışken bile "geçti" verir.
 
 **Kanıt 1, origin kısıtı.** Bölüm 5b'deki `--resolve` testi. Cloudflare'ı baypas ettiği için edge kuralları sonucu etkileyemez; `CF-Connecting-IP`'nin taklit edilemez olduğunun tek dayanağı budur.
 
-**Kanıt 2, gerçek istemci IP'si Traefik'e ulaşıyor.** Proxy access log'una bakılır:
+**Kanıt 2, gerçek istemci IP'si Traefik'e ulaşıyor (yalnızca `trustedIPs` uygulandıysa).** Proxy access log'una bakılır:
 
 ```bash
 # Access log kapalıysa Traefik command listesine geçici olarak
@@ -211,7 +213,7 @@ curl -sI https://www.dogancanyildiz.com/ | head -1
 
 Beklenen: ilk komut zaman aşımına uğrar (`curl: (28) Connection timed out` veya benzeri), ikinci komut portun açık olduğunu gösterir, üçüncü komut `HTTP/2 200` döner. İlk komut bir JSON gövdesi dönerse kısıt çalışmıyordur; bu tek geçerli kanıttır. Coolify paneli ve Uptime Kuma origin IP'sinin kendisi üzerinden (sunucu içinden veya SSH tüneli ile) erişilebilir kalır, bu doğrulamayı etkilemez.
 
-- [ ] Kural kaydedildikten ve yukarıdaki üç kanıt doğrulandıktan sonra: Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `true` yapılır ve redeploy edilir (sıra bağlayıcı, bkz. bölüm 2).
+- [ ] Kural kaydedildikten ve yukarıdaki üç kanıt doğrulandıktan sonra: Coolify -> uygulama -> Environment Variables -> `TRUST_CF_CONNECTING_IP` değeri `true` yapılır ve redeploy edilir (sıra bağlayıcı, bkz. bölüm 2). Canlıda 2026-09-05'ten beri `true`.
 
 ### 5b. Bakım: Cloudflare IP aralıkları
 

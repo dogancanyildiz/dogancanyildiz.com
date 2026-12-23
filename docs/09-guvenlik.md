@@ -63,9 +63,9 @@ gereken her sır Runtime katmanında. Tablo
 ### 5. Cloudflare güven sınırı
 
 - **`CF-Connecting-IP` yalnızca güvenilir kaynaktan geldiğinde geçerli.**
-  Traefik `forwardedHeaders.trustedIPs` Cloudflare listesiyle set
-  edilmeli. `TRUST_CF_CONNECTING_IP` varsayılan `false`; origin kilidi
-  tamamlandığı için `true`'ya çekilebilir (açık iş).
+  Bunu origin kilidi sağlar; Traefik `forwardedHeaders.trustedIPs` bu
+  başlığı etkilemez. `TRUST_CF_CONNECTING_IP` kodda varsayılan `false`,
+  canlıda `true` (2026-12-23'te kilitle birlikte doğrulandı).
 - **Origin yalnızca Cloudflare'a açık:** Hetzner Cloud Firewall, ağ
   kenarında ([deploy/traefik-ve-origin.md](./deploy/traefik-ve-origin.md)
   bölüm 5). İkisi tek savunma hattı: kilit olmadan başlık güveni eksik.
@@ -111,8 +111,8 @@ env'e taşımak sızıntıyı azaltmaz. Person JSON-LD'ye girmiyor. Numara
 
 - `remotePatterns` eklenirse görsel decoder yüzeyi yeniden açılır.
 - Dependabot major PR'ları auto-merge edilmez.
-- `forwardedHeaders.trustedIPs` set edilmezse `CF-Connecting-IP` güvenilmez;
-  rate limit atlatılabilir veya yanlış IP'ye kilitlenebilir.
+- Origin kilidi kalkarsa `CF-Connecting-IP` taklit edilebilir ve rate limit
+  atlatılabilir; önce `TRUST_CF_CONNECTING_IP=false` yapılır.
 - Status paneline yeni alan eklenirken sızıntı kuralı checklist olarak
   kullanılır ([05](./05-backend-icerik-ve-servisler.md) bölüm 3).
 - Yeni script veya font eklendiğinde CSP gözden geçirilir.

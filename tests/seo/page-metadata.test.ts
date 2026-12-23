@@ -244,8 +244,9 @@ describe("page openGraph metadata", () => {
       expect(defaultTitle).toContain(siteName);
       expect(defaultTitle.length).toBeGreaterThan(siteName.length + 10);
       expect(defaultTitle.length).toBeLessThan(70);
-      expect(defaultTitle).toMatch(/Developer|Geliştirici/);
-      expect(defaultTitle).toMatch(/DevOps/);
+      expect(defaultTitle).toMatch(/Full Stack .*AI Product Engineer/);
+      // The English job title alone would lose Turkish searches.
+      if (locale === "tr") expect(defaultTitle).toMatch(/Geliştirici/);
     }
   );
 

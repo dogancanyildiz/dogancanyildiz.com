@@ -42,7 +42,7 @@ katmanlarına ve derleme loglarına sızdırır.
 | `SMTP_HOST` / `SMTP_USER` / `SMTP_PASSWORD` | Runtime         | Üretimde evet | Mailcow submission (587, STARTTLS zorunlu; 465 implicit TLS). Uygulama parolası kullanılır; Build işaretlenirse imaj katmanına sızar. `SMTP_PORT` opsiyonel, varsayılan 587.                                            |
 | `CONTACT_EMAIL`                             | Runtime         | Üretimde evet | Form mesajlarının gittiği kutu.                                                                                                                                                                                         |
 | `FROM_EMAIL`                                | Runtime         | Üretimde evet | Mailcow'da tanımlı, DKIM imzalı gönderici adres.                                                                                                                                                                        |
-| `TRUST_CF_CONNECTING_IP`                    | Runtime         | Hayır         | Yalnızca origin yalnızca Cloudflare'dan erişilebilir ve Traefik Cloudflare aralıklarına güvendikten sonra `true`. `trustedIPs` tek başına `CF-Connecting-IP`'yi korumaz.                                                |
+| `TRUST_CF_CONNECTING_IP`                    | Runtime         | Hayır         | Yalnızca origin yalnızca Cloudflare'dan erişilebilirken `true` (canlıda açık). Traefik `trustedIPs` `CF-Connecting-IP`'yi korumaz.                                                                                      |
 | `NEXT_PUBLIC_BUILD_SHA`                     | Build           | Hayır         | Systems panelindeki commit SHA; CI `github.sha` geçirir, Coolify'da elle girilmez. Boşsa Dockerfile Coolify'ın otomatik geçtiği `SOURCE_COMMIT` build-arg'ına döner.                                                    |
 | `NEXT_PUBLIC_BUILD_DATE`                    | Build           | Hayır         | Systems paneli ve footer yılı için ISO deploy zamanı. Boşsa Dockerfile build anındaki UTC saatini kullanır.                                                                                                             |
 | `NEXT_PUBLIC_STATUS_URL`                    | Build           | Hayır         | Systems panelinin link verdiği public status sayfası (Uptime Kuma). Yalnızca https kabul edilir; boşsa satır gizlenir.                                                                                                  |
@@ -147,8 +147,7 @@ Uygulamayı Coolify bu git deposundan yayınlar:
    2026-09-03): tek geliştirici, her PR CI'dan geçiyor.
 2. İmaj `.next/standalone` içinden `node server.js`'i root olmayan kullanıcıyla çalıştırır.
 3. Konteyner sağlık kontrolü `/api/health`.
-4. Traefik TLS sonlandırır, HSTS ve sıkıştırma ekler, Cloudflare aralıklarına
-   `forwardedHeaders.trustedIPs` ile güvenir.
+4. Traefik TLS sonlandırır, HSTS ve sıkıştırma ekler.
 5. Cloudflare proxied kipte, SSL Full (strict). Kanonik host www (karar
    2026-09-02): apex (`dogancanyildiz.com`) Coolify'ın "Redirect to www"
    ayarıyla `www.dogancanyildiz.com`'a yönlenir, isteğe bağlı bir edge katmanı
