@@ -247,7 +247,7 @@ describe("project schema", () => {
 describe("profile page", () => {
   const nodeOf = (props: Parameters<typeof PersonJsonLd>[0]) => {
     const html = renderToStaticMarkup(createElement(PersonJsonLd, props));
-    return JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, ""));
+    return JSON.parse(html.slice(html.indexOf("{"), html.lastIndexOf("}") + 1));
   };
 
   it("nests the one Person node of the About page as mainEntity", () => {
