@@ -34,7 +34,7 @@ Coolify, Traefik ve Cloudflare arkasında yayında.
 ```mermaid
 flowchart LR
   V([Ziyaretçi]) --> CF[Cloudflare<br/>proxy, TLS]
-  CF --> T[Traefik<br/>HSTS, sıkıştırma]
+  CF --> T[Traefik<br/>TLS, yönlendirme]
   T --> N[Next.js konteyneri<br/>root olmayan kullanıcı]
   N --> M[(Mailcow SMTP)]
   N -.-> U[(Umami)]

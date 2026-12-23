@@ -27,13 +27,6 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 
 ## 2. Panel adımları
 
-- [ ] **HSTS tek katmana inmeli.** 2026-12-21 ölçümü: canlı yanıtta tek
-      başlık `strict-transport-security: max-age=31536000` (`includeSubDomains`
-      yok), yani edge'in ayarı uygulamanın `max-age=31536000;
-      includeSubDomains` değerini eziyor. Ya `next.config.ts`'teki
-      `HSTS_HEADER` kaldırılır ya da edge HSTS kapatılır. Cloudflare
-      checklist'indeki HSTS ve Bot Fight Mode satırları panelin gerçek haline
-      göre düzeltilmeli.
 - [ ] **CSP ölçüm penceresi.** `CSP_REPORT_ONLY=1` ile tek deploy,
       `csp-violation` log satırları 1-2 saat izlenir, sonra değişken kaldırılır
       ([09](./09-guvenlik.md)).

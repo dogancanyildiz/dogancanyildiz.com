@@ -3,8 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 /**
  * Locks the response headers next.config.ts emits.
  *
- * The headers are the only layer that currently ships HSTS and the framing and
- * isolation policy, so a silent regression here is invisible until someone
+ * The headers are the only layer that ships the framing and isolation policy, so a silent regression here is invisible until someone
  * scans the live site. The assertions read the real config module, not a copy
  * of the values.
  */
@@ -79,19 +78,11 @@ describe("static security headers", () => {
 });
 
 describe("strict transport security", () => {
-  it("sends a one year hsts without preload in production", async () => {
-    const { forSource } = await loadHeaders("production");
-    const hsts = value(forSource("/:path*"), "Strict-Transport-Security");
-
-    expect(hsts).toBe("max-age=31536000; includeSubDomains");
-    expect(hsts).not.toContain("preload");
-  });
-
-  it("stays out of development so plain http localhost keeps working", async () => {
-    const { forSource } = await loadHeaders("development");
-    expect(value(forSource("/:path*"), "Strict-Transport-Security")).toBe(
-      undefined
-    );
+  it("is left to the Cloudflare edge so one layer owns it", async () => {
+    const { rules } = await loadHeaders("production");
+    for (const rule of rules) {
+      expect(value(rule.headers, "Strict-Transport-Security")).toBe(undefined);
+    }
   });
 });
 

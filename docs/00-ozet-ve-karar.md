@@ -96,7 +96,7 @@ anlatır.
 | 2026-08-27 | Cloudflare DNS-only yerine proxied mod | Domain yönlendirmesi, rate limiting ve `CF-Connecting-IP` kararları buna göre |
 | 2026-08-28 | Renovate yerine Dependabot + CodeQL | Haftalık gruplu PR'lar `dev`'e açılıyor |
 | 2026-08-28 | JS animasyon katmanı kaldırıldı | `motion` bağımlılığı silindi; hareket CSS ile |
-| 2026-08-28 | HSTS geçici olarak uygulamada | Traefik middleware'i kurulmadığı için `next.config.ts` gönderiyor |
+| 2026-12-23 | HSTS yalnız Cloudflare'da | Edge uygulamanın değerini zaten eziyordu; apex yönlendirmesini de yalnız edge kapsıyor. 2026-08-28'deki geçici uygulama satırı kaldırıldı |
 | 2026-08-30 | Varsayılan dil Türkçe | TR kökte, `/en` altında İngilizce; eski yollar 308 |
 | 2026-08-30 | Gatus yerine Uptime Kuma, merkezi Umami | `infra/` klasörü silindi |
 | 2026-08-31 | Resend yerine Mailcow SMTP | `src/lib/mailer.ts` (nodemailer, 587 STARTTLS); üçüncü taraf runtime bağımlılığı kalmadı |
