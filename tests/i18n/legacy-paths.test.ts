@@ -258,7 +258,7 @@ describe("legacy OpenGraph card addresses", () => {
     expect(
       legacyRedirectTarget(`/en/blog/self-hosting-with-coolify${CARD}`)
     ).toBeNull();
-    expect(legacyRedirectTarget(`/projeler/hubit${CARD}`)).toBeNull();
+    expect(legacyRedirectTarget(`/projeler/ikonia${CARD}`)).toBeNull();
   });
 
   it("does not invent a card route for a section page", () => {

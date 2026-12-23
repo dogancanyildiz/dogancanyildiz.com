@@ -32,23 +32,6 @@ export const PROJECT_MOTIFS: Record<string, ReactNode> = {
       </g>
     </>
   ),
-  // A wireframe body over a ground grid, a camera on its orbit.
-  hubit: (
-    <>
-      <path
-        className="opacity-40"
-        d="M160 60L102.8 93M160 60L217.2 93M169.5 65.5L112.4 98.5M150.5 65.5L207.6 98.5M179.1 71L121.9 104M140.9 71L198.1 104M188.6 76.5L131.4 109.5M131.4 76.5L188.6 109.5M198.1 82L140.9 115M121.9 82L179.1 115M207.6 87.5L150.5 120.5M112.4 87.5L169.5 120.5M217.2 93L160 126M102.8 93L160 126"
-      />
-      <circle className="fill-card" cx="160" cy="58" r="34" />
-      <ellipse cx="160" cy="58" rx="34" ry="11" />
-      <ellipse cx="160" cy="58" rx="14" ry="34" />
-      <path d="M160 24v68" />
-      <g className="stroke-primary">
-        <path d="M121.9 45.400C98 53 82 63 84 72c3 13 45 14 88 5s76-27 73-40c-2-8-20-11-46-9" />
-        <circle className="fill-primary" cx="84" cy="72" r="4" />
-      </g>
-    </>
-  ),
   // Scattered messages gathering on one page.
   wikonya: (
     <>

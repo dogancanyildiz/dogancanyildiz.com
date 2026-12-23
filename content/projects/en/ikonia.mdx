@@ -1,0 +1,38 @@
+---
+title: İkonia
+slug: ikonia
+translationKey: ikonia
+legacySlugs:
+  - hubit
+summary: "A 3D world that runs in the browser and lets you explore Konya by car. It has 61 places, and every model and sound is generated in code."
+role: Concept, scope and product direction
+stack:
+  - TypeScript
+  - Three.js
+  - GitHub Actions
+  - Docker
+  - Coolify
+year: 2026
+links:
+  live: https://ikonia.dravcore.com
+cover: ../../images/ikonia-cover.png
+coverAlt: "A scene from İkonia: a green car parked in front of the gate of the Mevlâna Museum, with its turquoise dome, stone minaret and courtyard wall behind, and mountains on the horizon."
+outcome: "All 61 places can be reached by keyboard, by touch or from the menu. The first load is 447 KB, and I measured 60 FPS in Chromium on an Apple M3 Max."
+order: 7
+---
+
+## What it is
+
+İkonia is a small web world for exploring Konya by car. On the road from Alaeddin Hill to Çatalhöyük, a short information card opens as you approach a place, and the card names its source. The texts are in Turkish and English. If you would rather not drive, the menu takes you to the same places. The name comes from Ikonion, the ancient name of the city.
+
+## How it works
+
+- **Models are generated in code.** The repository holds no ready made model or sound files. The low poly shapes, the engine and the ambient sounds are all created in the browser.
+- **Places load as you get close.** That keeps the first load small; the rest arrives along the way.
+- **There is no physics engine.** The ground is flat and the obstacles are simple, so a small fixed step driving model was enough and adds nothing to the first load.
+
+## From Hubit to İkonia
+
+The idea comes from [Hubit](https://github.com/divizyon/t0-hubit), a project we built as a team at Divizyon in 2025. Hubit was based on Bruno Simon's [folio-2019](https://github.com/brunosimon/folio-2019); my part was the ground, the area borders and the performance panel. İkonia was written from scratch and carries no code or models over from it.
+
+The biggest difference is at startup: the Hubit demo downloaded about 18 MB, while İkonia stays under half a megabyte. The performance panel is here too, but it only opens when you ask for it.

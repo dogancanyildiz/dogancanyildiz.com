@@ -1,0 +1,38 @@
+---
+title: İkonia
+slug: ikonia
+translationKey: ikonia
+legacySlugs:
+  - hubit
+summary: "Konya'yı arabayla gezdiren, tarayıcıda çalışan 3B dünya. 61 mekân var; modellerin ve seslerin tamamı kodla üretiliyor."
+role: Fikir, kapsam ve ürün yönü
+stack:
+  - TypeScript
+  - Three.js
+  - GitHub Actions
+  - Docker
+  - Coolify
+year: 2026
+links:
+  live: https://ikonia.dravcore.com
+cover: ../../images/ikonia-cover.png
+coverAlt: "İkonia'dan bir sahne: yeşil bir araba Mevlâna Müzesi'nin kapısı önünde duruyor. Arkada turkuaz kubbe, taş minare ve avlu duvarı, ufukta dağlar var."
+outcome: "61 mekân klavyeyle, dokunarak ya da menüden gezilebiliyor. İlk açılışta inen veri 447 KB; Apple M3 Max'te Chromium ile 60 FPS ölçtüm."
+order: 7
+---
+
+## Nedir
+
+İkonia, Konya'yı küçük bir arabayla gezdiren bir web dünyası. Alaeddin Tepesi'nden Çatalhöyük'e uzanan yolda bir mekâna yaklaşınca kısa bir bilgi kartı açılıyor ve kart kaynağını da gösteriyor. Metinler Türkçe ve İngilizce. Sürmek istemeyen aynı mekânlara menüden gidebiliyor. Adı, şehrin antik adı İkonion'dan geliyor.
+
+## Nasıl çalışıyor
+
+- **Modeller kodla üretiliyor.** Depoda hazır model ya da ses dosyası yok. Low-poly şekiller de motor ve ortam sesleri de tarayıcıda oluşuyor.
+- **Mekânlar yaklaşınca yükleniyor.** İlk açılış bu yüzden küçük kalıyor, gerisi yolda geliyor.
+- **Fizik motoru yok.** Zemin düz ve engeller basit olduğu için sabit adımlı küçük bir sürüş modeli yetti; açılışa ek yük bindirmiyor.
+
+## Hubit'ten İkonia'ya
+
+Fikir, 2025'te Divizyon'da ekipçe geliştirdiğimiz [Hubit](https://github.com/divizyon/t0-hubit) projesinden geliyor. Hubit'in temeli Bruno Simon'ın [folio-2019](https://github.com/brunosimon/folio-2019) projesiydi; ben zemini, alan sınırlarını ve performans panelini yapmıştım. İkonia sıfırdan yazıldı, eski projeden kod ya da model taşımıyor.
+
+En büyük fark açılışta: Hubit'in demosu yaklaşık 18 MB indiriyordu, İkonia yarım megabaytın altında kalıyor. Performans paneli burada da var, yalnız istenince açılıyor.

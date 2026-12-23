@@ -78,10 +78,10 @@ describe("share card", () => {
   });
 
   it("prefixes the card path in the non default locale", async () => {
-    const { container } = await renderCard("en", "project", "hubit");
+    const { container } = await renderCard("en", "project", "ikonia");
 
     expect(container.querySelector("img")?.getAttribute("src")).toBe(
-      "/en/projects/hubit/opengraph-image/default"
+      "/en/projects/ikonia/opengraph-image/default"
     );
   });
 
@@ -216,11 +216,11 @@ describe("share card", () => {
   });
 
   it("prints the url as selectable text next to the copy button", async () => {
-    await renderCard("en", "project", "hubit");
+    await renderCard("en", "project", "ikonia");
 
     // The fallback when the clipboard is unavailable or refuses.
     expect(
-      screen.getByText("https://dogancanyildiz.com/en/projects/hubit")
+      screen.getByText("https://dogancanyildiz.com/en/projects/ikonia")
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: en.share.copy })
