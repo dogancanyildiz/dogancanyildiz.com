@@ -10,6 +10,21 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-23
+
+### Features
+
+- `5966ea4` **projects**: Stack Cargo sayfası yeni adrese taşındı (#223)
+
+### Other
+
+- `fb5f9d3` **notes**: Cloudflare HSTS ve Coolify SOURCE_COMMIT notları (#214)
+- `c6570f9` **security**: CSP ölçüm değişkeni build ve runtime'da verilmeli (#221)
+- `6c3c329` **projects**: Kenet'in Mac sürümü App Store'da yayında (#220)
+- `c0f0c2f` **release**: sync version v0.21.0 (#219)
+
+**Tam değişiklik listesi**: [v0.21.0...v0.22.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...v0.22.0)
+
 ## [0.21.0] - 2026-12-23
 
 ### Features
@@ -489,7 +504,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...v0.19.0
