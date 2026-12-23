@@ -21,8 +21,7 @@ nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, geniş
 `Permissions-Policy` (camera, microphone, geolocation, payment, usb, serial,
 midi, display-capture, browsing-topics, interest-cohort kapalı),
 `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`,
-`Cross-Origin-Resource-Policy: same-origin`, üretimde
-`Strict-Transport-Security`. İstisna üç ikon dosyası (`/favicon.ico`,
+`Cross-Origin-Resource-Policy: same-origin`. İstisna üç ikon dosyası (`/favicon.ico`,
 `/icon.png`, `/apple-icon.png`): `Cross-Origin-Resource-Policy: cross-origin`,
 çünkü Coolify gibi paneller favicon'u kendi origin'inden `<img>` ile yüklüyor.
 `tests/deploy/security-headers.test.ts` kümeyi kilitliyor.
@@ -39,7 +38,12 @@ raporlayıcı `application/csp-report` ve `application/reports+json` kabul
 ediyor, 64 KB üstü 413, istemci başına dakikada 30 rapor, istek başına en
 fazla 20 rapor. `CSP_REPORT_ONLY=1` ile alınan bir deploy `'unsafe-inline'`
 içermeyen report-only politikayı da gönderir ve bütçeyi yükseltir; pencere
-kapanınca değişken kaldırılır (açık iş, [11](./11-acik-isler.md)).
+kapanınca değişken kaldırılır.
+
+2026-12-23 ölçümü (47 dakika, 42 rapor, sayılar alt sınır; ayrıca 72 sayfanın
+tarayıcı konsolu): sıkı politikanın takıldığı yalnız iki tür var, inline script
+ve `style` özniteliği. Dış kaynak, görsel, yazı tipi ya da bağlantı ihlali yok.
+Yani engel yukarıdaki iki neden; `'unsafe-inline'` kalıyor.
 
 **HSTS.** Tek kaynak Cloudflare: `max-age=31536000`, `preload` ve
 `includeSubDomains` yok (2026-12-23). Uygulama başlığı göndermez, çünkü edge
