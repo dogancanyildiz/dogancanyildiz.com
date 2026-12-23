@@ -10,6 +10,20 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
+### Features
+
+- `2cff065` **home**: araç özeti sütun başına dört teknolojiye indi (#199)
+
+### Other
+
+- `17a4cb4` **projects**: Stack Cargo canlı adresi eklendi (#198)
+- `96f844d` durum v0.18.0 olarak güncellendi (#197)
+- `c5a4465` **release**: sync version v0.18.0 (#196)
+
+**Tam değişiklik listesi**: [v0.18.0...v0.19.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...v0.19.0)
+
 ## [0.18.0] - 2026-12-22
 
 ### Features
@@ -438,7 +452,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.0...v0.16.1
