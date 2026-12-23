@@ -43,7 +43,7 @@ katmanlarına ve derleme loglarına sızdırır.
 | `CONTACT_EMAIL`                             | Runtime         | Üretimde evet | Form mesajlarının gittiği kutu.                                                                                                                                                                                         |
 | `FROM_EMAIL`                                | Runtime         | Üretimde evet | Mailcow'da tanımlı, DKIM imzalı gönderici adres.                                                                                                                                                                        |
 | `TRUST_CF_CONNECTING_IP`                    | Runtime         | Hayır         | Yalnızca origin yalnızca Cloudflare'dan erişilebilirken `true` (canlıda açık). Traefik `trustedIPs` `CF-Connecting-IP`'yi korumaz.                                                                                      |
-| `NEXT_PUBLIC_BUILD_SHA`                     | Build           | Hayır         | Systems panelindeki commit SHA; CI `github.sha` geçirir, Coolify'da elle girilmez. Boşsa Dockerfile Coolify'ın otomatik geçtiği `SOURCE_COMMIT` build-arg'ına döner.                                                    |
+| `NEXT_PUBLIC_BUILD_SHA`                     | Build           | Hayır         | Systems panelindeki commit SHA; CI `github.sha` geçirir, Coolify'da elle girilmez. Boşsa `build-info.ts` çalışma anındaki `SOURCE_COMMIT`'i okur.                                                                       |
 | `NEXT_PUBLIC_BUILD_DATE`                    | Build           | Hayır         | Systems paneli ve footer yılı için ISO deploy zamanı. Boşsa Dockerfile build anındaki UTC saatini kullanır.                                                                                                             |
 | `NEXT_PUBLIC_STATUS_URL`                    | Build           | Hayır         | Systems panelinin link verdiği public status sayfası (Uptime Kuma). Yalnızca https kabul edilir; boşsa satır gizlenir.                                                                                                  |
 | `UMAMI_SCRIPT_URL`                          | Build           | Hayır         | Merkezi self-host Umami origin'i (`https://umami.dravcore.com`). CSP'nin izin verdiği origin ile aynı olmalı (`src/lib/analytics.ts`), aksi halde derleme düşer.                                                        |
@@ -86,10 +86,8 @@ katmanlarına ve derleme loglarına sızdırır.
 - Güvenlik başlıkları ve Content Security Policy `next.config.ts` içinde
   `headers()` ile set: `X-Content-Type-Options`, `Referrer-Policy`, geniş
   `Permissions-Policy`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy`
-  ve `Cross-Origin-Resource-Policy: same-origin`, üretimde
-  `Strict-Transport-Security` (`max-age=31536000; includeSubDomains`, preload
-  yok). HSTS Traefik middleware canlı olunca oraya taşınır, uygulama satırı
-  o zaman kalkar ki tek katman göndersin.
+  ve `Cross-Origin-Resource-Policy: same-origin`. HSTS'yi yalnız Cloudflare
+  gönderir (`docs/deploy/cloudflare-kurulum.md`), uygulamaya eklenmez.
   `tests/deploy/security-headers.test.ts` kümeyi kilitler.
 - Zorunlu CSP `script-src 'unsafe-inline'` tutar çünkü App Router RSC
   payload'ını inline script ile stream eder; nonce her rotayı dinamik
@@ -147,7 +145,7 @@ Uygulamayı Coolify bu git deposundan yayınlar:
    2026-09-03): tek geliştirici, her PR CI'dan geçiyor.
 2. İmaj `.next/standalone` içinden `node server.js`'i root olmayan kullanıcıyla çalıştırır.
 3. Konteyner sağlık kontrolü `/api/health`.
-4. Traefik TLS sonlandırır, HSTS ve sıkıştırma ekler.
+4. Traefik TLS sonlandırır ve isteği uygulamaya yönlendirir.
 5. Cloudflare proxied kipte, SSL Full (strict). Kanonik host www (karar
    2026-09-02): apex (`dogancanyildiz.com`) Coolify'ın "Redirect to www"
    ayarıyla `www.dogancanyildiz.com`'a yönlenir, isteğe bağlı bir edge katmanı

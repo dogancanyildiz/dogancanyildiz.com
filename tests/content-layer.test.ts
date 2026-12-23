@@ -177,7 +177,7 @@ describe("project content layer", () => {
   it("only publishes https outbound links", () => {
     for (const locale of routing.locales) {
       for (const project of getProjects(locale)) {
-        for (const url of [project.links.live, project.links.repo]) {
+        for (const url of Object.values(project.links)) {
           if (!url) continue;
           expect(url.startsWith("https://"), url).toBe(true);
         }

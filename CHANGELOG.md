@@ -10,6 +10,24 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-23
+
+### Features
+
+- `a85858f` **seo**: ana unvan yenilendi, Türkçe arama terimleri eklendi (#207)
+
+### Other
+
+- `315fd71` **about**: Yönetim Bilişim Sistemleri eklendi, CV'ler düzeltildi (#209)
+- `5f14b4c` **cv**: Türkçe ve İngilizce CV yenilendi (#208)
+- `b4cfedd` **deploy**: Cloudflare IP güveni canlı duruma göre güncellendi (#206)
+- `0c16023` **projects**: İkonia ana sayfada ikinci sıraya alındı (#205)
+- `1aa613d` **projects**: İkonia metni sadeleşti (#203)
+- `99d6ca9` **projects**: Hubit'in yerini İkonia aldı (#202)
+- `f12d355` **release**: sync version v0.19.0 (#201)
+
+**Tam değişiklik listesi**: [v0.19.0...v0.20.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...v0.20.0)
+
 ## [0.19.0] - 2026-12-23
 
 ### Features
@@ -452,7 +470,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.16.1...v0.17.0

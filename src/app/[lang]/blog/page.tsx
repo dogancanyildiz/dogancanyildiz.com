@@ -29,7 +29,7 @@ export async function generateMetadata({
     locale,
     { kind: "static", path: "/blog" },
     {
-      title: t("title"),
+      title: t("metaTitle"),
       description: t("description"),
     }
   );

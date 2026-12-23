@@ -5,7 +5,7 @@ interface PageHeaderProps {
   title: string;
   /** Id placed on the heading element so a landmark can point at it via aria-labelledby. */
   titleId?: string;
-  description?: string;
+  description?: React.ReactNode;
   align?: "left" | "center";
   action?: React.ReactNode;
   className?: string;

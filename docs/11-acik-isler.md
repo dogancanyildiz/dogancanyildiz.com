@@ -11,15 +11,9 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 - [ ] **Konuşmalar verisi.** `src/content/profile.ts` içindeki `speaking.en` ve
       `speaking.tr` boş; Hakkımda blok boşken render etmiyor. Her kayıt
       `{ event, topic, date }`.
-- [ ] **Dört proje kapağı:** Stack Cargo, Bilet Satın Alma Sistemi, Wikonya,
-      Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
-      görünüyorlar (`project-motif-cover.tsx`). Gerçek ekran görüntüsü gelirse
-      `content/images/<slug>-cover.<ext>` ve frontmatter'a `cover` + `coverAlt`.
-- [ ] **Kurulum sayfası metni** (`/kurulum`, `messages/*.json` `setup`)
-      sahibinin ağzından yazıldı ve henüz okunmadı; donanım bilgisi yok.
-- [ ] **Wikonya linki.** `https://wikonya.vercel.app` artık "Konya Genç - Bilgi
-      Evreni" başlığıyla açılıyor (2026-12-21); case study'nin bu hedefi
-      göstermesi doğru mu, sahibi karar verecek.
+- [ ] **Stack Cargo kapağı.** Yeni arayüz canlıya çıkınca, son çekimlerden
+      3200x2000 üretilip `content/images/cargo-pilot-cover.png` olarak girer;
+      o güne kadar çizgisel motif görünür (`project-motif-cover.tsx`).
 - [ ] **Etiket kararı.** `guvenlik`/`security` ve `sertifika`/`certificate`
       ayrı etiket olarak kalıyor; etiket sayfasında dil değiştirici diğer
       dilin yazılar köküne gidiyor. Öneri: böyle kalsın, sahibi onaylayınca
@@ -27,13 +21,6 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 
 ## 2. Panel adımları
 
-- [ ] **HSTS tek katmana inmeli.** 2026-12-21 ölçümü: canlı yanıtta tek
-      başlık `strict-transport-security: max-age=31536000` (`includeSubDomains`
-      yok), yani edge'in ayarı uygulamanın `max-age=31536000;
-      includeSubDomains` değerini eziyor. Ya `next.config.ts`'teki
-      `HSTS_HEADER` kaldırılır ya da edge HSTS kapatılır. Cloudflare
-      checklist'indeki HSTS ve Bot Fight Mode satırları panelin gerçek haline
-      göre düzeltilmeli.
 - [ ] **CSP ölçüm penceresi.** `CSP_REPORT_ONLY=1` ile tek deploy,
       `csp-violation` log satırları 1-2 saat izlenir, sonra değişken kaldırılır
       ([09](./09-guvenlik.md)).
@@ -59,11 +46,6 @@ Kalanlar:
       göndermemeli.
 
 ## 4. Bakım ve kabul edilmiş teknik borç
-
-- [ ] **`npm audit` bir moderate bulgu** (2026-12-21, üretim ağacı): `sharp`'ın
-      kendi `semver` kopyası, `GHSA-rfgr-cjwv-66j6` (ReDoS). Düzeltme mevcut;
-      Dependabot PR'ı ya da `npm audit fix` ile kapanır. CI kapısı yalnızca
-      high'ta durduğu için engel değil.
 
 - **`sharp` `overrides` ile `^0.35.0`'a sabit.** velite hâlâ `^0.34.5`
   istiyor; override kalkarsa libvips zinciri (`GHSA-f88m-g3jw-g9cj`) geri

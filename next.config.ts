@@ -105,29 +105,11 @@ function buildContentSecurityPolicy({
 }
 
 /**
- * HSTS lives here on purpose.
- *
- * The Traefik middleware that was supposed to own it is not deployed yet, so
- * without this line no layer sends the header at all. It is kept as a single
- * source of truth: once the edge layer sets HSTS, this entry is removed rather
- * than duplicated. preload is deliberately absent, the apex domain is not ready
- * for a submission that cannot be undone quickly.
- *
- * includeSubDomains has a blast radius beyond the apex: once a browser has seen
- * this header it refuses plain http to every subdomain (dev., preview., send. and
- * send.dogancanyildiz.com for a year, and shortening the max-age only helps the
- * clients that come back afterwards. Every one of those hosts has to terminate
- * TLS with a valid certificate before this ships.
- *
- * Production only: a max-age of a year pinned to https on localhost would make
- * plain http development on the same host impossible.
+ * HSTS is absent on purpose: Cloudflare sends it (SSL/TLS, Edge Certificates)
+ * and overwrites whatever the origin sets. The edge also covers the apex
+ * redirect, which never reaches this app. See docs/deploy/cloudflare-kurulum.md.
  */
-const HSTS_HEADER = {
-  key: "Strict-Transport-Security",
-  value: "max-age=31536000; includeSubDomains",
-};
-
-function staticSecurityHeaders(isProduction: boolean) {
+function staticSecurityHeaders() {
   return [
     { key: "X-Content-Type-Options", value: "nosniff" },
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -157,7 +139,6 @@ function staticSecurityHeaders(isProduction: boolean) {
     // enforced by browsers on subresource loads, cross origin fetch is governed
     // by CORS, which we never granted in the first place.
     { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
-    ...(isProduction ? [HSTS_HEADER] : []),
   ];
 }
 
@@ -260,8 +241,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     // Next 16 allowlists image qualities (default [75]) and coerces any
-    // other value to the closest entry. 90 is for the About portrait; a
-    // face shows compression long before a card cover does.
+    // other value to the closest entry. 90 is for the portrait, project
+    // covers and certificates: faces and UI text show compression first.
     qualities: [75, 90],
     // AVIF first, WebP fallback. Encoding only: inputs stay local files (no
     // remotePatterns), so the 2026-08 AVIF decode RCE surface stays closed.
@@ -293,7 +274,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          ...staticSecurityHeaders(isProduction),
+          ...staticSecurityHeaders(),
           DEFAULT_CACHE,
           {
             key: "Reporting-Endpoints",

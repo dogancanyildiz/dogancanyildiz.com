@@ -207,7 +207,7 @@ export async function ProjectList({
                           ? FEATURED_BAND_COVER_SIZES
                           : FEATURED_COVER_SIZES
                     }
-                    quality={75}
+                    quality={90}
                     className="object-cover object-top"
                     loading={eager ? "eager" : "lazy"}
                     fetchPriority={eager ? "high" : undefined}
