@@ -257,7 +257,7 @@ describe("new message keys", () => {
   });
 
   it("keeps the header tagline identical in both catalogs", () => {
-    // "Full Stack · DevOps" is brand copy, not prose: the same string sits in
+    // "Full Stack · AI Product" is brand copy, not prose: the same string sits in
     // both files on purpose so the lockup reads the same in either language.
     const en = JSON.parse(read("messages/en.json")) as {
       brand: { tagline: string };
@@ -265,7 +265,7 @@ describe("new message keys", () => {
     const tr = JSON.parse(read("messages/tr.json")) as {
       brand: { tagline: string };
     };
-    expect(en.brand.tagline).toBe("Full Stack · DevOps");
+    expect(en.brand.tagline).toBe("Full Stack · AI Product");
     expect(tr.brand.tagline).toBe(en.brand.tagline);
   });
 

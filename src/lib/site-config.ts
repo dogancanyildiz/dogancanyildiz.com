@@ -7,8 +7,16 @@ export const siteConfig = {
   person: {
     name: "Doğan Can YILDIZ",
     jobTitle: {
-      en: "Full Stack Web Developer and DevOps Specialist",
-      tr: "Full Stack Web Geliştirici ve DevOps Uzmanı",
+      en: "Founder @ Dravcore · Full Stack & AI Product Engineer",
+      tr: "Founder @ Dravcore · Full Stack & AI Product Engineer",
+    } satisfies Record<AppLocale, string>,
+    /**
+     * The plain occupation in the page's language. jobTitle stays English in
+     * both, so this is what matches a Turkish "full stack geliştirici" query.
+     */
+    occupation: {
+      en: "Full Stack Developer",
+      tr: "Full Stack Geliştirici",
     } satisfies Record<AppLocale, string>,
     location: {
       city: "Konya",
@@ -35,9 +43,14 @@ export const siteConfig = {
       "CI/CD",
       "Linux",
       "Network security",
+      "AI product development",
     ],
     alumniOf: {
       name: "Necmettin Erbakan University",
+    },
+    founderOf: {
+      name: "Dravcore",
+      url: "https://www.dravcore.com",
     },
     worksFor: {
       name: "BerrSoft Bilgi Teknolojileri",

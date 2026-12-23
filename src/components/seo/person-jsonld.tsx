@@ -1,7 +1,12 @@
 import type { AppLocale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/env";
 import { profileImagePath } from "@/lib/profile-image";
-import { buildCredentials, identityUrl, personId } from "@/lib/seo/jsonld";
+import {
+  buildCredentials,
+  identityUrl,
+  personId,
+  personRef,
+} from "@/lib/seo/jsonld";
 import { CONTACT_EMAIL_PUBLIC } from "@/lib/site";
 import { siteConfig } from "@/lib/site-config";
 
@@ -15,8 +20,8 @@ import { siteConfig } from "@/lib/site-config";
  * consumer sees. `url` follows the id and stays on the default locale root
  * (Turkish since the 2026-08-30 switch; it was the English root before): a per
  * locale url would give the same `@id` two different homes, which is exactly
- * the split the shared id is there to close. Only `jobTitle` and the occupation
- * name are translated, because they are labels rather than identifiers.
+ * the split the shared id is there to close. Only the occupation name is
+ * translated, because it is a label rather than an identifier.
  *
  * `description` is passed only where its text is visible on the page (the About
  * lead), never on the home page: structured text with no visible counterpart
@@ -46,12 +51,12 @@ export function PersonJsonLd({
     ...(imageSrc ? { image: `${siteUrl()}${imageSrc}` } : {}),
     knowsAbout: [...siteConfig.person.knowsAbout],
     knowsLanguage: [...siteConfig.person.knowsLanguage],
-    // name mirrors the visible role line; occupationLocation carries the same
+    // name mirrors the visible intro and About lead; occupationLocation carries the same
     // Konya/TR pair as the PostalAddress below, so the local signal and the
     // address never disagree about where the work happens.
     hasOccupation: {
       "@type": "Occupation",
-      name: siteConfig.person.jobTitle[locale],
+      name: siteConfig.person.occupation[locale],
       occupationLocation: {
         "@type": "Place",
         address: {
@@ -68,10 +73,18 @@ export function PersonJsonLd({
       "@type": "CollegeOrUniversity",
       name: siteConfig.person.alumniOf.name,
     },
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.person.worksFor.name,
-    },
+    worksFor: [
+      {
+        "@type": "Organization",
+        name: siteConfig.person.founderOf.name,
+        url: siteConfig.person.founderOf.url,
+        founder: personRef(),
+      },
+      {
+        "@type": "Organization",
+        name: siteConfig.person.worksFor.name,
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.person.location.city,
