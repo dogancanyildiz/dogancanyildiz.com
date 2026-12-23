@@ -61,6 +61,7 @@ export default async function HomePage({
   const tMeta = await getTranslations({ locale, namespace: "metadata" });
   const tProjects = await getTranslations({ locale, namespace: "projects" });
   const projects = getHomeProjects(locale).map(toProjectCardData);
+  const featured = projects.map((project) => project.slug);
   const stack = buildTechStack(getProjects(locale).map(toProjectCardData));
   const latestPosts = getPosts(locale).slice(0, 3).map(toPostCardData);
 
@@ -93,7 +94,7 @@ export default async function HomePage({
 
         <ExperienceSummary locale={locale} />
 
-        <SkillsStrip columns={stack.columns} />
+        <SkillsStrip columns={stack.columns} featured={featured} />
 
         {latestPosts.length > 0 ? (
           <div className="space-y-8">
