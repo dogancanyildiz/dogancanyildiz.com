@@ -104,9 +104,8 @@ Beklenen: ilk beş istek `400` (geçersiz gövde, limit tüketildi), altıncı `
 ```yaml
 http:
   middlewares:
-    # HSTS. Not set in Cloudflare. Until this middleware is attached to the
-    # routers (section 4) next.config.ts headers() sends it; once attached,
-    # remove that entry so a single layer sends the header.
+    # HSTS. Not attached: Cloudflare owns the header (2026-12-23). Attach this
+    # only if the edge setting is turned off, so a single layer sends it.
     security-headers:
       headers:
         stsSeconds: 31536000
@@ -180,7 +179,7 @@ curl -sI https://www.dogancanyildiz.com/ | grep -i -E '^(strict-transport-securi
 curl -sI -H 'accept-encoding: br' https://www.dogancanyildiz.com/ | grep -i '^content-encoding'
 ```
 
-Beklenen: middlewares etiketi `https-0-<uuid>` ve `http-0-<uuid>` router adlarını taşıyor; `strict-transport-security: max-age=31536000; includeSubDomains` var, `x-powered-by` hiç yok, `content-encoding` `br` veya `zstd`. HSTS başlığı yoksa ilk şüpheli router adıdır: yanlış ada yazılan etiket hata vermez, sessizce hiçbir şey yapmaz.
+Beklenen: middlewares etiketi `https-0-<uuid>` ve `http-0-<uuid>` router adlarını taşıyor; `strict-transport-security: max-age=31536000` var (Cloudflare'dan), `x-powered-by` hiç yok, `content-encoding` `br` veya `zstd`. HSTS yoksa Cloudflare ayarına bakılır. Yanlış router adına yazılan etiket hata vermez, sessizce hiçbir şey yapmaz.
 
 ## 5. Origin'i Cloudflare IP'lerine kısıtlamak
 

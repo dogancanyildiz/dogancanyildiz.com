@@ -28,7 +28,7 @@ Kaynak kararlar: `docs/06-devops-ve-deploy.md` bölüm 8, `docs/09-guvenlik.md` 
 - [ ] SSL/TLS -> Edge Certificates -> "Always Use HTTPS": açık. 2026-08-28 denetimi: `http://` istekler 301 almıyordu, ayar kapalıydı. Doğrulama: `curl -sI http://dogancanyildiz.com/ | grep -i -E '^(HTTP|location)'` -> `301` ve `https://` hedef.
 - [x] SSL/TLS -> Edge Certificates -> "Minimum TLS Version": **1.2** (2026-12-21: TLS 1.1 el sıkışması reddediliyor). Doğrulama: `curl -sI --tls-max 1.1 https://dogancanyildiz.com/` başarısız olmalı.
 - [ ] Origin sertifikası Traefik'in Let's Encrypt HTTP-01 akışıyla kalır. Cloudflare proxied modda `/.well-known/acme-challenge` yolunu geçirir, "Always Use HTTPS" bu yolu engellemez. HTTPS yollarda 526 (Invalid SSL certificate) görülürse önce Coolify'da uygulamanın çalıştığı ve Custom Labels'taki router satırları kontrol edilir; kalıcı alternatif Cloudflare Origin CA sertifikasıdır (15 yıl, yalnızca Cloudflare güvenir).
-- [ ] HSTS Cloudflare'da **açılmaz**. Uygulama (`next.config.ts`, production) `max-age=31536000; includeSubDomains` gönderiyor, ama 2026-12-21'de canlı başlık `max-age=31536000` (includeSubDomains yok): edge bu değeri eziyor, Cloudflare panelindeki HSTS ayarı kontrol edilmeli (açık iş, `docs/11-acik-isler.md`); Traefik'teki `security-headers` middleware'i henüz bağlı değil, bağlanınca uygulama satırı kaldırılır ve tek kaynak Traefik olur, bkz. `docs/deploy/traefik-ve-origin.md`. Yayında olan tüm alt alanların (ör. dev, send, Kuma status sayfası hangi alt alandaysa o) TLS sonlandırdığı doğrulanmalı, `includeSubDomains` hepsini bir yıl https'e kilitler.
+- [ ] HSTS **yalnız Cloudflare'da** açık: SSL/TLS -> Edge Certificates -> HSTS; max-age 12 ay, includeSubDomains ve preload kapalı, no-sniff açık (panel değeri, 2026-12-23). Uygulama ve Traefik HSTS göndermez. Kapatılırsa sitede HSTS hiç kalmaz.
 
 ## 3b. Redirect Rule: `apex to www` (dogancanyildiz.com zone'u)
 
@@ -134,8 +134,8 @@ Beklenen: ilk istekler uygulamadan `403` döner (curl `Origin` göndermediği i�
 
 ## 6. Bot Fight Mode
 
-- [ ] Security -> Bots -> "Bot Fight Mode": açık.
-- [ ] Bu edge katmanı, uygulama içi honeypot ve rate limit'in yerine geçmez, üstüne eklenir.
+- [ ] Security -> Bots -> "Bot Fight Mode": kapalı (panel değeri, 2026-12-23). Yapay zeka botlarını engelleyen ayarlar da kapalı: `src/app/robots.ts` bu botlara bilinçli olarak izin veriyor.
+- [ ] Açılırsa uygulama içi honeypot ve rate limit'in yerine geçmez, üstüne eklenir; arama ve yanıt motoru botlarını engellemediği ayrıca doğrulanır.
 
 ## 7. Turnstile: şimdilik eklenmiyor
 
