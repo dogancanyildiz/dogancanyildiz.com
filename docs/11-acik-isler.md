@@ -11,15 +11,9 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 - [ ] **Konuşmalar verisi.** `src/content/profile.ts` içindeki `speaking.en` ve
       `speaking.tr` boş; Hakkımda blok boşken render etmiyor. Her kayıt
       `{ event, topic, date }`.
-- [ ] **Dört proje kapağı:** Stack Cargo, Bilet Satın Alma Sistemi, Wikonya,
-      Not Ortalaması Hesaplayıcı. Bugün çizgisel motif kapakla
-      görünüyorlar (`project-motif-cover.tsx`). Gerçek ekran görüntüsü gelirse
-      `content/images/<slug>-cover.<ext>` ve frontmatter'a `cover` + `coverAlt`.
-- [ ] **Kurulum sayfası metni** (`/kurulum`, `messages/*.json` `setup`)
-      sahibinin ağzından yazıldı ve henüz okunmadı; donanım bilgisi yok.
-- [ ] **Wikonya linki.** `https://wikonya.vercel.app` artık "Konya Genç - Bilgi
-      Evreni" başlığıyla açılıyor (2026-12-21); case study'nin bu hedefi
-      göstermesi doğru mu, sahibi karar verecek.
+- [ ] **Stack Cargo kapağı.** Yeni arayüz canlıya çıkınca, son çekimlerden
+      3200x2000 üretilip `content/images/cargo-pilot-cover.png` olarak girer;
+      o güne kadar çizgisel motif görünür (`project-motif-cover.tsx`).
 - [ ] **Etiket kararı.** `guvenlik`/`security` ve `sertifika`/`certificate`
       ayrı etiket olarak kalıyor; etiket sayfasında dil değiştirici diğer
       dilin yazılar köküne gidiyor. Öneri: böyle kalsın, sahibi onaylayınca
