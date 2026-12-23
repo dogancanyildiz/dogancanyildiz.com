@@ -51,7 +51,7 @@ export async function generateMetadata({
       slugs: projectSlugsByKey(project.translationKey),
     },
     {
-      title: project.title,
+      title: project.seoTitle ?? project.title,
       description: project.summary,
       type: "article",
       ...(project.updated ? { modifiedTime: project.updated } : {}),
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </li>
           ))}
         </ul>
-        {project.links.live || project.links.repo ? (
+        {project.links.live || project.links.appStore || project.links.repo ? (
           <div className="flex flex-wrap gap-3">
             {project.links.live ? (
               <Button asChild size="sm">
@@ -119,6 +119,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 >
                   <ExternalLink className="size-4" />
                   {t("viewLive")}
+                  <NewTabHint text={newTabHint} />
+                </a>
+              </Button>
+            ) : null}
+            {project.links.appStore ? (
+              <Button asChild variant="outline" size="sm">
+                <a
+                  href={project.links.appStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink className="size-4" />
+                  {t("viewAppStore")}
                   <NewTabHint text={newTabHint} />
                 </a>
               </Button>
