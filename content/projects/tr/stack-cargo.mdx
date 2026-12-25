@@ -20,6 +20,8 @@ links:
   live: https://stackcargo.dravcore.com
 year: 2025
 outcome: "Yerleşim kararını ürünün kendisi veriyor: araç içi yerleşim hesap tablosu yerine 3B sahnede çıkıyor. Yeni sürüm yayında, kayıt olmadan demo hesabıyla denenebiliyor."
+cover: ../../images/stack-cargo-cover.png
+coverAlt: "Stack Cargo'nun plan ekranı: 7,2 metrelik kapalı kasa kamyona yerleşmiş 114 kutu 3B sahnede, solda doluluk, ağırlık ve ürün listesi, altta dipten kapıya yükleme sırası. Sol üstte Stack Cargo logosu."
 featured: true
 order: 5
 ---
@@ -29,6 +31,8 @@ order: 5
 Stack Cargo, Divizyon'da Cargo Pilot adıyla başladığımız, lojistik operasyonlarında kargo ve yük planlamasını dijitalleştiren bir web platformu. DevOps chapter'ının sorumluluğunu üstlendim: uygulamayı Docker ile konteynerleştirdim, derleme ve yayın adımlarını GitHub Actions üzerinde kurdum, tümünü yönetilen bir platform yerine kendi sunucumuzdaki [Coolify altyapısında](/yazilar/coolify-ile-kendi-sunucumda) çalıştırdım. Altyapı işinin yanında yük planlama optimizasyon algoritmasının çekirdeğine katkı verdim ve çok disiplinli ekibi Agile akışta, sprint planlama ve ClickUp üzerinde görev takibiyle koordine ettim.
 
 Proje bugün Stack Cargo adıyla sürüyor. Backend'i ve yerleştirme motorunu Rust'a taşıdım; motor hem API'nin içinde hem WebAssembly olarak tarayıcıda çalışıyor, araç içi yerleşimi Three.js sahnesi gösteriyor. Kırılganlık, istif sınırı, dingil yükü ve boşaltma sırası gibi kısıtlar hesaba giriyor.
+
+Biten plan PDF ya da Excel olarak iniyor, salt okunur bir bağlantıyla da paylaşılıyor; bağlantıyı açan kişi hesap açmadan yükleme sırasını adım adım izleyebiliyor. Tasarruf ekranı aynı yükü bir sıradan yüklemeyle, bir de motorla dağıtıp araç sayılarını karşılaştırıyor.
 
 ## Neden böyle kurgulandı
 

@@ -8,9 +8,7 @@ akışı, llms.txt) [00-ozet-ve-karar.md](./00-ozet-ve-karar.md)'de.
 
 ## 1. Sahibinin teslimatları ve kararları
 
-- [ ] **Stack Cargo kapağı.** Yeni arayüz canlıya çıkınca, son çekimlerden
-      3200x2000 üretilip `content/images/stack-cargo-cover.png` olarak girer;
-      o güne kadar çizgisel motif görünür (`project-motif-cover.tsx`).
+Açık madde yok.
 
 ## 2. Panel adımları
 
