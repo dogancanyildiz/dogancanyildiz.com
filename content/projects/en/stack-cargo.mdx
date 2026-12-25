@@ -20,6 +20,8 @@ links:
   live: https://stackcargo.dravcore.com
 year: 2025
 outcome: "The product makes the placement call itself: the vehicle layout comes out in a 3D scene instead of a spreadsheet. The new version is live, and you can try it with a demo account without signing up."
+cover: ../../images/stack-cargo-cover.png
+coverAlt: "The Stack Cargo plan screen, in Turkish: 114 boxes placed in a 7.2 metre box truck in a 3D scene, with fill rate, weight and the product list on the left and the loading order along the bottom. The Stack Cargo logo sits top left."
 featured: true
 order: 5
 ---
@@ -29,6 +31,8 @@ order: 5
 Stack Cargo is a web platform we started at Divizyon under the name Cargo Pilot. It digitizes cargo and load planning for logistics operations. I led the DevOps chapter: I containerized the application with Docker, wrote the GitHub Actions pipelines that build and release it, and ran the whole thing on [self-hosted Coolify infrastructure](/blog/self-hosting-with-coolify) instead of a managed platform. Alongside the infrastructure work I contributed to the core load planning optimization algorithm, and I coordinated a cross functional team in an Agile workflow with sprint planning and task tracking in ClickUp.
 
 The project continues today as Stack Cargo. I moved the backend and the placement engine to Rust; the engine runs inside the API and, as WebAssembly, in the browser, and a Three.js scene shows the layout inside the vehicle. Constraints such as fragility, stacking limits, axle load and unloading order all feed the calculation.
+
+A finished plan downloads as PDF or Excel, or goes out as a read-only link; whoever opens it can follow the loading order step by step without an account. The savings screen distributes the same load twice, once in plain sequence and once with the engine, and compares how many vehicles each needs.
 
 ## Why it was built this way
 
