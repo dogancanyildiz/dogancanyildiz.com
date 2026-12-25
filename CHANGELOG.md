@@ -10,6 +10,21 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-25
+
+### Features
+
+- `d8d7f8e` **projects**: Stack Cargo sayfasına yeni arayüzün kapağı eklendi (#229)
+
+### Other
+
+- `2faae8e` konuşmalar maddesi kapandı (#227)
+- `78bac17` canlı doğrulamalar tamamlandı (#226)
+- `c67ce14` **release**: sync version v0.22.0 (#225)
+- `83b37c5` **security**: CSP ölçümü ve canlı doğrulama sonuçları işlendi (#224)
+
+**Tam değişiklik listesi**: [v0.22.0...v0.23.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...v0.23.0)
+
 ## [0.22.0] - 2026-12-23
 
 ### Features
@@ -504,7 +519,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.19.0...v0.20.0
