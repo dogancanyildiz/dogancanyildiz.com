@@ -12,7 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Kişisel site ve portfolyo: Next.js 16 App Router, React 19, next-intl (TR kökte,
 EN `/en` altında), Tailwind 4, shadcn/ui, velite MDX, vitest. Coolify üzerinde
-Docker ile `main` dalından yayınlanır, Cloudflare önünde durur. Tek geliştirici.
+Docker ile `production` dalından yayınlanır (dalı `main`'in yeşil CI'ı ilerletir,
+elle commit atılmaz), Cloudflare önünde durur. Tek geliştirici.
 
 Bu dosya bulut ve yerel ajanların ortak başlangıç noktasıdır. Ayrıntı için
 `docs/README.md` ve oradan `docs/00-ozet-ve-karar.md` okunur; panel adımları
