@@ -6,7 +6,8 @@ Durum: Uygulandı, canlıda · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz
 
 ### 1. Build yolu: Coolify GitHub App + git tabanlı Dockerfile
 
-Coolify `main`'i GitHub App webhook'uyla çekiyor ve Dockerfile build pack ile
+Coolify `production` dalını GitHub App webhook'uyla çekiyor (dalı `main`'in CI'ı
+geçince `publish` job'ı ilerletir, elle commit atılmaz) ve Dockerfile build pack ile
 sunucu üstünde build alıyor; ayrı build sunucusu yok. Preview Deployments
 kapalı (tek geliştirici, her PR CI'dan geçiyor). Elenen yollar: GHCR image +
 pull (gelecekteki yükseltme kapısı), Nixpacks (aktif geliştirilmiyor),
