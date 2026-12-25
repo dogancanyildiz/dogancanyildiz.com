@@ -11,7 +11,7 @@ Hedef Coolify sürümü: v4.3.x (health check davranışı v4.3.14'te doğruland
 
 ## 2. Uygulama kaynağı
 
-- [ ] "+ New" -> Application -> Private Repository (with GitHub App) -> `dogancanyildiz/dogancanyildiz.com`, branch `main`.
+- [ ] "+ New" -> Application -> Private Repository (with GitHub App) -> `dogancanyildiz/dogancanyildiz.com`, branch `production`.
 - [ ] Build Pack: **Dockerfile**. Nixpacks veya Docker Compose seçilmez.
 - [ ] Base Directory: `/`
 - [ ] Dockerfile Location: `/Dockerfile`
@@ -49,7 +49,7 @@ Coolify'da her değişkenin yanındaki "Build Variable?" kutusu, o değişkenin 
 
 ## 5. Auto deploy
 
-- [ ] Advanced -> "Auto Deploy" açık. `main`'e push, GitHub App webhook'u üzerinden yeniden deploy tetikler.
+- [ ] Advanced -> "Auto Deploy" açık. `main`'in CI'ı geçince `publish` job'ı `production` dalını ilerletir, bu push GitHub App webhook'u üzerinden yeniden deploy tetikler.
 - [ ] Advanced -> "Preview Deployments" kapalı (karar 2026-09-03): tek geliştirici, her PR CI'dan geçiyor.
 
 ## 6. Health check

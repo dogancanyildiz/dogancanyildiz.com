@@ -140,8 +140,10 @@ katmanlarına ve derleme loglarına sızdırır.
 
 Uygulamayı Coolify bu git deposundan yayınlar:
 
-1. Coolify GitHub App ile bağlıdır, Dockerfile build pack kullanır. `main`'e
-   push derleme ve yayın tetikler. Preview Deployments kapalı (karar
+1. Coolify GitHub App ile bağlıdır, Dockerfile build pack kullanır ve
+   `production` dalını izler. `main`'in CI'ı geçince `publish` job'ı bu dalı
+   ilerletir, derleme ve yayın başlar; CI kırmızıysa canlı eski sürümde
+   kalır. `production`'a elle commit atılmaz. Preview Deployments kapalı (karar
    2026-09-03): tek geliştirici, her PR CI'dan geçiyor.
 2. İmaj `.next/standalone` içinden `node server.js`'i root olmayan kullanıcıyla çalıştırır.
 3. Konteyner sağlık kontrolü `/api/health`.
@@ -221,7 +223,7 @@ feature/*  --PR-->  dev  --PR-->  main  --push-->  release workflow
 - `feature/*` `dev`'den açılır. `dev` entegrasyon dalı, `main` yayınlanmış
   durumdur ve yalnızca `dev`'den pull request ile ilerler.
 - `.github/workflows/ci.yml` hem `dev` hem `main` üzerindeki PR ve
-  push'larda çalışır. İki işi (`Quality checks` ve `Docker image`) ile
+  push'larda çalışır. `Quality checks` ve `Docker image` işleri ile
   `codeql.yml`'deki `CodeQL analysis`, branch protection'daki zorunlu
   kontrollerdir; adları değişmemeli.
 - Commit mesajları [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
