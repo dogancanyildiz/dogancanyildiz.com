@@ -30,7 +30,7 @@ Bu dosya bulut ve yerel ajanların ortak başlangıç noktasıdır. Ayrıntı i�
 - Dallanma: `feature/*` → `dev` (squash) → `main` (merge commit). `main`'e
   doğrudan push yok; `release.yml` etiket ve GitHub Release üretir, ardından
   `chore(release): sync version` PR'ı dev'e döner.
-- Sürüm çıkarma yalnızca sahibinin "devi maine çıkar" demesiyle yapılır.
+- CI yeşilse sürüm sormadan çıkarılır: `dev` → `main` (kullanıcı kararı, 2026-12-25).
 
 ## Kalite kapıları
 
