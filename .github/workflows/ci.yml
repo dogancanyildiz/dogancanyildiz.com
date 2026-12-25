@@ -143,3 +143,19 @@ jobs:
       - name: Stop and remove the smoke container
         if: always()
         run: docker rm -f portfolio-smoke || true
+
+  publish:
+    # Coolify deploys the `production` branch, which moves only after the jobs above pass.
+    # No `force`: the branch never goes back.
+    name: Move production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await github.rest.git.updateRef({ ...context.repo, ref: 'heads/production', sha: context.sha })
