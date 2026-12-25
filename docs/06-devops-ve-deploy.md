@@ -133,7 +133,7 @@ feature/*  --PR (squash)-->  dev  --PR (merge commit)-->  main  --CI yeşil-->  
 ```
 
 `dev` varsayılan ve entegrasyon dalı; `main` yayınlanan durum, yalnızca
-`dev`'den PR ile ilerler ve yalnızca sahibinin talimatıyla. `release.yml`
+`dev`'den PR ile ilerler; CI yeşilse sormadan çıkılır. `release.yml`
 `main` üzerindeki CI'ın başarıyla bitmesini bekler (`workflow_run`), son `v*`
 tag'inden bu yana commit'leri Conventional Commits'e göre sınıflandırır, tag ve
 GitHub Release üretir, `package.json`, `package-lock.json` ve `CHANGELOG.md`
