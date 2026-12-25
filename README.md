@@ -38,7 +38,7 @@ flowchart LR
   T --> N[Next.js konteyneri<br/>root olmayan kullanıcı]
   N --> M[(Mailcow SMTP)]
   N -.-> U[(Umami)]
-  G[GitHub main] -->|push| C[Coolify<br/>Docker build]
+  G[GitHub main] -->|CI yeşil| P[production dalı] -->|push| C[Coolify<br/>Docker build]
   C --> N
 ```
 

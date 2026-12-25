@@ -12,7 +12,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Kişisel site ve portfolyo: Next.js 16 App Router, React 19, next-intl (TR kökte,
 EN `/en` altında), Tailwind 4, shadcn/ui, velite MDX, vitest. Coolify üzerinde
-Docker ile `main` dalından yayınlanır, Cloudflare önünde durur. Tek geliştirici.
+Docker ile `production` dalından yayınlanır (dalı `main`'in yeşil CI'ı ilerletir,
+elle commit atılmaz), Cloudflare önünde durur. Tek geliştirici.
 
 Bu dosya bulut ve yerel ajanların ortak başlangıç noktasıdır. Ayrıntı için
 `docs/README.md` ve oradan `docs/00-ozet-ve-karar.md` okunur; panel adımları
@@ -30,7 +31,7 @@ Bu dosya bulut ve yerel ajanların ortak başlangıç noktasıdır. Ayrıntı i�
 - Dallanma: `feature/*` → `dev` (squash) → `main` (merge commit). `main`'e
   doğrudan push yok; `release.yml` etiket ve GitHub Release üretir, ardından
   `chore(release): sync version` PR'ı dev'e döner.
-- Sürüm çıkarma yalnızca sahibinin "devi maine çıkar" demesiyle yapılır.
+- CI yeşilse sürüm sormadan çıkarılır: `dev` → `main` (kullanıcı kararı, 2026-12-25).
 
 ## Kalite kapıları
 
