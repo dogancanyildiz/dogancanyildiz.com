@@ -182,7 +182,8 @@
     "pentest": "Sızma testi",
     "nextjs": "Next.js",
     "coolify": "Coolify",
-    "ccna": "CCNA"
+    "ccna": "CCNA",
+    "threejs": "Three.js"
   },
   "setup": {
     "title": "Kurulum",
@@ -269,6 +270,7 @@
     "ctaBody": "Birkaç cümle yeter: ne yapılacak ve ne zamana kadar.",
     "ctaButton": "Kısa bir not bırakın",
     "emailLabel": "E-posta",
+    "phoneLabel": "Telefon",
     "whatsappLabel": "WhatsApp",
     "whatsappAction": "WhatsApp'tan yazın",
     "whatsappPrefill": "Merhaba, sitenizden yazıyorum.",
@@ -352,14 +354,14 @@
         "data": "Adınız, e-posta adresiniz, seçtiğiniz konu ve mesajınız. WhatsApp'tan yazarsanız telefon numaranız ve profil adınız.",
         "purpose": "Talebinizi değerlendirmek, teklif hazırlamak ve size yanıt vermek.",
         "basis": "Bir sözleşmenin kurulmasıyla doğrudan ilgili olması (KVKK m.5/2-c).",
-        "retention": "Görüşme ve ondan doğan iş için gerektiği sürece. Sildiğim bir e-posta yedeklerden yaklaşık bir ay içinde düşer."
+        "retention": "İşe dönüşmezse son mesajdan sonra en fazla 2 yıl, işe dönüşürse iş için gerektiği sürece. Sildiğim bir e-posta yedeklerden yaklaşık bir ay içinde düşer."
       },
       "message": {
         "name": "Diğer mesajlar",
         "data": "Aynı iletişim bilgileri ve mesajınızın içeriği.",
         "purpose": "Sorunuza veya görüşünüze yanıt vermek.",
         "basis": "Bana yazanlara yanıt verebilmem için meşru menfaat (KVKK m.5/2-f).",
-        "retention": "Yazışma için gerektiği sürece. Yedekler için aynı süre geçerlidir."
+        "retention": "Son mesajdan sonra en fazla 2 yıl. Sildiğim bir e-posta yedeklerden yaklaşık bir ay içinde düşer."
       },
       "formLog": {
         "name": "Form güvenlik kaydı",

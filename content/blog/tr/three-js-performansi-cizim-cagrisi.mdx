@@ -1,0 +1,152 @@
+---
+title: "Three.js performansı: önce çizim çağrısını azaltın"
+slug: three-js-performansi-cizim-cagrisi
+translationKey: three-js-draw-calls
+date: 2026-12-26
+summary: "Three.js sahnesi neden yavaşlar, nereden başlanır? İkonia'daki 61 mekânlı 3B Konya üzerinden çizim çağrısı, gölge, yükleme ve kalite kararları."
+tags:
+  - threejs
+---
+
+## Three.js sahnesi neden yavaşlar?
+
+Bir Three.js sahnesini çoğu zaman üçgen sayısından önce çizim çağrısı sayısı yorar. Her ayrı `Mesh`, ekran kartına ayrı bir komut demektir ve bu komutları hazırlayan işlemcidir. İlk adım, aynı malzemeyi kullanan duran parçaları tek geometride birleştirmek, tekrar eden nesneleri `InstancedMesh` ile çizmek ve sonucu `renderer.info` ile ölçmektir.
+
+Buradaki örnekler [İkonia](/projeler/ikonia)'dan geliyor: Konya'yı küçük bir arabayla gezdiren, tarayıcıda çalışan bir 3B dünya. İçinde 61 mekân var, depoda hazır model dosyası yok; bütün şekiller kodla kuruluyor. Böyle bir dünyada her duvarı, kubbeyi ve pencereyi ayrı nesne olarak sahneye eklemek kolay, çizdirmek pahalı.
+
+## Önce ölçün: renderer.info ne söyler?
+
+`renderer.info.render.calls` çizim çağrısını, `renderer.info.render.triangles` üçgen sayısını verir. Küçük bir tuzağı var: sayaç varsayılan olarak her `render()` çağrısında sıfırlanır. Ekran efekti kullanan bir sahne bir karede birkaç kez `render()` çağırır, siz de yalnız sonuncunun sayısını görürsünüz. Bütün karenin toplamı için sıfırlamayı elle yapın:
+
+```ts
+renderer.info.autoReset = false;
+
+renderer.setAnimationLoop(() => {
+  renderer.info.reset();
+  renderer.render(scene, camera);
+  const { calls, triangles } = renderer.info.render;
+  panel.textContent = `${calls} çağrı, ${triangles} üçgen`;
+});
+```
+
+İkonia'da bu sayılar istenince açılan bir panelde duruyor: kare hızı, kare süresi, çizim çağrısı ve üçgen. Projenin fikrini aldığı [Hubit](https://github.com/divizyon/t0-hubit)'te performans panelini ben yapmıştım. Demoda panel hep açıktı ve üçgen ile çizim sayısını 0 gösteriyordu. Yanlış sayan bir panel hiç olmayandan kötü, çünkü bakıp rahatlıyorsunuz.
+
+## Parçaları tek geometride birleştirmek
+
+İkonia'da bir yapının duvarı, çatısı ve kapısı ayrı renkte olsa da aynı malzemeyi kullanıyor. Renk malzemede değil köşelerde duruyor (`vertexColors`), bu sayede farklı renkteki parçalar tek geometriye girebiliyor ve tek çağrıyla çiziliyor.
+
+Birleştirmeyi `mergeGeometries` yapıyor. Bu yardımcı bütün parçalarda aynı öznitelikleri ister: ya hepsi indeksli olacak ya hiçbiri, birinde `color` varsa ötekilerde de olacak. Uyuşmazlıkta hata fırlatmaz, konsola yazıp `null` döner. `BoxGeometry` indeksli, `IcosahedronGeometry` indekssiz olduğu için ikisini doğrudan vermek `null` ile biter. Parçaları önce aynı biçime getirmek yetiyor:
+
+```ts
+import {
+  BoxGeometry,
+  BufferAttribute,
+  Color,
+  IcosahedronGeometry,
+  Mesh,
+  MeshStandardMaterial,
+  type BufferGeometry,
+} from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+function painted(geometry: BufferGeometry, hex: number) {
+  const part = geometry.index ? geometry.toNonIndexed() : geometry;
+  part.deleteAttribute("uv");
+  const { r, g, b } = new Color(hex);
+  const count = part.getAttribute("position").count;
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) colors.set([r, g, b], i * 3);
+  part.setAttribute("color", new BufferAttribute(colors, 3));
+  return part;
+}
+
+const merged = mergeGeometries([
+  painted(new BoxGeometry(4, 3, 4), 0xc9b28f),
+  painted(new IcosahedronGeometry(2, 1).translate(0, 3.5, 0), 0x3f9c9c),
+]);
+if (!merged) throw new Error("Parçaların öznitelikleri uyuşmuyor");
+
+const building = new Mesh(
+  merged,
+  new MeshStandardMaterial({ vertexColors: true })
+);
+```
+
+Bedeli şu: birleşen parçaları artık tek tek oynatamazsınız. Kapısı açılan bir yapıda kapı ayrı kalmalı.
+
+## Birleştirme mi, InstancedMesh mi, BatchedMesh mi?
+
+Seçimi nesnelerin birbirine benzemesi ve hareket edip etmemesi belirliyor.
+
+| Durum | Araç |
+| --- | --- |
+| Farklı şekiller, aynı malzeme, hepsi duruyor | `mergeGeometries` |
+| Aynı şekil, çok sayıda kopya | `InstancedMesh` |
+| Farklı şekiller, aynı malzeme, ayrı ayrı hareket ediyor | `BatchedMesh` |
+
+İkonia'nın ağaçları ve çalıları örnekli çiziliyor. Bütün bitki türleri aynı birkaç birim parçadan (dal, yaprak kümesi, ot, kaya) kurulduğu için yeni bir tür eklemek yeni bir çizim çağrısı getirmiyor. Örnekli çizimin de bir sınırı var: Three.js bir `InstancedMesh`'i görüş alanına göre ya bütün olarak çizer ya da bütün olarak atlar. Dünyaya yayılmış bir ormanda bu, arkanızda kalan ağaçları da çizmek demek. İkonia bu yüzden kamera kıpırdadıkça örnek listesini kendisi eliyor ve yalnız görünen, menzildeki ağaçları bırakıyor.
+
+## Gölge sahneyi yeniden çizer
+
+Gölge haritası, sahnenin ışığın gözünden bir kez daha çizilmesidir. Uzağı ayrı kademeyle kapsayan bir güneşte bu birden çok geçiş eder ve çizim çağrısı sessizce katlanır. Ekranda gölgesi görünmeyecek kadar uzaktaki bir yapı bile bu geçişlere girebilir.
+
+İkonia'da gölgesi görünen alana düşemeyecek nesnenin `castShadow` değeri kapatılıyor. Karar nesnenin uzaklığına, boyuna ve güneşin açısına bakıyor; akşam gölgeler uzadığı için pay da büyüyor. Bütün sahneyi her karede gezmek de bir maliyet, bu yüzden kontrol sekiz karede bir ya da kamera sıçradığında çalışıyor.
+
+## İlk açılışta yalnız gerekeni indirmek
+
+Kare hızı kadar ilk açılış da performansın parçası. İkonia'nın ilk açılışında 447 KB iniyor; Hubit'in demosu yaklaşık 18 MB indiriyordu. Farkın bir kısmı modellerin kodla kurulmasından, bir kısmı da mekânların sonradan gelmesinden.
+
+Her mekân dinamik `import()` ile ayrı bir dosya. Araba yaklaşınca en yakındaki önce kuruluyor, aynı anda yalnız bir mekân yükleniyor; belli bir uzaklığın ötesinde kalan görünmez oluyor. İnmeyen bir dosya dünyayı durdurmuyor, artan aralıklarla yeniden deneniyor.
+
+Bir de gölgeleyici derlemesi var: malzeme ekrana ilk geldiğinde derlenirse görüntü takılır. `renderer.compileAsync(scene, camera)` bunu arka plana alıyor, sahne derleme bitince çizilmeye başlıyor.
+
+## Zayıf cihazda ne feda edilir?
+
+Her cihazda aynı ayarı zorlamak yerine kare süresi uzadıkça kalite sırayla düşüyor: önce ekran efektleri, sonra çözünürlük, en son gölge. Eşik, yarım saniyelik örneklerde ortalama 36 ms'nin art arda dört kez aşılması, yani yaklaşık iki saniye.
+
+```ts
+const SLOW_MS = 36;
+let slowSamples = 0;
+
+function onSample(averageMs: number, loading: boolean) {
+  slowSamples = averageMs > SLOW_MS && !loading ? slowSamples + 1 : 0;
+  if (slowSamples < 4) return;
+  slowSamples = 0;
+  lowerQuality();
+}
+```
+
+36 sayısı rastgele değil. Pil tasarrufu yüzünden 30 FPS'e sabitlenen bir ekranda kare zaten 33 ms sürer; eşik 33'ün altında olsaydı sağlıklı bir telefon yavaş sayılırdı. Bir mekân yüklenirken yaşanan kısa takılma da sayılmıyor, çünkü geçici.
+
+## Telefon için baştan ne değişiyor?
+
+Kalite merdiveni sorun çıkınca devreye giriyor. Telefonda bazı kararlar daha ilk kareden farklı:
+
+- **Çözünürlük sınırı.** Piksel oranı telefonda en çok 1,5, bilgisayarda en çok 2. Ekranın gerçek oranı 3 olsa bile o kadar piksel boyanmıyor.
+- **Gölge haritası.** Bilgisayarda 2048, telefonda 1024 piksel.
+- **Ekran efektleri.** Işık taşması ve ortam kapatması (ambient occlusion) yalnız masaüstünde var ve ayrı bir dosya olarak ilk kareden sonra iniyor. Telefon o dosyayı hiç indirmiyor.
+- **İnce yüzey ayrıntısı.** Taş derzi ve ahşap damarı gibi desenler telefonda çizilmiyor, renk ve pürüzlülük kalıyor.
+
+## Fizik motoru ve WebGPU gerekli mi?
+
+İkonia'da ikisi de yok. Zemin düz, engeller daire olduğu için sabit adımlı küçük bir sürüş modeli yetiyor ve açılışa bir fizik motoru eklenmiyor. Rampa, devrilme ya da itilen nesne gelirse bu karar yeniden açılacak.
+
+Çizici olarak `WebGLRenderer` kullanılıyor, çünkü daha çok cihazda çalışıyor. `WebGPURenderer`'a geçmek ancak ölçülmüş bir kazanç varsa anlamlı. Çizim çağrısı sorunu olan bir sahnede önce çağrıları azaltmak daha ucuz bir adım; onu yapmadan çiziciyi değiştirirseniz neyin işe yaradığını da göremezsiniz.
+
+## Bütçeyi teste yazmak
+
+Performans bir kez düzeltilip bırakılınca yavaş yavaş geri gidiyor. İkonia'da mekân başına üst sınır 12 bin üçgen ve bunu bir birim test tutuyor: test her mekânı kuruyor, üçgenleri sayıyor, sınır aşılırsa CI kırmızı oluyor. Telefon için hedef de yazılı: kare başına en çok 140 çizim çağrısı ve 450 bin üçgen.
+
+Ölçtüğüm ile ölçmediğimi ayırmam gerekiyor. 60 FPS değerini Apple M3 Max'te, Chromium ile gördüm. Gerçek bir telefonda kare hızını henüz ölçmedim, o yüzden telefon tarafı için elimde bir hedef var, sonuç yok.
+
+## Nereden başlamalı?
+
+1. `renderer.info` ile bir karenin toplam çizim çağrısını okuyun.
+2. Duran ve aynı malzemeyi kullanan parçaları birleştirin.
+3. Kopyaları `InstancedMesh`'e taşıyın, dağınık örnekleri kendiniz eleyin.
+4. Gölgeye giren nesneleri azaltın.
+5. Sonra çözünürlüğe ve efektlere bakın.
+
+Aynı yöntemlerin bir bölümü [Stack Cargo](/projeler/stack-cargo)'nun yük sahnesinde de çalışıyor: orada kutular, sayısı ne olursa olsun `InstancedMesh` ile çiziliyor. O tarafın asıl zor sorusunu, kutuların nereye konacağını [3B yük planlama yazısında](/yazilar/3b-yuk-planlama-kutu-yerlestirme) anlattım.
+
+Kaynaklar: Three.js belgelerinde [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [BufferGeometryUtils](https://threejs.org/docs/pages/module-BufferGeometryUtils.html), [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) ve [BatchedMesh](https://threejs.org/docs/pages/BatchedMesh.html).

@@ -1,0 +1,97 @@
+---
+title: "3D load planning: why is packing boxes hard?"
+slug: 3d-load-planning-box-packing
+translationKey: load-planning-box-packing
+date: 2026-12-26
+summary: "How many boxes fit in a truck? Why volume misleads, which constraints make it hard, and how Stack Cargo runs one set of rules everywhere."
+tags:
+  - threejs
+---
+
+## What is 3D load planning?
+
+3D load planning means working out where each box of a shipment goes in the vehicle, which way it faces and in what order it is loaded. In the literature it is called the container loading problem. It is hard because filling space is not enough: the plan must not crush a fragile box, overload an axle or trap the goods for the first stop at the back.
+
+The examples in this post come from [Stack Cargo](/projects/stack-cargo). The platform started at Divizyon under the name Cargo Pilot. A Rust engine computes the layout inside the vehicle, and a Three.js scene shows the result.
+
+## Why does volume mislead?
+
+"Volume of the truck divided by volume of a box" gives you an upper bound and no plan. Take a vehicle with a 600 × 240 × 240 cm cargo space and cube crates with 130 cm sides.
+
+- Cargo space: 34.56 m³
+- One crate: 2.197 m³
+- By volume: 15 crates
+- In reality, with crates parallel to the walls: 4 crates
+
+One crate fits across the width, one in the height and four along the length. Of the fifteen crates the volume promised, eleven stay at the dock. Real loads are rarely this extreme, but the same effect adds up in small amounts in every mixed order. That is why a fill rate on its own does not tell you a plan is good.
+
+## Which constraints count?
+
+Fitting is the first condition. A plan that can go on the road needs more:
+
+| Constraint | The question it asks |
+| --- | --- |
+| Support | Is there enough under the box, or is it hanging in the air? |
+| Stacking and fragility | How much weight and how many boxes can go on top? |
+| Rotation | Can this product be laid on its side? |
+| Vehicle weight | Is the total load within the limit? |
+| Axle load | Is too much of the weight at the front or the back? |
+| Unloading order | Can you reach the goods for the first stop without unloading the later ones? |
+
+The constraints also squeeze each other. A heavy pallet placed near the door for the unloading order can upset the axle balance, and the box pulled forward to fix the balance can land on top of something fragile. That is why "fill it first, fix it later" works poorly. The rule has to be asked while the box is being placed.
+
+The [review by Bortfeldt and Wäscher](https://doi.org/10.1016/j.ejor.2012.12.006) classifies the constraints used in container loading, and it is a good map if you are new to the subject.
+
+## Why not look for the best plan?
+
+Box packing problems are NP-hard: as the number of boxes grows, trying every possibility stops being practical. The user is also waiting for the plan. So the goal is a good plan that is found quickly and follows every rule, and a proven optimum is not on the table.
+
+Stack Cargo's engine keeps track of the empty regions, scores candidate placements at each step and runs a heuristic search that continues with the promising ones. When the search ends, the result is checked separately. The code that places boxes and the check that asks "does this plan follow the rules" are different steps, so a mistake in the search does not quietly reach the screen.
+
+## How many vehicles does a load need?
+
+You can't get the number of vehicles by dividing the total volume by the volume of one truck; the crate example above shows why. That division still tells you something useful: fewer than this is impossible. The same kind of limit works for weight.
+
+The savings screen in Stack Cargo uses both ends. First the load is spread over vehicles with a simple, ordinary loading method. Then the engine tries to fit the same load into fewer vehicles. It also computes a provable lower bound: if the plan it found matches that bound, there is no point in looking for fewer vehicles and the search can stop.
+
+The lower bound is optimistic on purpose. It ignores support, axles and unloading order, so it can come out below what is really needed, but never above it. If the plan is one vehicle over the bound, that means one of two things: a better plan exists and was not found, or the constraints do not allow one. A plan above the bound can still use the fewest vehicles possible, but that is only proven when the two numbers are equal.
+
+## Why should the same load always give the same plan?
+
+If the same input gives two different plans on two runs, the user cannot know which one to trust, and you cannot reproduce a bug. The property you want is determinism, and it does not come for free. It leaks in three places.
+
+**Floating point.** `0.1 + 0.2 == 0.3` is false with `f64`. You do not want the question "does this box fit exactly" to depend on a comparison like that. The engine keeps dimensions as decimals or integers.
+
+**Powers.** The Rust documentation says plainly that the result of [`powf`](https://doc.rust-lang.org/std/primitive.f64.html#method.powf) can vary by platform. When two candidates score almost the same, a difference in the last bit picks another box, and the rest of the plan changes with it. IEEE 754 fixes the result of the four basic operations and square root, so the score is built from those only. A generic example:
+
+```rust
+fn cube(x: f64) -> f64 {
+    // Instead of powf(3.0): the same bits on every platform.
+    (x * x) * x
+}
+```
+
+**Time.** If the search says "stop after 10 seconds", a faster machine tries more candidates and finds a different plan. If the search budget counts work steps and not the clock, every machine that gets through the budget finds the same plan. The server also has a time limit as a safety net. If a calculation hits it, the best plan found so far comes back, and the result can depend on the speed of the machine again.
+
+## Why does the engine run on the server and in the browser?
+
+The server computes the plan. After that the user can drag a box by hand, and wants an answer right then: can it go here? Asking the server on every move means delay. Writing the same rules a second time in TypeScript is worse, because the two versions drift apart sooner or later, and the server says no to something the screen allowed.
+
+In Stack Cargo the Rust engine compiles to two targets. The API uses it directly as a library, and the browser loads it as WebAssembly. The part in the browser does not search for plans; it checks a layout and measures it. The file is about 350 KB and is downloaded only when a planning screen opens.
+
+Two rules hold this together:
+
+- **If the check cannot load, the screen says so.** "No violations found" and "I could not check" are different answers, and the second one is never shown as a pass.
+- **The WASM file in the repository has to match the source.** CI rebuilds it from source and compares it byte by byte with the committed one. If the engine changes and the file does not, the merge stops.
+
+## Replacing the old engine
+
+The engine was first written in C# and later moved to Rust. In a move like that, "the tests pass" is not enough, because a plan is the result of thousands of small decisions. The outputs of the old engine were recorded, and the new one ran against those records with the same inputs. For the comparison, placements are sorted and reduced to a single SHA-256 digest: same digest, same plan.
+
+This is where determinism paid off again. If an engine gives a different output on every run, you cannot tell what broke when you move it to another language.
+
+## What does the result depend on?
+
+The calculation is only as right as the measurements it gets. A carton that bulges by 2 cm, a mistyped weight or a box nobody marked as "do not stack" will spoil the plan of the best engine. If you are about to start with load planning, fix your product dimensions and weights first, and look at software after that.
+
+Making the result turn smoothly on screen is a separate subject, covered in the [Three.js performance post](/blog/three-js-performance-draw-calls). If you want to try the product, the demo account at [stackcargo.dravcore.com](https://stackcargo.dravcore.com) does not ask you to sign up.

@@ -1,0 +1,62 @@
+---
+title: "Why does an IMAP n:* search return an old message?"
+slug: imap-uid-search-last-message
+translationKey: imap-uid-search-last-message
+category: web
+date: 2026-12-26
+summary: "Searching for everything after the last UID returns a result even with no new mail. It is a rule of IMAP, and one line of filtering fixes it."
+takeaways:
+  - "UID SEARCH UID 43:* returns 42 when the highest UID in the folder is 42."
+  - "Always filter the result by the last UID you know, or the same message looks new on every pass."
+  - "The filter only makes sense while UIDVALIDITY is unchanged; if it changed, scan the folder from the start."
+terms:
+  - term: UID
+    definition: "A message's growing number within a folder. It changes when the message moves to another folder."
+  - term: UIDVALIDITY
+    definition: "The value that tells you whether the UIDs of a folder still hold; if it changes, old UIDs cannot be used."
+  - term: Sequence set
+    definition: "The expression that selects messages in IMAP, such as 4,7:9 or 43:*. The star stands for the highest number in the folder."
+sources:
+  - title: "RFC 9051: IMAP4rev2"
+    url: https://www.rfc-editor.org/rfc/rfc9051.html
+  - title: "ImapFlow documentation"
+    url: https://imapflow.com/
+---
+
+In IMAP, `43:*` does not mean "43 and later". The star stands for the highest UID in the folder, and the direction of a range does not matter. If the last message has UID 42, the expression becomes `43:42`, the server reads it like `42:43`, and it returns the 42 you already have.
+
+## Where is the rule?
+
+[RFC 9051](https://www.rfc-editor.org/rfc/rfc9051.html) says it outright: a range like `559:*` includes the last message in the mailbox even if 559 is higher than any assigned UID. Unless the folder is empty, every range with a star matches at least one message. So the server is doing its job.
+
+In a client that looks for new mail, the effect is easy to miss. When new mail arrives, everything looks right. When none does, the last message comes back as "new" on every poll: the same message may be downloaded again, or the same notification sent twice.
+
+## One line of filtering
+
+With [ImapFlow](https://imapflow.com/):
+
+```ts
+const found =
+  (await client.search({ uid: `${lastUid + 1}:*` }, { uid: true })) || [];
+const fresh = found.filter((uid) => uid > lastUid);
+```
+
+The fix is the second line. The `|| []` is needed too, because `search` returns `false` instead of an array when it fails.
+
+## How to check yours
+
+Open an IMAP session on a test mailbox of your own, select `INBOX` and ask for a large UID that does not exist:
+
+```bash
+openssl s_client -quiet -crlf -connect mail.example.org:993
+```
+
+```text
+a1 LOGIN user password
+a2 EXAMINE INBOX
+a3 UID SEARCH UID 999999999:*
+```
+
+If the folder has mail, the `* SEARCH` line shows a single number: the UID of the last message. `EXAMINE` opens the folder read-only, so the test does not mark anything as read.
+
+The sync setup around this filter, with UIDVALIDITY and MODSEQ, is in the [webmail client post](/blog/webmail-client-imap-sync).

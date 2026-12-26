@@ -1,0 +1,97 @@
+---
+title: "3B yük planlama: kutu yerleştirmek neden zor?"
+slug: 3b-yuk-planlama-kutu-yerlestirme
+translationKey: load-planning-box-packing
+date: 2026-12-26
+summary: "Kamyona kaç kutu sığar? Hacim hesabı neden yanıltır, hangi kısıtlar işi zorlaştırır ve Stack Cargo aynı kuralları sunucuda ve tarayıcıda nasıl çalıştırır?"
+tags:
+  - threejs
+---
+
+## 3B yük planlama nedir?
+
+3B yük planlama, bir yükteki kutuların araç kasasında nereye, hangi yönde ve hangi sırayla konacağını hesaplamaktır. Literatürdeki adı konteyner yükleme problemi. Zorluğu, yalnız boşluk doldurmanın yetmemesinden gelir: plan kırılgan kutuyu ezmemeli, dingil sınırını aşmamalı ve ilk durakta inecek malı arkada hapsetmemelidir.
+
+Bu yazıdaki örnekler [Stack Cargo](/projeler/stack-cargo)'dan. Divizyon'da Cargo Pilot adıyla başlayan bu platformda araç içi yerleşimi bir Rust motoru hesaplıyor, sonucu Three.js sahnesi gösteriyor.
+
+## Hacim hesabı neden yanıltır?
+
+"Kasa kaç metreküp, kutu kaç metreküp, böl" hesabı üst sınırı verir, planı vermez. Kasası 600 × 240 × 240 cm olan bir araç düşünün, içine kenarı 130 cm olan küp sandıklar girecek.
+
+- Kasa hacmi: 34,56 m³
+- Sandık hacmi: 2,197 m³
+- Hacme göre: 15 sandık
+- Gerçekte, sandıklar kasaya paralel dururken: 4 sandık
+
+Genişliğe bir sandık sığıyor, yüksekliğe bir, uzunluğa dört. Hacmin söylediği on beş sandığın on biri kapıda kalıyor. Gerçek yük bu kadar uç değildir ama aynı etki her karışık siparişte küçük küçük birikir. Bu yüzden doluluk yüzdesi tek başına bir planın iyi olduğunu göstermez.
+
+## Hangi kısıtlar hesaba girer?
+
+Sığmak ilk şart. Yola çıkabilecek bir plan bundan fazlasını ister:
+
+| Kısıt | Sorduğu soru |
+| --- | --- |
+| Destek | Kutunun altı yeterince dolu mu, yoksa havada mı duruyor? |
+| İstif ve kırılganlık | Üstüne ne kadar ağırlık ve kaç kutu gelebilir? |
+| Dönüş | Bu ürün yan yatırılabilir mi? |
+| Araç ağırlığı | Toplam yük taşıma sınırının içinde mi? |
+| Dingil yükü | Ağırlık öne ya da arkaya fazla mı yığıldı? |
+| Boşaltma sırası | İlk durağın malına, sonraki durakların kutularını indirmeden ulaşılıyor mu? |
+
+Kısıtlar birbirini de sıkıştırır. Boşaltma sırası için kapıya alınan ağır bir palet dingil dengesini bozabilir, dengeyi düzeltmek için öne çekilen kutu da kırılgan bir ürünün üstüne denk gelebilir. Kuralları sona bırakıp "önce doldur, sonra düzelt" demek bu yüzden iyi çalışmaz; kural, kutu yerine konurken sorulmalı.
+
+Bortfeldt ve Wäscher'in [konteyner yüklemedeki kısıtları derleyen makalesi](https://doi.org/10.1016/j.ejor.2012.12.006) bu alandaki kısıtları sınıflandırıyor; konuya girecekler için iyi bir harita.
+
+## En iyi plan neden aranmaz?
+
+Kutu yerleştirme problemleri NP-zor sınıfındadır: kutu sayısı arttıkça bütün olasılıkları denemek pratikte mümkün olmaz. Kullanıcı da planı bekleyerek alıyor. Hedef bu nedenle kanıtlanmış en iyi plan yerine, kısa sürede bulunan ve bütün kurallara uyan iyi bir plan.
+
+Stack Cargo'nun motoru boş bölgeleri izliyor, her adımda aday yerleşimleri puanlıyor ve umut vereni sürdüren sezgisel bir arama yürütüyor. Arama bitince sonuç ayrıca denetleniyor. Yerleştiren kod ile "bu plan kurallara uyuyor mu" diye soran denetim ayrı adımlar, böylece aramadaki bir hata sessizce ekrana çıkmıyor.
+
+## Bir yük için kaç araç gerekir?
+
+Araç sayısı, toplam hacmi kasa hacmine bölerek bulunmaz; yukarıdaki sandık örneği bunun nedenini gösteriyor. Yine de o bölme işe yarar bir şey söyler: bundan daha az araçla olmaz. Ağırlık için de aynı sınır kurulabilir.
+
+Stack Cargo'nun tasarruf ekranı bu iki ucu birlikte kullanıyor. Önce yük, basit bir sıradan yüklemeyle araçlara dağıtılıyor. Sonra motor aynı yükü daha az araca sığdırmayı deniyor. Bir de kanıtlanabilir alt sınır hesaplanıyor: bulunan plan o sınıra eşitse daha az araç aramanın anlamı kalmıyor, arama durabiliyor.
+
+Alt sınır bilerek iyimser. Desteği, dingili ve boşaltma sırasını saymadığı için gerçekte gerekenden düşük çıkabilir, ama yüksek çıkamaz. Plan sınırın bir araç üstündeyse bu iki anlama gelir: ya daha iyi bir plan var ve bulunamadı ya da kısıtlar buna izin vermiyor. Bir plan sınırın üstündeyken de araç sayısı bakımından en iyisi olabilir, ama bu yalnız iki sayı eşitken kanıtlanmış olur.
+
+## Aynı yük neden hep aynı planı vermeli?
+
+Aynı girdiyle iki kez hesaplanan plan farklı çıkarsa kullanıcı hangisine güveneceğini bilemez, siz de bir hatayı yeniden üretemezsiniz. Buna determinizm deniyor ve kendiliğinden gelmiyor. Üç yerde kaçıyor.
+
+**Kayan nokta.** `0.1 + 0.2 == 0.3` ifadesi `f64` ile yanlış çıkar. "Kutu kasaya tam sığıyor mu" sorusunu böyle bir karşılaştırmaya bırakmak istemezsiniz. Ölçüler motorda ondalık ya da tamsayı olarak tutuluyor.
+
+**Üs alma.** Rust belgesi [`powf`](https://doc.rust-lang.org/std/primitive.f64.html#method.powf) sonucunun platforma göre değişebileceğini açıkça yazıyor. İki adayın puanı birbirine çok yakınsa son bitteki fark başka bir kutuyu seçtirir ve planın geri kalanı değişir. Dört işlem ve karekökte ise IEEE 754 sonucu sabitler, bu yüzden puan yalnız bunlarla kuruluyor. Genel bir örnek:
+
+```rust
+fn cube(x: f64) -> f64 {
+    // powf(3.0) yerine: her platformda aynı bit.
+    (x * x) * x
+}
+```
+
+**Süre.** Arama "10 saniye dolunca dur" derse hızlı makine daha çok aday dener ve başka bir plan bulur. Aramanın bütçesi saatle değil iş adımıyla sayılırsa, bütçe dolana kadar çalışan her makine aynı planı bulur. Sunucuda ayrıca emniyet için bir süre tavanı var. Hesap ona takılırsa o ana kadarki en iyi plan dönüyor ve sonuç yine makinenin hızına bağlı olabiliyor.
+
+## Motor neden hem sunucuda hem tarayıcıda?
+
+Planı sunucu hesaplıyor. Kullanıcı sonra bir kutuyu eliyle sürükleyebiliyor ve o an cevap bekliyor: buraya konur mu? Her harekette sunucuya sormak gecikme demek. Aynı kuralları TypeScript'te ikinci kez yazmak ise daha kötü, çünkü iki sürüm er geç ayrışır ve ekranın "olur" dediğine sunucu "olmaz" der.
+
+Stack Cargo'da Rust motoru iki hedefe derleniyor. API onu doğrudan kütüphane olarak kullanıyor, tarayıcı ise WebAssembly olarak yüklüyor. Tarayıcıdaki parça plan aramıyor; yerleşimi denetliyor ve ölçüyor. Dosya yaklaşık 350 KB ve yalnız planlama ekranı açılınca iniyor.
+
+Bu düzenin iki kuralı var:
+
+- **Denetim yüklenemezse ekran bunu söyler.** "İhlal bulunmadı" ile "denetleyemedim" farklı cevaplar; ikincisi yeşil gösterilmez.
+- **Depodaki WASM dosyası kaynakla aynı olmalı.** CI dosyayı kaynaktan yeniden üretip depodakiyle bayt bayt karşılaştırıyor. Motor değişip dosya yenilenmezse birleştirme duruyor.
+
+## Eski motoru yenisiyle değiştirmek
+
+Motor önce C# ile yazılmıştı, sonra Rust'a taşındı. Böyle bir taşımada "testler geçiyor" yetmez, çünkü plan binlerce küçük kararın sonucu. Eski motorun çıktıları kayıt altına alındı ve yeni motor aynı girdilerle bu kayıtlara karşı koştu. Karşılaştırma için yerleşimler sıralanıp tek bir özete (SHA-256) indiriliyor: özet aynıysa plan da aynı.
+
+Determinizm burada bir kez daha işe yaradı. Çıktısı her koşuda değişen bir motoru başka bir dile taşıdığınızda neyin bozulduğunu ayırt edemezsiniz.
+
+## Sonuç neye bağlı?
+
+Hesap, verilen ölçü kadar doğru. Kolisi 2 cm şişmiş bir ürün, yanlış girilmiş bir ağırlık ya da "istiflenmez" diye işaretlenmemiş bir kutu, en iyi motorun planını da bozar. Yük planlamaya başlayacaksanız önce ürün ölçülerini ve ağırlıklarını düzeltin, sonra yazılıma bakın.
+
+Sonucun ekranda akıcı dönmesi ayrı bir konu; onu [Three.js performansı yazısında](/yazilar/three-js-performansi-cizim-cagrisi) anlattım. Ürünü denemek isterseniz [stackcargo.dravcore.com](https://stackcargo.dravcore.com) üstündeki demo hesabı kayıt istemiyor.

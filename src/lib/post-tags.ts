@@ -22,6 +22,7 @@ export const POST_TAGS = [
   "nextjs",
   "coolify",
   "ccna",
+  "threejs",
 ] as const;
 
 export type PostTag = (typeof POST_TAGS)[number];

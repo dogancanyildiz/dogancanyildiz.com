@@ -105,6 +105,9 @@ export const CONTACT_EMAIL_PUBLIC = "me@dogancanyildiz.com";
  */
 export const WHATSAPP_NUMBER = "905318739400";
 
+/** The same number as a person reads it, printed on the contact page. */
+export const PHONE_DISPLAY = "+90 531 873 94 00";
+
 export function whatsappHref(prefilledText: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(prefilledText)}`;
 }
