@@ -92,7 +92,8 @@ JSX, `export`, `import` elle okunur.
 ## Kişisel veri yüzeyi
 
 HTML'de sabit duran tek kişisel iletişim verisi WhatsApp numarası
-(`src/lib/site.ts`, `WHATSAPP_NUMBER`), footer üzerinden her sayfada. Bilinçli
+(`src/lib/site.ts`, `WHATSAPP_NUMBER`), footer üzerinden her sayfada; iletişim
+sayfasında telefon olarak açık yazılı (5651 m.3). Bilinçli
 kabul: numara herkese açık iş numarası, CV'de ve diğer kanallarda yayında;
 env'e taşımak sızıntıyı azaltmaz. Person JSON-LD'ye girmiyor. Numara
 özelleşirse env'den okunur, boşken blok gizlenir.

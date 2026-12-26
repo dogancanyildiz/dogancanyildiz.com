@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -6,7 +6,12 @@ import { PageSection } from "@/components/layout/page-section";
 import { PageHeader } from "@/components/ui/page-header";
 import { WhatsAppIcon } from "@/components/ui/brand-icon";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
-import { CONTACT_EMAIL_PUBLIC, whatsappHref } from "@/lib/site";
+import {
+  CONTACT_EMAIL_PUBLIC,
+  PHONE_DISPLAY,
+  WHATSAPP_NUMBER,
+  whatsappHref,
+} from "@/lib/site";
 import { UMAMI_EVENT, outboundEvent, umamiEvent } from "@/lib/analytics-events";
 
 export function ContactPageContent({
@@ -32,13 +37,28 @@ export function ContactPageContent({
               />
               <div className="min-w-0">
                 <p className="meta-label">{t("emailLabel")}</p>
-                {/* The two direct ways to reach the owner: full 44px targets. */}
+                {/* The direct ways to reach the owner: full 44px targets. */}
                 <a
                   href={`mailto:${CONTACT_EMAIL_PUBLIC}`}
                   className="link-action tap-target break-all"
                   {...outboundEvent(`mailto:${CONTACT_EMAIL_PUBLIC}`)}
                 >
                   {CONTACT_EMAIL_PUBLIC}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Phone
+                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="meta-label">{t("phoneLabel")}</p>
+                <a
+                  href={`tel:+${WHATSAPP_NUMBER}`}
+                  className="link-action tap-target"
+                >
+                  {PHONE_DISPLAY}
                 </a>
               </div>
             </div>

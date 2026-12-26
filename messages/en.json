@@ -182,7 +182,8 @@
     "pentest": "Penetration testing",
     "nextjs": "Next.js",
     "coolify": "Coolify",
-    "ccna": "CCNA"
+    "ccna": "CCNA",
+    "threejs": "Three.js"
   },
   "setup": {
     "title": "Setup",
@@ -269,6 +270,7 @@
     "ctaBody": "A few lines are enough: the scope, and the date you need it by.",
     "ctaButton": "Leave a short note",
     "emailLabel": "Email",
+    "phoneLabel": "Phone",
     "whatsappLabel": "WhatsApp",
     "whatsappAction": "Write on WhatsApp",
     "whatsappPrefill": "Hello, I am writing from your site.",
@@ -352,14 +354,14 @@
         "data": "Your name, email address, chosen topic and message. If you write on WhatsApp, your phone number and profile name.",
         "purpose": "To assess your request, prepare a quote and reply to you.",
         "basis": "Directly related to entering into a contract (KVKK Art. 5/2-c).",
-        "retention": "As long as the conversation and any work that follows need it. An email I delete drops out of the backups in about a month."
+        "retention": "At most 2 years after the last message if it does not turn into work; if it does, as long as the work needs it. An email I delete drops out of the backups in about a month."
       },
       "message": {
         "name": "Other messages",
         "data": "The same contact details and the content of your message.",
         "purpose": "To answer your question or comment.",
         "basis": "Legitimate interest in replying to people who write to me (KVKK Art. 5/2-f).",
-        "retention": "As long as the conversation needs it. Backups follow the same period."
+        "retention": "At most 2 years after the last message. An email I delete drops out of the backups in about a month."
       },
       "formLog": {
         "name": "Form security log",

@@ -1,0 +1,152 @@
+---
+title: "Three.js performance: cut draw calls first"
+slug: three-js-performance-draw-calls
+translationKey: three-js-draw-calls
+date: 2026-12-26
+summary: "Why does a Three.js scene slow down, and where do you start? Draw calls, shadows, loading and quality steps from İkonia, a 3D Konya with 61 places."
+tags:
+  - threejs
+---
+
+## Why does a Three.js scene slow down?
+
+A Three.js scene usually runs into its draw call count before its triangle count. Every separate `Mesh` is a separate command to the graphics card, and the CPU has to prepare each one. Start by merging static parts that share a material into one geometry, draw repeated objects with `InstancedMesh`, and measure the result with `renderer.info`.
+
+The examples here come from [İkonia](/projects/ikonia), a 3D world in the browser that takes you around the city of Konya in a small car. It has 61 places and no model files in the repository; every shape is built in code. In a world like that, adding each wall, dome and window to the scene as its own object is easy, and drawing them is expensive.
+
+## Measure first: what does renderer.info tell you?
+
+`renderer.info.render.calls` gives you the draw calls and `renderer.info.render.triangles` the triangle count. There is one small trap: by default the counter resets on every `render()` call. A scene with screen effects calls `render()` several times per frame, so you only see the numbers of the last pass. To get the total for the whole frame, reset it yourself:
+
+```ts
+renderer.info.autoReset = false;
+
+renderer.setAnimationLoop(() => {
+  renderer.info.reset();
+  renderer.render(scene, camera);
+  const { calls, triangles } = renderer.info.render;
+  panel.textContent = `${calls} calls, ${triangles} triangles`;
+});
+```
+
+İkonia shows these numbers in a panel you open on demand: frame rate, frame time, draw calls and triangles. I had built the performance panel in [Hubit](https://github.com/divizyon/t0-hubit), the project the idea came from. In the demo it was always open and reported 0 triangles and 0 draw calls. A panel that counts wrong is worse than no panel, because you look at it and relax.
+
+## Merging parts into one geometry
+
+In İkonia the wall, roof and door of a building have different colours but use the same material. The colour lives on the vertices (`vertexColors`) and not on the material, so parts in different colours can go into one geometry and be drawn with a single call.
+
+`mergeGeometries` does the merging. It wants the same attributes on every part: either all of them are indexed or none are, and if one has `color` the others need it too. On a mismatch it does not throw. It logs to the console and returns `null`. `BoxGeometry` is indexed and `IcosahedronGeometry` is not, so passing the two in directly ends in `null`. Bringing the parts to the same shape first is enough:
+
+```ts
+import {
+  BoxGeometry,
+  BufferAttribute,
+  Color,
+  IcosahedronGeometry,
+  Mesh,
+  MeshStandardMaterial,
+  type BufferGeometry,
+} from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+function painted(geometry: BufferGeometry, hex: number) {
+  const part = geometry.index ? geometry.toNonIndexed() : geometry;
+  part.deleteAttribute("uv");
+  const { r, g, b } = new Color(hex);
+  const count = part.getAttribute("position").count;
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) colors.set([r, g, b], i * 3);
+  part.setAttribute("color", new BufferAttribute(colors, 3));
+  return part;
+}
+
+const merged = mergeGeometries([
+  painted(new BoxGeometry(4, 3, 4), 0xc9b28f),
+  painted(new IcosahedronGeometry(2, 1).translate(0, 3.5, 0), 0x3f9c9c),
+]);
+if (!merged) throw new Error("The parts have different attributes");
+
+const building = new Mesh(
+  merged,
+  new MeshStandardMaterial({ vertexColors: true })
+);
+```
+
+The price is that you can no longer move merged parts one by one. If a building has a door that opens, the door has to stay separate.
+
+## Merge, InstancedMesh or BatchedMesh?
+
+The choice depends on how alike the objects are and whether they move.
+
+| Situation | Tool |
+| --- | --- |
+| Different shapes, same material, all static | `mergeGeometries` |
+| Same shape, many copies | `InstancedMesh` |
+| Different shapes, same material, moving on their own | `BatchedMesh` |
+
+İkonia's trees and bushes are instanced. All plant species are built from the same few unit parts (branch, leaf cluster, grass, rock), so adding a species does not add a draw call. Instancing has a limit of its own: Three.js either draws a whole `InstancedMesh` or skips the whole thing when it checks the view. With a forest spread across the world, that means drawing the trees behind you too. So İkonia culls the instance list itself as the camera moves, and keeps only the trees that are visible and in range.
+
+## Shadows draw the scene again
+
+A shadow map is the scene drawn once more from the light's point of view. With a sun that covers the distance in separate cascades, that becomes several passes, and draw calls multiply quietly. Even a building too far away for its shadow to show on screen can end up in those passes.
+
+In İkonia, an object whose shadow cannot fall inside the visible area gets its `castShadow` turned off. The decision looks at the object's distance, its height and the angle of the sun; shadows get longer in the evening, so the margin grows as well. Walking the whole scene every frame costs something too, so the check runs every eighth frame, or when the camera jumps.
+
+## Download only what the first screen needs
+
+The first load is as much a part of performance as the frame rate. İkonia downloads 447 KB on first load, while the Hubit demo downloaded about 18 MB. Part of the difference comes from building the models in code, and part from places arriving later.
+
+Each place is its own file, loaded with a dynamic `import()`. As the car gets close, the nearest one is built first, and only one place loads at a time. Anything beyond a set distance becomes invisible. A file that fails to download does not stop the world; it is retried at growing intervals.
+
+Then there is shader compilation. If a material is compiled the first time it appears on screen, the picture freezes for a moment. `renderer.compileAsync(scene, camera)` moves that work to the background, and the scene starts drawing once it is done.
+
+## What do you give up on a weak device?
+
+Forcing the same settings on every device makes little sense, so quality drops in steps as frames get longer: first the screen effects, then the resolution, and shadows last. The threshold is an average above 36 ms in four half-second samples in a row, which is about two seconds.
+
+```ts
+const SLOW_MS = 36;
+let slowSamples = 0;
+
+function onSample(averageMs: number, loading: boolean) {
+  slowSamples = averageMs > SLOW_MS && !loading ? slowSamples + 1 : 0;
+  if (slowSamples < 4) return;
+  slowSamples = 0;
+  lowerQuality();
+}
+```
+
+There is a reason for 36. On a screen capped at 30 FPS to save battery, a frame already takes 33 ms, so a threshold below 33 would count a healthy phone as slow. The short hitch while a place loads is ignored as well, because it passes.
+
+## What is different on a phone from the start?
+
+The quality steps kick in when there is a problem. On a phone, some decisions are different from the very first frame:
+
+- **Resolution cap.** The pixel ratio is at most 1.5 on a phone and at most 2 on a computer. Even if the screen's real ratio is 3, that many pixels are not painted.
+- **Shadow map.** 2048 pixels on a computer, 1024 on a phone.
+- **Screen effects.** Bloom and ambient occlusion exist only on desktop, and they arrive as a separate file after the first frame. A phone never downloads that file.
+- **Fine surface detail.** Patterns such as stone joints and wood grain are not drawn on a phone; the colour and roughness stay.
+
+## Do you need a physics engine or WebGPU?
+
+İkonia uses neither. The ground is flat and the obstacles are circles, so a small fixed-step driving model is enough and no physics engine is added to the first load. If ramps, rollovers or objects you can push ever come in, that decision gets reopened.
+
+The renderer is `WebGLRenderer`, because it works on more devices. Moving to `WebGPURenderer` only makes sense with a measured gain. In a scene with a draw call problem, reducing the calls first is the cheaper step, and if you swap the renderer before doing that, you can't tell which change helped.
+
+## Put the budget in a test
+
+Performance that gets fixed once and then left alone slips back over time. In İkonia the ceiling is 12,000 triangles per place, and a unit test holds it there: the test builds every place, counts its triangles, and CI turns red when one goes over. The target for phones is written down too: at most 140 draw calls and 450,000 triangles per frame.
+
+I should separate what I measured from what I didn't. I saw 60 FPS on an Apple M3 Max with Chromium. I have not measured the frame rate on a real phone yet, so for phones I have a target and no result.
+
+## Where should you start?
+
+1. Read the total draw calls of one frame with `renderer.info`.
+2. Merge static parts that share a material.
+3. Move copies to `InstancedMesh`, and cull scattered instances yourself.
+4. Reduce the number of objects that enter the shadow pass.
+5. Look at resolution and effects after that.
+
+Some of the same methods are at work in the cargo scene of [Stack Cargo](/projects/stack-cargo), where boxes are drawn with `InstancedMesh` no matter how many there are. The hard question over there is where each box should go, and I wrote about it in the [3D load planning post](/blog/3d-load-planning-box-packing).
+
+Sources: the Three.js docs on [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [BufferGeometryUtils](https://threejs.org/docs/pages/module-BufferGeometryUtils.html), [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html) and [BatchedMesh](https://threejs.org/docs/pages/BatchedMesh.html).

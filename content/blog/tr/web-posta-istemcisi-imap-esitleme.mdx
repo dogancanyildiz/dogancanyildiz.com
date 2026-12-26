@@ -1,0 +1,111 @@
+---
+title: "Web posta istemcisi yazmak: IMAP eşitleme"
+slug: web-posta-istemcisi-imap-esitleme
+translationKey: webmail-imap-sync
+date: 2026-12-26
+summary: "Kendi web posta istemcinizi yazarken zor kısım eşitlemedir. Dravcore Mail'de UID, QRESYNC, IDLE ve önbellek kararlarını anlatıyorum."
+tags:
+  - network
+---
+
+## IMAP eşitleme nasıl kurulur?
+
+IMAP eşitleme, sunucudaki klasörlerin bir kopyasını yerelde güncel tutmaktır. Sağlam bir kurulum üç şeye dayanır: her maili UIDVALIDITY ve UID ile tanımak, her seferinde yalnız son görülen MODSEQ değerinden sonraki farkı istemek ve yeni maili beklemek için IDLE kullanmak. Asıl posta sunucuda kalır, istemci hızlı liste için başlıkları saklar.
+
+Dravcore Mail, açık kaynak bir posta sunucusunun üstünde çalışan web posta istemcisi. Sunucuyla IMAP üzerinden konuşuyor. Yani arayüzü değiştirmek için posta sunucusuna dokunmak gerekmiyor; standart IMAP konuşan bir uygulama yetiyor. Zor kısım ekranı çizmekten çok, ekrandakinin sunucudakiyle aynı kalması.
+
+## Neden her istekte IMAP'e sorulmuyor?
+
+Tarayıcının her tıklamasında IMAP'e gitmek ilk akla gelen yol ve küçük bir kutuda çalışır. Arama, konuşma görünümü, birden çok sekme ve bildirim işin içine girince yetmez. Dravcore Mail araya bir önbellek koyuyor:
+
+| Ne | Nerede |
+| --- | --- |
+| Mailin aslı | Posta sunucusu |
+| Başlıklar, bayraklar, kısa önizleme | Postgres |
+| Gövde | Saklanmıyor, mail açılınca IMAP'ten geliyor |
+
+Bu ayrım bir hatanın bedelini de küçültüyor. Önbellek bozulursa silinip baştan kurulabilir, çünkü tek doğru kaynak sunucu.
+
+## Bir maili ne tanımlar?
+
+İlk akla gelen `Message-ID` başlığı, ve yanlış cevap. O başlığı gönderen yazar; eksik ya da tekrar etmiş olabilir. Aynı mailin iki klasörde duran kopyası da aynı değeri taşır.
+
+IMAP'in kendi kimliği klasör, UIDVALIDITY ve UID üçlüsüdür. UID klasör içinde artan bir sayıdır. UIDVALIDITY ise o sayıların hâlâ geçerli olup olmadığını söyler: değişmişse elinizdeki bütün UID'ler anlamını yitirmiştir ve klasör yeniden taranır.
+
+Bunun bir sonucu var: mail başka klasöre taşınınca UID'si değişir. UID'yi uygulamanın kimliği yaparsanız her taşımada mail silinmiş ve yenisi gelmiş gibi görünür. Dravcore Mail bu yüzden mesaja kendi kimliğini veriyor, "şu klasörde şu UID" bilgisini ayrı bir konum tablosunda tutuyor. Taşımada konum değişiyor, mesajın kimliği kalıyor.
+
+## Yalnız farkı istemek: QRESYNC ve CONDSTORE
+
+On binlerce maillik bir klasörü her seferinde baştan okumak gereksiz. [RFC 7162](https://www.rfc-editor.org/rfc/rfc7162.html) her değişikliğe artan bir sayı (MODSEQ) veren iki uzantı tanımlar. Sunucunun desteğine göre üç yol var:
+
+| Yol | Bayrak değişikliği | Silinen mailler |
+| --- | --- | --- |
+| QRESYNC | Klasör açılırken gelir | Klasör açılırken gelir |
+| CONDSTORE | `CHANGEDSINCE` ile istenir | UID listesi karşılaştırılır |
+| İkisi de yoksa | Bütün bayraklar okunur | UID listesi karşılaştırılır |
+
+Node tarafında [ImapFlow](https://imapflow.com/) kullanılıyor. CONDSTORE yolu onunla kısa:
+
+```ts
+const box = await client.mailboxOpen("INBOX", { readOnly: true });
+
+if (String(box.uidValidity) !== saved.uidValidity) {
+  await resetFolder(); // eski UID'ler geçersiz
+} else {
+  const changes = client.fetch(
+    "1:*",
+    { uid: true, flags: true },
+    { uid: true, changedSince: BigInt(saved.modseq) }
+  );
+  for await (const message of changes) {
+    await saveFlags(message.uid, [...(message.flags ?? [])]);
+  }
+}
+```
+
+`readOnly` bilinçli: eşitleme bir maili okundu yapmamalı, klasörün durumunu değiştirmemeli. Yeni mailler için son bilinen UID'den sonrası aranıyor. Orada küçük bir tuzak var ve kendi notunu hak etti: [IMAP'te `n:*` araması neden eski maili getirir](/notlar/imap-uid-aramasi-son-mail).
+
+## Yarıda kalırsa ne olur?
+
+Bağlantı eşitlemenin ortasında kopacaktır. İki kural bunu sorun olmaktan çıkarıyor.
+
+Birincisi, klasörün kaydedilen MODSEQ değeri yalnız her şey bittiğinde ilerliyor. Yarıda kalan bir tur bir sonrakinde aynı noktadan başlıyor, bazı satırları iki kez yazıyor ve bunun zararı yok. Tersi, yani imleci önce ilerletmek, aradaki mailleri kalıcı olarak kaybettirir.
+
+İkincisi bir sayı kontrolü. Yereldeki mail sayısı ile yeni gelenlerin toplamı sunucunun bildirdiği sayıya eşit değilse bütün UID listesi karşılaştırılıyor. Ucuz bir toplama işlemi, sessizce eksik kalan bir klasörü yakalıyor.
+
+Büyük bir klasörün ilk eşitlemesi de yeniden eskiye gidiyor. Kullanıcı son maillerini hemen görüyor, eskiler arkadan geliyor.
+
+## Yeni mail anında nasıl görünür?
+
+IMAP'in [IDLE](https://www.rfc-editor.org/rfc/rfc2177) komutu bağlantıyı açık tutar ve sunucu değişikliği kendisi haber verir. Ancak IDLE tek bir klasörü dinler. Her klasöre ayrı bağlantı açmak sunucuya gereksiz yük olacağından düzen şöyle:
+
+- Hesap başına bir ana bağlantı, Gelen Kutusu'nda IDLE ile bekliyor.
+- Kullanıcı işlemleri için ikinci bir bağlantı gerektiğinde açılıyor, boşta kalınca kapanıyor.
+- Öbür klasörler kullanıcı ekrandayken bir iki dakikada, değilken 15 dakikada bir yoklanıyor.
+- Kopan bağlantı 1 saniyeden 5 dakikaya uzayan, rastgele kaydırılmış aralıklarla yeniden deneniyor.
+
+Rastgele kaydırma önemli: posta sunucusu yeniden başladığında bütün hesapların aynı saniyede geri dönmesini engelliyor. Giriş reddedilirse ise yeniden denenmiyor, çünkü yanlış parola beklemekle düzelmez.
+
+## Tarayıcı neyin değiştiğini nasıl öğrenir?
+
+Aynı "farkı iste" düşüncesi ikinci kez, bu sefer API ile tarayıcı arasında kullanılıyor. Hesaptaki her değişiklik bir sıra numarası alıyor. Sunucu açık bağlantıdan yalnız "değişiklik var" diyor, tarayıcı elindeki son numaradan sonrasını istiyor. Numara çok eskiyse API 410 dönüyor ve istemci baştan yüklüyor. Model, [JMAP](https://www.rfc-editor.org/rfc/rfc8620.html)'in `/changes` yaklaşımından geliyor.
+
+Kullanıcının kendi işlemleri de beklemiyor. Arşivlenen mail listeden hemen kalkıyor, işlem bir kuyruğa yazılıyor ve IMAP'e arkadan uygulanıyor. Kritik ayrıntı şu: kuyrukta bekleyen işlemi olan bir mail, o sırada gelen eşitlemenin dışında tutuluyor. Yoksa sunucunun henüz eski olan hâli, az önce arşivlenen maili listeye geri getirirdi. İşlem kalıcı olarak başarısız olursa değişiklik geri alınıyor ve kullanıcıya söyleniyor.
+
+## Gelen mail neden güvenilmez girdidir?
+
+IMAP sunucusu sizin olabilir ama maili yazan siz değilsiniz. Başlıklar eksik, bozuk ya da bilerek garip olabilir. Bir mailin tarihi okunamıyorsa Dravcore Mail onu düşürmüyor, alanı boş bırakıp mesajı yine kaydediyor. Sıralama da gönderenin yazdığı `Date` başlığına göre değil, sunucunun maili aldığı ana (INTERNALDATE) göre yapılıyor. Yoksa saati yanlış bir gönderenin maili listenin en üstüne yapışır ya da en alta gömülürdü.
+
+Veritabanının da kendi kuralları var. Postgres metin alanında NUL karakterini kabul etmez, konu satırında böyle bir karakter olan tek bir mail bütün grubun yazılmasını durdurabilir. Bu yüzden metin kaydedilmeden önce temizleniyor. Genel kural şu: bir klasördeki tek bozuk mail, geri kalan maillerin görünmesini engellememeli.
+
+## Yeni sürüm çıkarken iki kopya çakışmasın
+
+Yeni sürüm yayınlanırken eski ve yeni konteyner kısa süre birlikte çalışır. İkisi de aynı hesabı eşitlemeye kalkarsa bağlantı sayısı ikiye katlanır, aynı satırlara iki taraf birden yazar. Dravcore Mail'de her hesabın tek sahibi var ve bunu Postgres'in advisory lock'u sağlıyor: kilidi alamayan süreç o hesabı atlıyor, sonraki taramada yeniden deniyor.
+
+Eski süreç kapanma sinyalini alınca IMAP oturumlarını düzgünce kapatıp kilitleri bırakıyor. Yenisi hesapları aralıklı devralıyor, böylece posta sunucusu her yayında toplu bir giriş dalgası görmüyor.
+
+## Kendi istemcinizi yazmaya değer mi?
+
+Yalnız web posta gerekiyorsa hayır: Roundcube gibi hazır bir arayüz işi görür. Kendi istemcinizi yazmak, arayüzün ve akışın size ait olması gerekiyorsa anlamlı. O durumda zamanı ekrandan önce eşitlemeye ayırın; yukarıdaki kararlar sonradan eklenmesi en zor olanlar.
+
+Bu uygulama da [Coolify ile kurduğum yayın düzeninin](/yazilar/coolify-ile-kendi-sunucumda) üstünde çalışıyor. Benzer bir iş için bana [hizmetler](/hizmetler) sayfasından ulaşabilirsiniz.

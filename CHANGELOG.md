@@ -10,6 +10,22 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-26
+
+### Features
+
+- `77c513f` yeni logo, hakkımda ve hizmetler yenilemesi, KVKK aydınlatma metni (#238)
+
+### Other
+
+- `087c2ef` yayın dalı production olarak düzeltildi (#236)
+- `1bb4756` CI yeşilse sürüm sormadan çıkarılır (#234)
+- `bbc4035` publish only after main passes CI (#233)
+- `194ed6f` ajan kuralları AGENTS.md'ye taşındı (#232)
+- `a0b0ba9` **release**: sync version v0.23.0 (#231)
+
+**Tam değişiklik listesi**: [v0.23.0...v0.24.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...v0.24.0)
+
 ## [0.23.0] - 2026-12-25
 
 ### Features
@@ -519,7 +535,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...HEAD
+[0.24.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.20.0...v0.21.0
