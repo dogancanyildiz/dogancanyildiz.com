@@ -3,6 +3,7 @@ title: Cloudflare ve Traefik arkasında gerçek istemci IP'sini doğru okumak
 slug: cloudflare-traefik-arkasinda-gercek-istemci-ip
 translationKey: reading-the-real-client-ip
 date: 2026-09-03
+updated: 2026-12-26
 summary: Hız sınırlayıcı ziyaretçiyi hangi adresle tanımalı? Cloudflare ve Traefik arkasında gerçek istemci IP'sini taklit edilemeden okumanın kararı.
 tags:
   - guvenlik
@@ -11,6 +12,8 @@ tags:
 ---
 
 ## Sorun: hız sınırlayıcı ziyaretçiyi hangi adresle tanısın
+
+Kısa yanıt: origin yalnız Cloudflare'den bağlantı kabul ediyorsa `CF-Connecting-IP`, etmiyorsa `X-Forwarded-For`'un son girdisi; o daha kaba ama taklit edilemez. İlk girdi hiçbir zaman, çünkü onu istemci kendisi yazabilir.
 
 İletişim formundaki hız sınırlayıcının tek bir kararı var: bu isteği hangi anahtara sayacağım. O anahtar yanlış başlıktan okunursa koruma sessizce işe yaramaz hale geliyor. Uygulama Cloudflare'in, onun da arkasında Traefik'in arkasında duruyor, yani istek koda ulaşana kadar en az iki vekil sunucudan geçiyor. Her vekil kendi başlığını ekliyor, ve bu başlıkların hangisi gerçekten ziyaretçiyi taşıyor, hangisi istemcinin kendi doldurabildiği düz bir metin, karar burada başlıyor. Aynı soruyu ilk kez [CCNA sonrası yayın kararlarında](/yazilar/ccna-dan-web-guvenligine) sormuştum: istek buraya nasıl ulaştı ve kim ulaşmasına izin verdi.
 

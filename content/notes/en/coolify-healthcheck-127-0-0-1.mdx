@@ -4,6 +4,7 @@ slug: coolify-healthcheck-127-0-0-1
 translationKey: coolify-healthcheck-127-0-0-1
 category: devops
 date: 2026-12-08
+updated: 2026-12-26
 summary: The app said "Ready" while Coolify marked the container unhealthy and cancelled the rollout. The cause was Alpine resolving localhost to IPv6 first.
 takeaways:
   - "With the health check enabled in the Coolify UI, the HEALTHCHECK in the Dockerfile is overridden, not the other way round."
@@ -21,7 +22,7 @@ sources:
     url: https://github.com/coollabsio/coolify/issues/7500
 ---
 
-The first time I deployed the site with Coolify, the log showed the application saying "Ready". Coolify, meanwhile, marked the container "unhealthy" after three attempts and cancelled the rollout. The app was up; the check could not reach it.
+The first time I deployed the site with Coolify, the log showed the application saying "Ready". Coolify, meanwhile, marked the container "unhealthy" after three attempts and cancelled the rollout. The app was up; the check could not reach it. The fix was to set the Host field of Coolify's health check to `127.0.0.1` instead of `localhost`.
 
 ## Two separate health checks
 

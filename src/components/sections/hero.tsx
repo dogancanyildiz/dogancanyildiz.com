@@ -19,20 +19,18 @@ import { TerminalCard } from "@/components/sections/terminal-card";
 export async function Hero() {
   const t = await getTranslations();
 
-  // Both metrics resolve on the About page: the years come from the work
-  // history and the five applications are the BerrSoft delivery bullet. The
-  // projects list holds a different five (the case studies), so pointing this
-  // number there sent the reader to items that were never the ones counted.
+  // Both metrics resolve in the work history on the About page: the years are
+  // its span and 10+ counts deliveries across every role. The projects list
+  // holds only the case studies, fewer than ten, so it cannot back the number.
+  const workHistory = { pathname: "/about", hash: "about-experience" } as const;
   const metrics = [
     {
       label: t("hero.metricYearsLabel"),
       value: t("hero.metricYearsValue"),
-      href: "/about" as const,
     },
     {
       label: t("hero.metricProjectsLabel"),
       value: t("hero.metricProjectsValue"),
-      href: "/about" as const,
     },
   ];
 
@@ -74,7 +72,7 @@ export async function Hero() {
                       {/* The visible link text is the metric value on its own, so
                           the accessible name restates the label it sits under. */}
                       <Link
-                        href={metric.href}
+                        href={workHistory}
                         prefetch={false}
                         aria-label={`${metric.label}: ${metric.value}`}
                         className="link-value decoration-1 leading-8 sm:leading-9"

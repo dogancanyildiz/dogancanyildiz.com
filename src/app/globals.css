@@ -624,7 +624,7 @@
 
   /* The green block in the brand mark is a terminal cursor, so in the header
      it blinks like one: roughly 530ms lit, 530ms dark, no fade. One flash per
-     second on a 16px block is far under the WCAG 2.3.1 three-per-second
+     second on a 12x24px block is far under the WCAG 2.3.1 three-per-second
      threshold, and the reduced-motion block above keeps it steady. */
   .brand-cursor {
     animation: brand-cursor 1.06s step-end infinite;

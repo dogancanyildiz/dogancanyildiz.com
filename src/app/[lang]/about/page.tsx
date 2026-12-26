@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Download } from "lucide-react";
@@ -29,6 +30,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { UMAMI_EVENT, outboundEvent, umamiEvent } from "@/lib/analytics-events";
+import { getProjects } from "@/lib/content";
 import { availableCvLocales } from "@/lib/cv";
 import { profileImagePath } from "@/lib/profile-image";
 import { CV_PATHS } from "@/lib/site";
@@ -75,6 +77,21 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const schools = education[locale];
   const cvLocales = availableCvLocales(locale);
   const profileImageSrc = profileImagePath();
+  const projectLink = (translationKey: string, label?: ReactNode) => {
+    const project = getProjects(locale).find(
+      (item) => item.translationKey === translationKey
+    );
+    if (!project) return label;
+    return (
+      <Link
+        key={translationKey}
+        href={{ pathname: "/projects/[slug]", params: { slug: project.slug } }}
+        className={label ? "link-text" : "tag-pill tag-link"}
+      >
+        {label ?? project.title}
+      </Link>
+    );
+  };
 
   return (
     <PageSection>
@@ -167,6 +184,13 @@ export default async function AboutPage({ params }: AboutPageProps) {
       </div>
 
       <div className="max-w-3xl space-y-4">
+        <p className="section-copy">
+          {t.rich("products", {
+            stackcargo: (chunks) => projectLink("stack-cargo", chunks),
+            ikonia: (chunks) => projectLink("ikonia", chunks),
+            kenet: (chunks) => projectLink("kenet", chunks),
+          })}
+        </p>
         <p className="section-copy">{t("body1")}</p>
         <p className="section-copy">
           {t.rich("body2", {
@@ -253,6 +277,14 @@ export default async function AboutPage({ params }: AboutPageProps) {
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
+                  {entry.projects ? (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <span className="meta-label">
+                        {t("experienceProjects")}
+                      </span>
+                      {entry.projects.map((key) => projectLink(key))}
+                    </div>
+                  ) : null}
                   <ul className="flex flex-wrap gap-2 pt-1">
                     {entry.stack.map((item) => (
                       <li key={item}>
@@ -337,17 +369,19 @@ export default async function AboutPage({ params }: AboutPageProps) {
       >
         <h2 className="section-heading">{t("educationTitle")}</h2>
         {schools.length > 0 ? (
-          <ul className="divide-y divide-border">
+          <ol className="ml-1 space-y-4 border-l border-border pl-5 sm:pl-8">
             {schools.map((entry) => (
               <li
-                key={`${entry.school}-${entry.period}`}
-                className="flex items-start gap-4 py-4 first:pt-0"
+                key={`${entry.school}-${entry.program}`}
+                className="surface-panel relative flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
               >
-                {/* The slot keeps its width whether or not the school has a
-                    mark, so the programme names stay aligned down the list.
-                    24 wide rather than square: two of the four marks are
-                    wordmarks, and 40px of height on those is 170px of width. */}
-                <div className="flex h-10 w-24 shrink-0 items-center justify-center">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 -left-5 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-muted-foreground sm:-left-8"
+                />
+                {/* White in both themes: the marks are drawn for paper, and
+                    the Anadolu wordmark is dark red on the dark ground. */}
+                <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg border border-border/60 bg-white p-2">
                   {entry.logo ? (
                     <Image
                       src={entry.logo.src}
@@ -356,20 +390,25 @@ export default async function AboutPage({ params }: AboutPageProps) {
                       alt=""
                       width={entry.logo.width}
                       height={entry.logo.height}
-                      sizes="40px"
-                      className="h-10 w-auto max-w-full object-contain"
+                      sizes="96px"
+                      className="h-12 w-auto max-w-full object-contain"
                     />
                   ) : null}
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
-                  <p className="text-sm leading-relaxed">{entry.program}</p>
-                  <p className="meta-label">
-                    {entry.school} · {entry.period}
+                  <h3 className="text-base font-semibold leading-snug tracking-tight">
+                    {entry.program}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {entry.school}
                   </p>
                 </div>
+                <span className="tag-pill shrink-0 self-start sm:self-center">
+                  {entry.period}
+                </span>
               </li>
             ))}
-          </ul>
+          </ol>
         ) : (
           <p className="section-copy">{t("emptyList")}</p>
         )}

@@ -335,10 +335,10 @@ export function buildServices(
 
 /**
  * FAQPage for a page that prints a question/answer list. Each entry mirrors a
- * visible `dt`/`dd` pair one to one, so the structured questions and the
- * printed ones are the same text. Google no longer shows FAQ rich results for
- * non-authoritative sites, so this earns no stars; it stays for answer engines
- * and assistants that read the graph directly.
+ * visible question and answer one to one, so the structured questions and the
+ * printed ones are the same text. Google stopped showing FAQ rich results for
+ * every site on 2026-05-07, so this earns no search feature; it stays for
+ * other consumers that read the graph directly.
  */
 export function buildFaqPage(
   items: { question: string; answer: string }[]

@@ -1,6 +1,6 @@
 # SEO, Metadata ve Yapılandırılmış Veri
 
-Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
+Durum: Uygulandı · Güncelleme: 2026-12-26 · Kapsam: dogancanyildiz.com
 
 ## Kararlar
 
@@ -28,6 +28,11 @@ Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
    kartı görünen başlıkta kalır; `og:title` sekme başlığını izler.
 10. **Hakkımda `ProfilePage`'dir**, tam `Person` düğümü `mainEntity` içinde
     durur. `SoftwareApplication` eklenmez: Google puan ya da yorum istiyor.
+11. **Hizmetler `Service` ve `FAQPage` taşır** (2026-12-26): sağlayıcı
+    `#person`, teklifler sayfadaki üç hizmet, SSS metni görünenle birebir
+    aynı. Google FAQ zengin sonucunu 7 Mayıs 2026'dan beri hiçbir site için
+    göstermiyor; şema öbür okuyucular için durur. `ProfessionalService`
+    kullanılmaz: fiziksel işletme türüdür, burada adres yok.
 
 ## Uygulama
 
@@ -111,4 +116,6 @@ RSS locale başına (`/feed.xml` TR, `/en/feed.xml` EN), yalnızca yazılar:
 
 - https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 - https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- https://developers.google.com/search/updates (FAQ zengin sonucunun kaldırılması, Mayıs ve Haziran 2026)
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - https://developers.google.com/search/docs/specialty/international/localized-versions

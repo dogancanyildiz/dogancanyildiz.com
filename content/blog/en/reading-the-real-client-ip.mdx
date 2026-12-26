@@ -3,6 +3,7 @@ title: Reading the real client IP behind Cloudflare and Traefik
 slug: reading-the-real-client-ip
 translationKey: reading-the-real-client-ip
 date: 2026-09-03
+updated: 2026-12-26
 summary: The contact form's rate limiter must key on the visitor, not a header the client can forge, so it reads the real client IP behind Cloudflare and Traefik.
 tags:
   - security
@@ -11,6 +12,8 @@ tags:
 ---
 
 ## The problem: which address does the rate limiter recognise a visitor by
+
+The short answer: `CF-Connecting-IP` if the origin accepts connections from Cloudflare alone, otherwise the last entry of `X-Forwarded-For`, which is coarser but cannot be forged. Never the first entry, because the client can write that one itself.
 
 The rate limiter on the contact form makes one decision: which key do I count this request against. If that key is read from the wrong header, the protection silently stops working. The application sits behind Cloudflare, and behind Traefik behind that, so a request passes through at least two proxies before it reaches the code. Each proxy adds its own header, and which of those headers actually carries the visitor, versus which is plain text the client can populate, is where the decision starts. I first asked the same question in [deployment decisions after CCNA](/blog/from-ccna-to-web-security): how did this request get here, and who was allowed to reach it?
 

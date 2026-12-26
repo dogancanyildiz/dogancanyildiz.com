@@ -123,9 +123,10 @@ katmanlarına ve derleme loglarına sızdırır.
   İkisi de depo Security sekmesine raporlar.
 - **Ölçüm ve gizlilik (karar değişikliği, 2026-09-03).** Site çerez
   kullanmıyor. Ziyaret sayımı sahibin kendi sunucusundaki Umami ile yapılıyor:
-  çerez yok, IP saklanmıyor, tekil ziyaretçi günlük değişen bir tuzdan
-  türetilen ve ertesi gün geçersiz olan bir hash ile sayılıyor. Ortada çerez ve
-  kişisel veri olmadığı için tracker izin beklemiyor; izin bandı, `/privacy`
+  çerez yok, IP anlık işleniyor ama saklanmıyor, tekil ziyaretçi IP, tarayıcı
+  bilgisi ve her ay değişen bir tuzdan türetilen bir hash ile sayılıyor. Hukuki
+  sebep meşru menfaat (KVKK m.5/2-f, [09-guvenlik.md](./09-guvenlik.md)), bu
+  yüzden tracker izin beklemiyor; izin bandı, `/privacy`
   üzerindeki açma/kapama kontrolü ve `dcy-consent` localStorage anahtarı
   kaldırıldı (`src/components/consent/` silindi). Tracker'ı artık
   `src/components/umami-script.tsx` içindeki `UmamiTracker` basıyor.

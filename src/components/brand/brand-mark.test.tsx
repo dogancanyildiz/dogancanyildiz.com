@@ -24,7 +24,7 @@ describe("BrandMark", () => {
       "fill",
       "currentColor"
     );
-    const block = container.querySelector("rect");
+    const block = container.querySelector("path:last-child");
     expect(block?.getAttribute("class")).toBe("fill-primary");
     // No literal from either exported file may survive: they are what the
     // token replaces.
@@ -35,22 +35,22 @@ describe("BrandMark", () => {
 
   it("blinks the cursor only when asked, through a class and not inline style", () => {
     const steady = render(<BrandMark />);
-    expect(steady.container.querySelector("rect")?.getAttribute("class")).toBe(
-      "fill-primary"
-    );
+    expect(
+      steady.container.querySelector("path:last-child")?.getAttribute("class")
+    ).toBe("fill-primary");
     steady.unmount();
     const blinking = render(<BrandMark cursor="blink" />);
-    const rect = blinking.container.querySelector("rect");
-    expect(rect?.getAttribute("class")).toBe("fill-primary brand-cursor");
-    expect(rect?.getAttribute("style")).toBeNull();
+    const block = blinking.container.querySelector("path:last-child");
+    expect(block?.getAttribute("class")).toBe("fill-primary brand-cursor");
+    expect(block?.getAttribute("style")).toBeNull();
   });
 
   it("derives the width from the viewBox so the mark never distorts", () => {
     const { container } = render(<BrandMark height={40} />);
     const svg = container.querySelector("svg");
     expect(svg).toHaveAttribute("height", "40");
-    // 218.8 / 74.2 * 40, rounded to two decimals.
-    expect(svg).toHaveAttribute("width", "117.95");
-    expect(svg).toHaveAttribute("viewBox", "7.4 -72.6 218.8 74.2");
+    // 296 / 100 * 40.
+    expect(svg).toHaveAttribute("width", "118.4");
+    expect(svg).toHaveAttribute("viewBox", "217 70 296 100");
   });
 });

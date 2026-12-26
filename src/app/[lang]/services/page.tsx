@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import {
   AppWindow,
+  ArrowDown,
   ArrowUpRight,
   Building2,
   Check,
@@ -13,12 +14,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/content";
 import { PageHeader } from "@/components/ui/page-header";
+import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { SkillTag } from "@/components/ui/skill-tag";
 import { PageSection } from "@/components/layout/page-section";
 import { ServicesSubnav } from "@/components/sections/services-subnav";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
+import { outboundEvent } from "@/lib/analytics-events";
 import { buildFaqPage, buildServices } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/seo/alternates";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -61,8 +64,9 @@ function projectSlugs(locale: Locale) {
   return {
     koklu: "koklu-hukuk",
     ikonia: "ikonia",
+    kenet: "kenet",
     wikonya: "wikonya",
-    cargoPilot: "stack-cargo",
+    stackCargo: "stack-cargo",
     ticket:
       locale === "tr" ? "bilet-satin-alma-sistemi" : "ticket-purchasing-system",
   };
@@ -80,8 +84,6 @@ function postSlugs(locale: Locale) {
         : "from-ccna-to-web-security",
   };
 }
-
-const sectionClass = "space-y-6 border-t border-border pt-10 scroll-mt-32";
 
 // Rich-text chunk renderers for the inline case and post links. Lower-cased
 // and returning through a Link so the t.rich tag callbacks stay call
@@ -117,16 +119,37 @@ interface Service {
   summary: string;
   gets: string[];
   audience: string;
-  proof?: ReactNode;
-  body: ReactNode[];
+  proofs: Proof[];
+  body: string[];
   limit: string;
   tags: string[];
-  evidence?: { href: ServiceEvidenceHref; label: string };
 }
 
-type ServiceEvidenceHref =
+/** One real job behind an offer. No href while the job has no page here. */
+interface Proof {
+  name: string;
+  note: string;
+  href?: ContentHref;
+}
+
+type ContentHref =
   | { pathname: "/projects/[slug]"; params: { slug: string } }
   | { pathname: "/blog/[slug]"; params: { slug: string } };
+
+function projectHref(slug: string): ContentHref {
+  return { pathname: "/projects/[slug]", params: { slug } };
+}
+
+function postHref(slug: string): ContentHref {
+  return { pathname: "/blog/[slug]", params: { slug } };
+}
+
+interface Faq {
+  q: string;
+  a: string;
+  /** Printed under the answer, outside the text the JSON-LD repeats. */
+  more?: ReactNode;
+}
 
 export default async function ServicesPage({ params }: ServicesPageProps) {
   const locale = await resolveLocale(params);
@@ -148,23 +171,21 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
       summary: t("s1Summary"),
       gets: [t("s1Get1"), t("s1Get2"), t("s1Get3"), t("s1Get4")],
       audience: t("s1For"),
-      proof: t.rich("s1Kanit", {
-        koklu: (chunks) => renderProjectLink(project.koklu, chunks),
-      }),
-      body: [
-        t("s1p1"),
-        t("s1p2"),
-        t("s1p3"),
-        t.rich("s1p5", {
-          ikonia: (chunks) => renderProjectLink(project.ikonia, chunks),
-        }),
+      proofs: [
+        {
+          name: "Köklü Hukuk ve Danışmanlık",
+          note: t("s1ProofKoklu"),
+          href: projectHref(project.koklu),
+        },
+        {
+          name: "İkonia",
+          note: t("s1ProofIkonia"),
+          href: projectHref(project.ikonia),
+        },
       ],
+      body: [t("s1p2"), t("s1p3")],
       limit: t("s1Limit"),
-      tags: ["Next.js"],
-      evidence: {
-        href: { pathname: "/projects/[slug]", params: { slug: project.koklu } },
-        label: t("s1LinkLabel"),
-      },
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
     },
     {
       id: "services-app",
@@ -175,17 +196,34 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
       summary: t("s2Summary"),
       gets: [t("s2Get1"), t("s2Get2"), t("s2Get3"), t("s2Get4")],
       audience: t("s2For"),
-      proof: t.rich("s2Kanit", {
-        wikonya: (chunks) => renderProjectLink(project.wikonya, chunks),
-      }),
+      proofs: [
+        {
+          name: "Stack Cargo",
+          note: t("s2ProofCargo"),
+          href: projectHref(project.stackCargo),
+        },
+        { name: "Dravcore Mail", note: t("s2ProofMail") },
+        {
+          name: "Kenet",
+          note: t("s2ProofKenet"),
+          href: projectHref(project.kenet),
+        },
+        {
+          name: "Wikonya",
+          note: t("s2ProofWikonya"),
+          href: projectHref(project.wikonya),
+        },
+      ],
       body: [t("s2p1"), t("s2p2"), t("s2p3")],
       limit: t("s2Limit"),
       tags: [
         "Next.js",
         "React",
+        "TypeScript",
         "Node.js",
         "Express",
         "PHP",
+        "PostgreSQL",
         "MySQL",
         "MongoDB",
         "SQLite",
@@ -200,16 +238,21 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
       summary: t("s3Summary"),
       gets: [t("s3Get1"), t("s3Get2"), t("s3Get3"), t("s3Get4"), t("s3Get5")],
       audience: t("s3For"),
-      proof: t.rich("s3Kanit", {
-        cargopilot: (chunks) => renderProjectLink(project.cargoPilot, chunks),
-      }),
+      proofs: [
+        {
+          name: "Stack Cargo",
+          note: t("s3ProofCargo"),
+          href: projectHref(project.stackCargo),
+        },
+        {
+          name: t("s3ProofSiteName"),
+          note: t("s3ProofSite"),
+          href: postHref(post.coolify),
+        },
+      ],
       body: [t("s3p1")],
       limit: t("s3Limit"),
       tags: ["Docker", "GitHub Actions", "Coolify", "Traefik"],
-      evidence: {
-        href: { pathname: "/blog/[slug]", params: { slug: post.coolify } },
-        label: t("s3LinkLabel"),
-      },
     },
   ];
 
@@ -222,16 +265,88 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
     { title: t("step6Title"), body: t("step6Body") },
   ];
 
-  const faqs = [
-    { q: t("faq1Q"), a: t("faq1A") },
-    { q: t("faq2Q"), a: t("faq2A") },
-    { q: t("faq3Q"), a: t("faq3A") },
-    { q: t("faq4Q"), a: t("faq4A") },
-    { q: t("faq5Q"), a: t("faq5A") },
-    { q: t("faq6Q"), a: t("faq6A") },
-  ];
-
   const tNav = await getTranslations({ locale, namespace: "nav" });
+  const tA11y = await getTranslations({ locale, namespace: "a11y" });
+
+  const sourceLink = (href: string, label: string) => (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="link-action tap-target"
+      {...outboundEvent(href)}
+    >
+      {label}
+      <ArrowUpRight className="size-4" aria-hidden="true" />
+      <NewTabHint text={tA11y("opensInNewTab")} />
+    </a>
+  );
+
+  const faqGroups: { id: string; title: string; items: Faq[] }[] = [
+    {
+      id: "faq-price",
+      title: t("faqGroupPrice"),
+      items: [
+        { q: t("faq1Q"), a: t("faq1A") },
+        { q: t("faq2Q"), a: t("faq2A") },
+        { q: t("faq6Q"), a: t("faq6A") },
+      ],
+    },
+    {
+      id: "faq-build",
+      title: t("faqGroupBuild"),
+      items: [
+        { q: t("faq7Q"), a: t("faq7A") },
+        { q: t("faq4Q"), a: t("faq4A") },
+        {
+          q: t("faq8Q"),
+          a: t("faq8A"),
+          more: sourceLink(
+            `https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=${locale}`,
+            t("faq8More")
+          ),
+        },
+        { q: t("faq9Q"), a: t("faq9A") },
+        {
+          q: t("faq10Q"),
+          a: t("faq10A"),
+          more: sourceLink(
+            `https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=${locale}`,
+            t("faq10More")
+          ),
+        },
+      ],
+    },
+    {
+      id: "faq-ownership",
+      title: t("faqGroupOwnership"),
+      items: [
+        {
+          q: t("faq5Q"),
+          a: t("faq5A"),
+          more: (
+            <Link
+              href={postHref(post.coolify)}
+              className="link-action tap-target"
+            >
+              {t("faq5More")}
+            </Link>
+          ),
+        },
+        { q: t("faq11Q"), a: t("faq11A") },
+        { q: t("faq12Q"), a: t("faq12A") },
+      ],
+    },
+    {
+      id: "faq-working",
+      title: t("faqGroupWorking"),
+      items: [
+        { q: t("faq3Q"), a: t("faq3A") },
+        { q: t("faq13Q"), a: t("faq13A") },
+      ],
+    },
+  ];
+  const faqs = faqGroups.flatMap((group) => group.items);
 
   // serviceType and the offer catalog name the three services the page prints
   // below; security is not sold, so it is not an offer. areaServed carries
@@ -241,11 +356,11 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
     description: t("lead"),
     url: absoluteUrl(locale, "/services"),
     areaCity: "Konya",
-    areaCountry: locale === "tr" ? "Türkiye" : "Turkey",
+    areaCountry: "Türkiye",
     offers: [
-      { name: t("s1Title") },
-      { name: t("s2Title") },
-      { name: t("s3Title") },
+      { name: t("s1Title"), description: t("s1Summary") },
+      { name: t("s2Title"), description: t("s2Summary") },
+      { name: t("s3Title"), description: t("s3Summary") },
     ],
   });
   const faqSchema = buildFaqPage(
@@ -264,40 +379,60 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         description={t("intro")}
       />
 
-      {/* The three offers at a glance: an icon card grid, deliberately not the
-          numbered row list the projects page uses, so the page reads as a
-          menu of services rather than a portfolio. */}
+      {/* The three offers side by side. The cards share their rows through a
+          subgrid, so audience and example work line up across the columns and
+          can be compared; not the numbered list the projects page uses. */}
       <section aria-labelledby="services-overview-heading">
         <h2 id="services-overview-heading" className="sr-only">
           {t("overviewLabel")}
         </h2>
-        <ul className="grid gap-2 sm:gap-4 lg:grid-cols-3">
+        <ul className="grid gap-4 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <li key={service.id}>
+              <li
+                key={service.id}
+                className="surface-panel grid gap-4 p-5 sm:p-6 lg:row-span-4 lg:grid-rows-subgrid"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 space-y-1">
+                    <h3 className="text-lg font-semibold leading-snug tracking-tight">
+                      {service.name}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {service.summary}
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-border pt-4">
+                  <p className="meta-label">{t("forLabel")}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-foreground">
+                    {service.audience}
+                  </p>
+                </div>
+                <div className="border-t border-border pt-4">
+                  <p className="meta-label">{t("proofShortLabel")}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-foreground">
+                    {service.proofs.map((proof) => proof.name).join(", ")}
+                  </p>
+                </div>
                 <a
                   href={`#${service.id}`}
-                  className="surface-panel flex h-full items-start gap-3 px-4 py-3 transition-colors hover:border-primary/60 hover:bg-accent/35 active:bg-accent sm:gap-4 sm:p-6"
+                  className="link-action tap-target self-end justify-self-start"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-muted text-foreground sm:size-12">
-                    <Icon className="size-5 sm:size-6" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 space-y-1">
-                    <span className="block text-base font-semibold leading-snug tracking-tight text-foreground sm:text-lg">
-                      {service.name}
-                    </span>
-                    <span className="block text-sm leading-relaxed text-muted-foreground">
-                      {service.summary}
-                    </span>
-                  </span>
+                  {t("detailLink")}
+                  <span className="sr-only">: {service.name}</span>
+                  <ArrowDown className="size-4" aria-hidden="true" />
                 </a>
               </li>
             );
           })}
         </ul>
         {/* Not a fourth card: it is not sold, so it reads as a dashed note. */}
-        <p className="mt-2 rounded-2xl border border-dashed border-border-strong px-4 py-3 text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:px-6">
+        <p className="mt-4 rounded-2xl border border-dashed border-border-strong px-5 py-3 text-sm leading-relaxed text-muted-foreground sm:px-6">
           <a href="#services-security" className="link-action min-h-6">
             {t("navSecurity")}
           </a>
@@ -381,55 +516,54 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
                     </ul>
                   </div>
                   <div className="surface-panel p-5">
-                    <h4 className="meta-label">{t("forLabel")}</h4>
+                    <h4 className="meta-label">{t("limitLabel")}</h4>
                     <p className="mt-3 text-sm leading-relaxed text-foreground">
-                      {service.audience}
+                      {service.limit}
                     </p>
                   </div>
                 </div>
 
-                {service.proof ? (
-                  <p className="outcome-accent">
-                    <span className="meta-label">{t("kanitLabel")}</span>{" "}
-                    {service.proof}
-                  </p>
-                ) : null}
-
-                {service.body.map((paragraph, index) => (
-                  <p key={index} className="section-copy">
+                {service.body.map((paragraph) => (
+                  <p key={paragraph} className="section-copy">
                     {paragraph}
                   </p>
                 ))}
 
-                <p className="limit-accent">
-                  <span className="meta-label">{t("limitLabel")}</span>{" "}
-                  {service.limit}
-                </p>
+                <div>
+                  <h4 className="meta-label">{t("proofLabel")}</h4>
+                  <ul className="mt-3 divide-y divide-border border-y border-border">
+                    {service.proofs.map((proof) => (
+                      <li
+                        key={proof.name}
+                        className="grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+                      >
+                        <p className="text-sm font-semibold leading-relaxed text-foreground">
+                          {proof.href ? (
+                            <Link href={proof.href} className="link-text">
+                              {proof.name}
+                            </Link>
+                          ) : (
+                            proof.name
+                          )}
+                        </p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {proof.note}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                {service.evidence ? (
-                  <p>
-                    <Link
-                      href={service.evidence.href}
-                      className="link-action tap-target"
-                    >
-                      {service.evidence.label}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </Link>
-                  </p>
-                ) : null}
-
-                {service.tags.length > 0 ? (
-                  <div className="space-y-2 pt-1">
-                    <p className="meta-label">{t("stackLabel")}</p>
-                    <ul className="flex flex-wrap gap-2">
-                      {service.tags.map((tag) => (
-                        <li key={tag}>
-                          <SkillTag label={tag} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+                <div className="space-y-2">
+                  <h4 className="meta-label">{t("stackLabel")}</h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {service.tags.map((tag) => (
+                      <li key={tag}>
+                        <SkillTag label={tag} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </article>
           );
@@ -460,7 +594,10 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         </p>
       </section>
 
-      <section id="services-process" className={sectionClass}>
+      <section
+        id="services-process"
+        className="surface-panel scroll-mt-32 space-y-8 p-5 sm:p-8"
+      >
         <div className="space-y-2">
           <h2 className="section-heading">{t("processTitle")}</h2>
           <p className="section-copy">{t("processIntro")}</p>
@@ -504,27 +641,48 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         </div>
       </section>
 
-      <section id="services-faq" className={sectionClass}>
+      <section id="services-faq" className="scroll-mt-32 space-y-2">
         <div className="space-y-2">
           <p className="eyebrow">{t("faqEyebrow")}</p>
           <h2 className="section-heading">{t("faqTitle")}</h2>
+          <p className="section-copy">{t("faqIntro")}</p>
         </div>
-        {/* The same faqs array feeds buildFaqPage above, so the FAQPage
-            JSON-LD and the visible answers stay word for word identical. */}
-        <div className="max-w-3xl divide-y divide-border border-y border-border">
-          {faqs.map((item) => (
-            <details key={item.q} className="group">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium leading-snug text-foreground [&::-webkit-details-marker]:hidden">
-                {item.q}
-                <ChevronDown
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="section-copy pb-5">{item.a}</p>
-            </details>
-          ))}
-        </div>
+        {/* faqs, which feeds buildFaqPage above, is these groups flattened, so
+            the FAQPage JSON-LD and the visible answers stay word for word
+            identical. */}
+        {faqGroups.map((group) => (
+          <section
+            key={group.id}
+            aria-labelledby={group.id}
+            className="grid gap-2 py-6 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[18rem_minmax(0,1fr)]"
+          >
+            <h3
+              id={group.id}
+              className="text-lg font-semibold leading-snug tracking-tight md:pt-4"
+            >
+              {group.title}
+            </h3>
+            <div className="divide-y divide-border border-y border-border">
+              {group.items.map((item) => (
+                <details key={item.q} className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-foreground [&::-webkit-details-marker]:hidden">
+                    <h4 className="text-base font-medium leading-snug">
+                      {item.q}
+                    </h4>
+                    <ChevronDown
+                      className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <div className="space-y-2 pb-5">
+                    <p className="section-copy">{item.a}</p>
+                    {item.more ? <p>{item.more}</p> : null}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
       </section>
 
       <ContactCta scope="services" />
