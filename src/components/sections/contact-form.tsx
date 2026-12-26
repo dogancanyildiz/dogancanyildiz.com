@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -399,6 +400,17 @@ export function ContactForm() {
       >
         {status === "error" ? errorMessage : ""}
       </div>
+      {/* Information, not consent: no checkbox belongs here (docs/09). It sits
+          before the button so it is read before anything is sent. */}
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {t.rich("notice", {
+          link: (chunks) => (
+            <Link href="/privacy" className="link-text">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
       {/* aria-disabled rather than disabled, for the same reason as the
           inputs: a keyboard submit leaves the focus on this button, and
           disabling it mid request would drop that focus to the document.

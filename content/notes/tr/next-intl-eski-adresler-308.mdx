@@ -1,0 +1,84 @@
+---
+title: "next-intl'de eski adresler neden yanlış dile gider?"
+slug: next-intl-eski-adresler-308
+translationKey: next-intl-legacy-paths-308
+category: web
+date: 2026-12-26
+summary: "Varsayılan dil değişince eski /about İngilizce sayfa yerine Türkçesine gider. Çözüm, next-intl'den önce bakılan bir 308 tablosu."
+takeaways:
+  - "next-intl öneksiz bir yolu varsayılan dilin adresi sayar; o yolun eskiden başka bir dilde yayınlandığını bilemez."
+  - "Eski adres tablosu next-intl'den önce çalışmalı ve taşınma kalıcı olduğu için 308 dönmeli."
+  - "/tr önekli eski adreslerin kendi hedefi yazılmalı, yoksa Türkçe bir adres İngilizce sayfaya düşer."
+terms:
+  - term: "308"
+    definition: "Kalıcı yönlendirme. 301'den farkı, isteğin yönteminin (GET, POST) korunmasını şart koşması."
+  - term: "as-needed"
+    definition: "next-intl'in localePrefix ayarında, varsayılan dilin adreslerine önek koymayan seçenek."
+  - term: Slug
+    definition: "Adresin sayfayı adlandıran okunur parçası, örneğin /hakkimda."
+sources:
+  - title: "next-intl: Routing configuration"
+    url: https://next-intl.dev/docs/routing/configuration
+  - title: "next-intl: Proxy / middleware"
+    url: https://next-intl.dev/docs/routing/middleware
+  - title: "Google Search Central: Redirects and Google Search"
+    url: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+  - title: "Bu sitenin deposu: legacy-paths.ts"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/src/i18n/legacy-paths.ts
+---
+
+next-intl öneksiz bir yolu varsayılan dilin adresi olarak okur. Varsayılan dili sonradan değiştirdiyseniz eski adresleriniz yanlış dile yönlenir. Düzeltmek için eski adresleri `proxy.ts`'te, next-intl'den önce, 308 ile doğru dile gönderin.
+
+## Bu sitede durum neydi?
+
+Site önce İngilizce açılıyordu: `/about` İngilizce sayfaydı, Türkçesi `/tr` altındaydı. Sonra Türkçe köke geçti ve yollar yerelleşti: `/hakkimda` ve `/en/about`.
+
+next-intl'in yol haritasında `/about`, Hakkımda sayfasının iç adı. Tablo olmadan öneksiz `/about` isteği 307 ile `/hakkimda`'ya gidiyor. Oysa o adrese verilmiş eski bağlantılar İngilizce sayfayı gösteriyordu. Bu kütüphanenin hatası sayılmaz, çünkü adresin geçmişini yalnız siz biliyorsunuz.
+
+## Tablo next-intl'den önce
+
+```ts
+import createMiddleware from "next-intl/middleware";
+import { NextRequest, NextResponse } from "next/server";
+import { routing } from "@/i18n/routing";
+
+const handleI18n = createMiddleware(routing);
+
+const LEGACY: Record<string, string> = {
+  "/about": "/en/about",
+  "/blog": "/en/blog",
+  "/tr/about": "/hakkimda",
+};
+
+export default function proxy(request: NextRequest) {
+  const target = LEGACY[request.nextUrl.pathname];
+  if (target) {
+    const url = new URL(request.url);
+    url.pathname = target;
+    return NextResponse.redirect(url, 308);
+  }
+  return handleI18n(request);
+}
+
+export const config = {
+  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+};
+```
+
+`matcher` API uçlarını, Next.js'in kendi dosyalarını ve görsel gibi statik dosyaları dışarıda bırakıyor. Bu sitede ayrımı kod yapıyor; sizde yoksa matcher şart.
+
+## /tr için neden ayrı satır?
+
+Kestirme yol, `/tr` önekini soyup kalanı aynı tabloda aramak. O zaman `/tr/about` önce `/about` olur, sonra `/en/about`'a gider: Türkçe bir bağlantıya tıklayan kişi İngilizce sayfaya düşer. Bu yüzden önekli adresler kendi hedefleriyle yazılıyor. Bu sitede ikisi ayrı tablolar ve bir test, her hedefin gerçekten var olan bir sayfa olduğunu kontrol ediyor.
+
+## Nasıl doğrulanır
+
+```bash
+for yol in /about /tr/about; do
+  curl -s -o /dev/null -w "$yol %{http_code} %{redirect_url}\n" "https://www.dogancanyildiz.com$yol"
+done
+```
+
+Bu sitede iki satır da 308 veriyor; ilki `/en/about`, ikincisi `/hakkimda`. 307 görüyorsanız istek tabloya takılmadan next-intl'e geçmiştir.
+
+Yönlendirmenin hangi katmanda yapıldığı başlıkları da etkiliyor; onu [HSTS notunda](/notlar/cloudflare-hsts-basligi-uygulamayi-eziyor) anlattım.

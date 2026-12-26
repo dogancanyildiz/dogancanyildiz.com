@@ -23,7 +23,8 @@ konuşmalar), `messages/*.json` (sayfa metinleri).
    bağlanır.
 5. **Konuşmalar** Hakkımda içinde medyasız kompakt blok (etkinlik · konu ·
    tarih); veri boşken render edilmez.
-6. **Sertifikalar** Hakkımda içinde, verene göre gruplu; rozet, veriliş
+6. **Sertifikalar** Hakkımda içinde; CAPT önde, kalanı verene göre gruplu,
+   katılım rozetleri ayrı başlıkta; rozet, veriliş
    tarihi, varsa kimlik ve `verifyUrl`. Doğrulama linki olmayan kayıt listede
    kalır, eksiklik için özür metni yazılmaz. Anahtar kelimeler verenin kendi
    etiketlerinden seçilir (Credly, sertifika metni), yeniden yazılmaz; iki

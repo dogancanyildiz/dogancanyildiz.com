@@ -1,0 +1,75 @@
+---
+title: "Coolify yalnız CI yeşilken nasıl yayınlar?"
+slug: coolify-ci-yesilken-yayin
+translationKey: coolify-deploy-after-ci
+category: devops
+date: 2026-12-26
+summary: Coolify izlediği dala gelen her push'u yayınlar, testleri beklemez. Çözüm, yalnız CI geçince ilerleyen ayrı bir production dalı.
+takeaways:
+  - "Coolify main yerine production dalını izler; o dalı yalnız CI ilerletir, elle commit atılmaz."
+  - "CI kırmızıysa production yerinde kalır, canlıda son sağlam sürüm çalışmayı sürdürür."
+  - "updateRef'e force vermeyin: dal yalnız ileri gidebilsin."
+terms:
+  - term: Auto Deploy
+    definition: "Coolify'ın, bağlı olduğu dala push gelince kendiliğinden yeni yayın başlatan ayarı."
+  - term: Fast-forward
+    definition: "Dalın yeni bir birleştirme yapılmadan, yalnız kendi devamı olan bir commit'e ilerlemesi."
+  - term: GITHUB_TOKEN
+    definition: "GitHub Actions'ın her iş için kendiliğinden ürettiği, yetkisi iş akışında belirlenen geçici anahtar."
+sources:
+  - title: "Coolify: Automatic Deployments"
+    url: https://coolify.io/docs/applications/deployments/automatic-deployments
+  - title: "GitHub REST API: Git references"
+    url: https://docs.github.com/en/rest/git/refs
+  - title: "GitHub: GITHUB_TOKEN"
+    url: https://docs.github.com/en/actions/concepts/security/github_token
+  - title: "Bu sitenin deposu: ci.yml"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/.github/workflows/ci.yml
+---
+
+Coolify'ı `main` yerine ayrı bir `production` dalına bağlayın ve o dalı yalnız CI ilerletsin. Auto Deploy, izlenen dala push gelince yayını başlatır; testlerin sonucunu beklemez. `main`'i izlerse CI kırmızıya dönerken aynı commit canlıya çıkabilir.
+
+## CI'ın son işi
+
+Bu sitede `ci.yml`'in sonunda bir `publish` işi var. `needs` satırı sayesinde kalite kontrolleri ve Docker imajı geçmeden başlamıyor:
+
+```yaml
+publish:
+  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  needs: [checks, docker]
+  runs-on: ubuntu-latest
+  permissions:
+    contents: write
+  steps:
+    - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        script: |
+          await github.rest.git.updateRef({ ...context.repo, ref: 'heads/production', sha: context.sha })
+```
+
+`checks` ve `docker` bu deponun iş adları, kendinizinkilerle değiştirin. `force` bilerek yok: GitHub varsayılan olarak yalnız ileri giden bir güncellemeyi kabul ediyor, böylece dal yanlışlıkla eski bir commit'e dönmüyor.
+
+## Neden webhook değil?
+
+Coolify'ın dağıtım adresini CI'ın sonunda çağırmak da olur. O yolda Coolify anahtarını GitHub'a sır olarak koymak gerekiyor. Dal yolunda yeni bir sır yok; hangi commit'in canlıya gönderildiği de `production` dalına bakınca görülüyor.
+
+## Kurarken iki ayrıntı
+
+`updateRef` var olan bir dalı ilerletir, yenisini açmaz. Dalı önce bir kez elle oluşturun, sonra Coolify'da uygulamanın dalını `production` yapın:
+
+```bash
+git push origin main:refs/heads/production
+```
+
+İkincisi: `GITHUB_TOKEN` ile yapılan push başka bir GitHub iş akışını tetiklemez. `on: push` ile `production`'ı dinleyen bir iş akışınız varsa çalışmaz. Coolify kendi GitHub App'inin webhook'unu dinlediği için bu sınırdan etkilenmiyor.
+
+## Nasıl doğrulanır
+
+`main`'in CI'ı bittikten sonra iki dal aynı commit'i göstermeli:
+
+```bash
+git fetch origin
+git rev-parse origin/main origin/production
+```
+
+İki satır farklıysa CI ya hâlâ koşuyordur ya da kırmızıdır. Bu yalnız yayının istendiğini gösterir; yeni sürümün gerçekten ayağa kalktığını [sağlık kontrolü](/notlar/coolify-healthcheck-127-0-0-1) söyler. Hattın geri kalanı [Coolify yazısında](/yazilar/coolify-ile-kendi-sunucumda).

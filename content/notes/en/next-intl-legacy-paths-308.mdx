@@ -1,0 +1,84 @@
+---
+title: "Why next-intl sends old URLs to the wrong language"
+slug: next-intl-legacy-paths-308
+translationKey: next-intl-legacy-paths-308
+category: web
+date: 2026-12-26
+summary: "Once the default locale changes, an old /about leads to the page in the wrong language. The fix is a table of 308 redirects checked before next-intl."
+takeaways:
+  - "next-intl reads a path without a prefix as an address in the default locale; it cannot know the path used to serve another language."
+  - "The table of old addresses has to run before next-intl, and it should answer 308 because the move is permanent."
+  - "Old addresses with a /tr prefix need targets of their own, or a Turkish address ends up on the English page."
+terms:
+  - term: "308"
+    definition: "A permanent redirect. Unlike 301, it requires the request method (GET, POST) to stay the same."
+  - term: "as-needed"
+    definition: "The localePrefix option in next-intl that leaves the default locale's addresses without a prefix."
+  - term: Slug
+    definition: "The readable part of an address that names the page, such as /about."
+sources:
+  - title: "next-intl: Routing configuration"
+    url: https://next-intl.dev/docs/routing/configuration
+  - title: "next-intl: Proxy / middleware"
+    url: https://next-intl.dev/docs/routing/middleware
+  - title: "Google Search Central: Redirects and Google Search"
+    url: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+  - title: "This site's repository: legacy-paths.ts"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/src/i18n/legacy-paths.ts
+---
+
+next-intl reads a path without a prefix as an address in the default locale. If you changed the default locale later on, your old addresses redirect to the wrong language. To fix it, send the old addresses to the right language with a 308 in `proxy.ts`, before next-intl runs.
+
+## What was the situation on this site?
+
+The site used to open in English: `/about` was the English page, and the Turkish one lived under `/tr`. Then Turkish moved to the root and the paths were localized: `/hakkimda` and `/en/about`.
+
+In next-intl's path map, `/about` is the internal name of the about page. Without a table, a request for `/about` with no prefix goes to `/hakkimda` with a 307. But the old links to that address pointed to the English page. I wouldn't call it a bug in the library, because only you know the history of the address.
+
+## The table goes before next-intl
+
+```ts
+import createMiddleware from "next-intl/middleware";
+import { NextRequest, NextResponse } from "next/server";
+import { routing } from "@/i18n/routing";
+
+const handleI18n = createMiddleware(routing);
+
+const LEGACY: Record<string, string> = {
+  "/about": "/en/about",
+  "/blog": "/en/blog",
+  "/tr/about": "/hakkimda",
+};
+
+export default function proxy(request: NextRequest) {
+  const target = LEGACY[request.nextUrl.pathname];
+  if (target) {
+    const url = new URL(request.url);
+    url.pathname = target;
+    return NextResponse.redirect(url, 308);
+  }
+  return handleI18n(request);
+}
+
+export const config = {
+  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+};
+```
+
+The `matcher` leaves out API routes, Next.js's own files and static files such as images. On this site the code makes that distinction; if yours doesn't, the matcher is required.
+
+## Why a separate line for /tr?
+
+The shortcut is to strip the `/tr` prefix and look the rest up in the same table. Then `/tr/about` first becomes `/about` and then goes to `/en/about`: someone who clicked a Turkish link lands on the English page. So prefixed addresses are listed with targets of their own. On this site they are two separate tables, and a test checks that every target is a page that really exists.
+
+## How to check yours
+
+```bash
+for path in /about /tr/about; do
+  curl -s -o /dev/null -w "$path %{http_code} %{redirect_url}\n" "https://www.dogancanyildiz.com$path"
+done
+```
+
+On this site both lines show a 308, the first to `/en/about` and the second to `/hakkimda`. If you see a 307, the request missed the table and went on to next-intl.
+
+The layer that handles a redirect also decides its headers; I wrote about that in the [HSTS note](/notes/cloudflare-overrides-app-hsts-header).

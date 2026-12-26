@@ -508,12 +508,12 @@ describe("brand link", () => {
     expect(header).not.toContain('aria-label={tBrand("name")}');
     expect(header).toContain('name={tBrand("name")}');
     // One sr-only copy of the name exists for phones only, paired with
-    // min-[480px]:hidden; the visible lockup takes over from 480px up. A
+    // min-[512px]:hidden; the visible lockup takes over from 512px up. A
     // second sr-only, or one without the breakpoint pair, would hide the
     // name everywhere.
     expect(lockup.match(/sr-only/g)).toHaveLength(1);
-    expect(lockup).toContain('className="sr-only min-[480px]:hidden"');
-    expect(lockup).toContain("min-[480px]:flex");
+    expect(lockup).toContain('className="sr-only min-[512px]:hidden"');
+    expect(lockup).toContain("min-[512px]:flex");
     expect(header).not.toContain("sr-only");
   });
 
@@ -536,9 +536,9 @@ describe("brand link", () => {
     // truncate needs a min-w-0 ancestor chain to do anything: the link, the
     // lockup root and the text column all carry it.
     expect(header).toContain("flex min-w-0 items-center no-underline");
-    expect(lockup).toContain("flex min-w-0 items-center gap-2.5");
+    expect(lockup).toContain("flex min-w-0 items-center gap-3.25");
     expect(lockup).toContain("flex min-w-0 flex-col");
-    expect(lockup).toMatch(/className="truncate text-\[15px\][^"]*"/);
+    expect(lockup).toMatch(/className="truncate text-base[^"]*"/);
   });
 
   it("reuses the lockup in the footer with a steady cursor", () => {

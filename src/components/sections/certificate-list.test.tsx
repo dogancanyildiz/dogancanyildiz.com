@@ -99,9 +99,11 @@ async function renderList(locale: "en" | "tr") {
 
 const CAPT = "Certified Associate Penetration Tester (CAPT)";
 const GLOBAL_AI_HUB = "Version Control Systems and Portfolio";
+/** The featured credential is an article, every other one a list item. */
+const CARD = "li, article";
 
 describe("certificate list", () => {
-  it("prints one heading per issuer, in the order the data sets", async () => {
+  it("leads with the examined certificate, then issuers, then attendance", async () => {
     const { container } = await renderList("tr");
 
     expect(
@@ -109,22 +111,27 @@ describe("certificate list", () => {
         (heading) => heading.textContent
       )
     ).toEqual([
-      "Hackviser",
+      CAPT,
       "Cisco Networking Academy",
       "IBM SkillsBuild",
       "Global AI Hub",
+      "Etkinlik katılımı",
     ]);
+    // The wide card still names who issued it.
+    expect(container.querySelector("article")?.textContent).toContain(
+      "Hackviser"
+    );
   });
 
   it("shows every row, with the artwork the data ships", async () => {
     const { container } = await renderList("en");
 
-    expect(container.querySelectorAll("li")).toHaveLength(
+    expect(container.querySelectorAll(CARD)).toHaveLength(
       certificates.en.length
     );
     const withBadges = certificates.en.filter((entry) => entry.badge);
-    // Two renders of the same file per credential: the 64px thumbnail on the
-    // row and the large copy inside its closed preview dialog. The dialog is
+    // Two renders of the same file per credential: the thumbnail on the card
+    // and the large copy inside its closed preview dialog. The dialog is
     // display:none until it opens, so the second one is never fetched.
     expect(container.querySelectorAll("img")).toHaveLength(
       withBadges.length * 2
@@ -184,7 +191,7 @@ describe("certificate list", () => {
       );
 
     expect(rowLinks(container)).toHaveLength(linked.length);
-    for (const item of container.querySelectorAll("li")) {
+    for (const item of container.querySelectorAll(CARD)) {
       expect(rowLinks(item).length).toBeLessThanOrEqual(1);
       // And no row leads anywhere its own row link does not.
       for (const link of item.querySelectorAll("dialog a")) {
@@ -203,7 +210,7 @@ describe("certificate list", () => {
     // No apology for the missing link either: the row stops at the name and
     // the keyword line. The issuer sits once above the group as its heading.
     expect(orphan?.textContent?.trim()).toBe(
-      "Version Control Systems and PortfolioGit · GitHub · portfolio building"
+      "Version Control Systems and PortfolioGit\u00a0· GitHub\u00a0· portfolio building"
     );
     const headings = [...container.querySelectorAll("h3")].map((heading) =>
       heading.textContent?.trim()
@@ -257,7 +264,10 @@ describe("certificate list", () => {
   it("prints the credential id only where there is one", async () => {
     const { container } = await renderList("en");
 
-    expect(container.textContent).toContain("Credential ID HV-CAPT-02TKGO4Q");
+    const label = [...container.querySelectorAll("dt")].find(
+      (term) => term.textContent === "Credential ID"
+    );
+    expect(label?.nextElementSibling?.textContent).toBe("HV-CAPT-02TKGO4Q");
     expect(container.textContent?.match(/Credential ID/g) ?? []).toHaveLength(
       1
     );
@@ -285,22 +295,26 @@ describe("certificate list", () => {
     expect(within(trRow as HTMLElement).getByText(/Şubat 2026/)).toBeTruthy();
   });
 
-  it("runs the rows in two columns from md up, one hairline apiece", async () => {
+  it("grids the assessed cards and leaves attendance out of the grid", async () => {
     const { container } = await renderList("en");
+    const lists = [...container.querySelectorAll("ul")];
+    const attendance = lists.at(-1);
+    const attended = certificates.en.filter((entry) => entry.participation);
 
-    for (const list of container.querySelectorAll("ul")) {
-      // The skills section's rhythm: one column on a phone, two from md.
-      expect(list.className).toContain("md:grid-cols-2");
-      expect(list.className).toContain("gap-x-8");
-      // divide-y would draw between siblings in source order, which in a grid
-      // is a line down the middle of a row and none above the right column.
-      expect(list.className).not.toContain("divide-y");
-      for (const row of list.querySelectorAll("li")) {
-        expect(row.className).toContain("border-t");
-        // Word bounded: the token "border-border" contains "border-b".
-        expect(row.className).not.toMatch(/\bborder-b\b/);
+    for (const list of lists.slice(0, -1)) {
+      // One column on a phone: no unprefixed column count.
+      expect(list.className).not.toMatch(/(?:^|\s)grid-cols-/);
+      expect(list.className).toContain("sm:grid-cols-2");
+      for (const card of list.querySelectorAll("li")) {
+        expect(card.className).toContain("surface-panel");
+        for (const entry of attended) {
+          expect(card.textContent).not.toContain(entry.name);
+        }
       }
     }
+    expect(attendance?.querySelectorAll("li")).toHaveLength(attended.length);
+    expect(attendance?.className).not.toContain("grid");
+    expect(attendance?.textContent).toContain(attended[0]?.name);
   });
 
   it("prints the issuer's own keywords under the name, one line, in locale", async () => {
@@ -345,7 +359,7 @@ describe("credential preview", () => {
     container: HTMLElement,
     name: string
   ): HTMLDialogElement => {
-    const row = [...container.querySelectorAll("li")].find((item) =>
+    const row = [...container.querySelectorAll(CARD)].find((item) =>
       item.textContent?.includes(name)
     );
     return row?.querySelector("dialog") as HTMLDialogElement;
@@ -394,12 +408,25 @@ describe("credential preview", () => {
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("asks the optimizer for 64px on the row and nothing larger", async () => {
+  it("asks the optimizer for the drawn width and nothing larger", async () => {
     const { container } = await renderList("en");
-    const trigger = screen.getByRole("button", { name: `Enlarge ${CAPT}` });
-    const thumbnail = trigger.querySelector("img") as HTMLImageElement;
+    const thumbnailOf = (name: string) =>
+      screen
+        .getByRole("button", { name: `Enlarge ${name}` })
+        .querySelector("img") as HTMLImageElement;
+    const thumbnail = thumbnailOf(CAPT);
 
-    expect(thumbnail.getAttribute("sizes")).toBe("64px");
+    expect(thumbnail.getAttribute("sizes")).toBe(
+      "(min-width: 1024px) 448px, 90vw"
+    );
+    expect(thumbnailOf("CyberOps Associate").getAttribute("sizes")).toBe(
+      "96px"
+    );
+    expect(
+      thumbnailOf("Cisco Networking Academy Learn-A-Thon 2026").getAttribute(
+        "sizes"
+      )
+    ).toBe("64px");
     // Same file as the large copy: one asset, two renders.
     const dialog = dialogFor(container, CAPT);
     expect(thumbnail.getAttribute("src")).toBe(

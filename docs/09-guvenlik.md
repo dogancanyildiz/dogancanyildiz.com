@@ -1,6 +1,6 @@
 # Güvenlik ve Bakım Operasyonu
 
-Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
+Durum: Uygulandı · Güncelleme: 2026-12-26 · Kapsam: dogancanyildiz.com
 
 Self-host'un bedeli: kritik bir açıkta Vercel'in WAF mitigasyonu Coolify
 kutusuna gelmiyor, yama kadansı otomasyonla taşınıyor. Contact endpoint'inin
@@ -97,6 +97,24 @@ kabul: numara herkese açık iş numarası, CV'de ve diğer kanallarda yayında;
 env'e taşımak sızıntıyı azaltmaz. Person JSON-LD'ye girmiyor. Numara
 özelleşirse env'den okunur, boşken blok gizlenir.
 
+### KVKK aydınlatması (karar, 2026-12-26)
+
+- **Aydınlatma var, onay yok.** KVKK m.10 bilgilendirmeyi zorunlu kılıyor;
+  metin `/gizlilik` sayfasında, iletişim formunun gönder düğmesinin üstünden
+  bağlanıyor. Kurul'un 18.02.2026 tarihli ve 2026/347 sayılı İlke Kararı,
+  aydınlatma metni için onay ya da rıza istenmesini hukuka aykırı uygulamalar
+  arasında sayıyor; açık rıza dışındaki sebeplerde rıza metni de sunulmuyor.
+  Bu yüzden formda onay kutusu yok.
+- **Çerez bandı yok.** Site çerez koymuyor, tema `localStorage`'da. Cloudflare
+  doğrulama sayfası gösterirse `cf_clearance` koyabilir, metinde yazılı.
+- **Hukuki sebepler:** teklif talebi m.5/2-c; genel mesaj, form günlüğü, CSP
+  raporu, ziyaret sayımı ve bağlantı verisi m.5/2-f.
+- **Yurt dışı:** barındırma Almanya'da, trafik ve yedekler Cloudflare'da. Metin
+  aktarımı açıkça söylüyor.
+- **Metni eskiten değişiklikler:** günlüğe yeni alan, yeni üçüncü taraf, çerez
+  koyan bir Cloudflare özelliği, Umami tuz ayarı, yedek süresi. Biri değişirse
+  sayfa ve `UPDATED_AT` (`src/app/[lang]/privacy/page.tsx`) aynı PR'da güncellenir.
+
 ## Bağımlılık durumu
 
 - `npm audit --omit=dev --audit-level=high` CI'da üretim grafiğini koruyor,
@@ -132,3 +150,6 @@ env'e taşımak sızıntıyı azaltmaz. Person JSON-LD'ye girmiyor. Numara
 - https://nextjs.org/blog/next-security-release-program
 - https://github.com/coollabsio/coolify/issues/7500
 - https://www.cloudflare.com/ips/
+- [KVKK, 2026/347 sayılı İlke Kararı duyurusu](https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu)
+- [KVKK, Çerez Uygulamaları Hakkında Rehber (PDF)](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/fb193dbb-b159-4221-8a7b-3addc083d33f.pdf)
+- [KVKK, Kişisel Verilerin Yurt Dışına Aktarılması Rehberi](https://www.kvkk.gov.tr/Icerik/8143/Kisisel-Verilerin-Yurt-Disina-Aktarilmasi-Rehberi)

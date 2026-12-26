@@ -205,13 +205,22 @@ describe("services page reads as a service menu, not a project list", () => {
     expect(page).not.toContain("entry-tick");
   });
 
-  it("feeds the visible FAQ and the FAQPage JSON-LD from one array", () => {
+  it.each([
+    ["tr", tr],
+    ["en", en],
+  ])("prints every FAQ in the %s catalog, each 40 to 90 words", (_l, all) => {
     const page = read(SERVICES);
-
-    expect(page).toContain(
-      "faqs.map((item) => ({ question: item.q, answer: item.a }))"
+    const answers = Object.entries(all.services).filter(([key]) =>
+      /^faq\d+A$/.test(key)
     );
-    expect(page).toContain("{faqs.map((item) => (");
-    expect(page).toContain("<details");
+
+    expect(answers).toHaveLength(13);
+    for (const [key, answer] of answers) {
+      const words = answer.split(/\s+/).length;
+      expect(words, key).toBeGreaterThanOrEqual(40);
+      expect(words, key).toBeLessThanOrEqual(90);
+      expect(page).toContain(`t("${key}")`);
+      expect(page).toContain(`t("${key.replace("A", "Q")}")`);
+    }
   });
 });

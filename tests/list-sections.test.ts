@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROJECT_MOTIFS } from "@/components/ui/project-motif-cover";
+import { experience } from "@/content/profile";
 import { routing } from "@/i18n/routing";
 import {
   getHomeProjects,
@@ -107,9 +108,37 @@ describe("featured project", () => {
   });
 });
 
-describe("home experience row", () => {
-  it("carries no number, a single row has nothing to count", () => {
+describe("home experience rows", () => {
+  it("carry no number, concurrent roles are not a sequence", () => {
     expect(read(EXPERIENCE_SUMMARY)).not.toContain("ContentEntryIndex");
+  });
+
+  it("are the two roles held today, and exactly the open-ended ones", () => {
+    for (const locale of routing.locales) {
+      const current = experience[locale].filter((entry) => entry.current);
+      expect(current.map((entry) => entry.company)).toEqual([
+        "Dravcore",
+        "BerrSoft Bilgi Teknolojileri",
+      ]);
+      expect(current).toEqual(
+        experience[locale].filter((entry) =>
+          /(Present|Devam ediyor)$/.test(entry.period)
+        )
+      );
+    }
+  });
+});
+
+describe("experience project links", () => {
+  it("point at projects that exist in the same locale", () => {
+    for (const locale of routing.locales) {
+      const known = getProjects(locale).map((item) => item.translationKey);
+      for (const entry of experience[locale]) {
+        for (const key of entry.projects ?? []) {
+          expect(known, `${locale}: ${key}`).toContain(key);
+        }
+      }
+    }
   });
 });
 
