@@ -5,6 +5,7 @@ translationKey: self-hosting-with-coolify
 legacySlugs:
   - self-hosting-with-coolify
 date: 2026-08-20
+updated: 2026-12-26
 summary: Yönetilen bir platform on dakika sürerdi. Onun yerine Coolify ile kurduğum yayın hattının ne yaptığını ve nerede tökezlediğimi anlatıyorum.
 tags:
   - devops
@@ -18,7 +19,7 @@ Bu siteyi yönetilen bir platformda barındırmak on dakikalık bir iş olurdu. 
 
 ## Hat nasıl çalışıyor
 
-Uygulama çok aşamalı bir Dockerfile ile derleniyor; `deps`, `builder` ve `runner` aşamaları ayrı, çalışan konteyner root olmayan bir kullanıcıya düşüyor ve yalnızca `.next/standalone`, `.next/static` ve `public` klasörlerini taşıyor. Açık kaynak, kendi sunucumda çalışan dağıtım platformu Coolify, GitHub App entegrasyonu üzerinden depoyu izliyor: main dalına giden her commit otomatik bir yayın tetikliyor. Önde Traefik duruyor, TLS sonlandırma ve yönlendirme orada.
+Uygulama çok aşamalı bir Dockerfile ile derleniyor; `deps`, `builder` ve `runner` aşamaları ayrı, çalışan konteyner root olmayan bir kullanıcıya düşüyor ve yalnızca `.next/standalone`, `.next/static` ve `public` klasörlerini taşıyor. Açık kaynak, kendi sunucumda çalışan dağıtım platformu Coolify, GitHub App entegrasyonu üzerinden depoyu izliyor: main dalına giden commit CI'dan geçince [production dalı ilerliyor](/notlar/coolify-ci-yesilken-yayin) ve yayın otomatik başlıyor. Önde Traefik duruyor, TLS sonlandırma ve yönlendirme orada.
 
 ## Nerede tökezledim
 

@@ -55,6 +55,26 @@ describe("ContactForm live regions", () => {
   });
 });
 
+describe("ContactForm privacy notice", () => {
+  it.each([
+    ["en", "Privacy notice", "/en/privacy"],
+    ["tr", "Gizlilik ve Aydınlatma Metni", "/gizlilik"],
+  ] as const)(
+    "links to the notice before the submit button without asking for consent (%s)",
+    (locale, name, href) => {
+      renderWithIntl(<ContactForm />, { locale });
+
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      const submit = screen.getByRole("button");
+      expect(
+        link.compareDocumentPosition(submit) & Node.DOCUMENT_POSITION_FOLLOWING
+      ).toBeTruthy();
+      expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    }
+  );
+});
+
 describe("ContactForm validation", () => {
   it("shows a per field error, aria-invalid and aria-describedby, and focuses the first invalid field on empty submit", async () => {
     const user = userEvent.setup();

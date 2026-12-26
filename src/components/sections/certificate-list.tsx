@@ -1,7 +1,10 @@
 import { getFormatter, getTranslations } from "next-intl/server";
-import { CredentialPreview } from "@/components/sections/credential-preview";
+import {
+  CredentialPreview,
+  type CredentialPreviewSize,
+} from "@/components/sections/credential-preview";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
-import { certificateGroupsFor } from "@/content/profile";
+import { certificateGroupsFor, certificates } from "@/content/profile";
 import type { CertificateEntry } from "@/content/profile";
 import { outboundEvent } from "@/lib/analytics-events";
 import type { Locale } from "@/lib/content";
@@ -18,43 +21,25 @@ const ISSUED_FORMAT = {
   timeZone: "UTC",
 } as const;
 
-/** Keeps the keyword line one sentence rather than a comma list. */
-const KEYWORD_SEPARATOR = " · ";
+/** No-break space in front, so a wrapped line never starts with the dot. */
+const KEYWORD_SEPARATOR = "\u00a0· ";
 
 /**
- * Certificates and badges, grouped under the organization that issued them.
+ * Three weights, because the credentials are not equal: the examined
+ * certificate gets a wide card with the document itself, the assessed courses
+ * a card grid under their issuer, and attendance badges a plain row under a
+ * heading that says they are attendance.
  *
- * One link per row, and it is the "Verify" link rather than the name or the
- * artwork. The name is the claim and the link is the way to check it, so
- * making the name itself a link would tint the row's only piece of substance
- * and give a screen reader two ways to reach the same place. The visible word
- * stays short and repeats down the list, so each link's accessible name comes
- * from a visually hidden span naming its credential, not an aria-label: a
- * reader pulling up a list of links gets twelve distinct entries rather than
- * twelve identical ones, and the name still opens with the visible word,
- * which is what SC 2.5.3 asks of it. A second hidden span, NewTabHint, adds
- * the "opens in a new tab" warning the same way (R3-19).
+ * One link per credential, and it is "Verify" rather than the name or the
+ * artwork. The visible word repeats, so each link's accessible name comes from
+ * a visually hidden span naming its credential; it still opens with the
+ * visible word, which is what SC 2.5.3 asks. The artwork is the other
+ * control: it opens the same image large enough to read
+ * (credential-preview.tsx).
  *
- * The artwork is the row's other control, and a different one: it opens the
- * same image large enough to read rather than leaving the page. See
- * credential-preview.tsx for why it is a button at all.
- *
- * Under the name sits one muted line of the issuer's own skill tags. A course
- * title is not self-explanatory to anyone outside its track, and the tags are
- * the shortest honest answer to "what was actually assessed".
- *
- * The issuer is printed once, as the group heading, and not again on every
- * row; the row's meta line carries only the issue month. Brand names keep
- * their own casing: the uppercase transform of .meta-label would turn a
- * Turkish reader's "Cisco" into "CİSCO" with a dotted capital I.
- *
- * Rows run in two columns from md up, on the same grid rhythm as the skills
- * section. The separator is a border-t on every row rather than a divide-y on
- * the list: divide-y draws between siblings in source order, which in a
- * two column grid puts a line down the middle of a row and none above the
- * right hand column. A top border sits on the grid row's own edge, so both
- * columns get the same hairline in the same place, and the list stops after
- * its last row instead of trailing a rule under half of it.
+ * The keyword line is the issuer's own skill tags. Issuer names keep their
+ * casing: the uppercase transform of .meta-label would turn "Cisco" into
+ * "CİSCO" on the Turkish page.
  */
 export async function CertificateList({ locale }: { locale: Locale }) {
   const [t, tA11y, format] = await Promise.all([
@@ -63,98 +48,166 @@ export async function CertificateList({ locale }: { locale: Locale }) {
     getFormatter({ locale }),
   ]);
   const newTabHint = tA11y("opensInNewTab");
-  const groups = certificateGroupsFor(locale);
+  const all = certificates[locale];
 
-  if (groups.length === 0) {
+  if (all.length === 0) {
     return <p className="section-copy">{t("emptyList")}</p>;
   }
 
-  const badgeAlt = (entry: CertificateEntry): string =>
-    entry.badge?.kind === "certificate"
-      ? t("certificateImageAlt", { name: entry.name })
-      : t("certificateBadgeAlt", { name: entry.name });
+  const featured = all.filter((entry) => entry.featured);
+  const attended = all.filter((entry) => entry.participation);
+  const groups = certificateGroupsFor(locale)
+    .map((group) => ({
+      ...group,
+      entries: group.entries.filter(
+        (entry) => !entry.featured && !entry.participation
+      ),
+    }))
+    .filter((group) => group.entries.length > 0);
+
+  const preview = (entry: CertificateEntry, size: CredentialPreviewSize) =>
+    entry.badge ? (
+      <CredentialPreview
+        name={entry.name}
+        src={entry.badge.src}
+        width={entry.badge.width}
+        height={entry.badge.height}
+        size={size}
+        alt={
+          entry.badge.kind === "certificate"
+            ? t("certificateImageAlt", { name: entry.name })
+            : t("certificateBadgeAlt", { name: entry.name })
+        }
+        enlargeLabel={t("certificateEnlarge", { name: entry.name })}
+        closeLabel={t("certificatePreviewClose")}
+        verifyUrl={entry.verifyUrl}
+        verifyText={t("certificateVerify")}
+        verifyLabel={t("certificateVerifyLabel", { name: entry.name })}
+        newTabHint={newTabHint}
+      />
+    ) : null;
+
+  const issuedOn = (entry: CertificateEntry) =>
+    entry.issued ? (
+      <time dateTime={entry.issued}>
+        {format.dateTime(new Date(`${entry.issued}T00:00:00Z`), ISSUED_FORMAT)}
+      </time>
+    ) : null;
+
+  const verifyLink = (entry: CertificateEntry) =>
+    entry.verifyUrl ? (
+      <a
+        href={entry.verifyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="link-action tap-target self-start"
+        {...outboundEvent(entry.verifyUrl)}
+      >
+        {/* The repeated word is what a sighted reader sees; the accessible
+            name is the sr-only span, which names the credential. */}
+        <span aria-hidden="true">{t("certificateVerify")}</span>
+        <span className="sr-only">
+          {t("certificateVerifyLabel", { name: entry.name })}
+        </span>
+        <NewTabHint text={newTabHint} />
+      </a>
+    ) : null;
+
+  const summary = (entry: CertificateEntry) => (
+    <>
+      <p className="text-sm font-medium leading-snug">{entry.name}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        {entry.keywords[locale].join(KEYWORD_SEPARATOR)}
+      </p>
+      {entry.issued ? <p className="meta-label">{issuedOn(entry)}</p> : null}
+    </>
+  );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {featured.map((entry) => (
+        <article
+          key={entry.name}
+          className="surface-panel grid gap-6 p-4 sm:p-6 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-center lg:gap-10"
+        >
+          {preview(entry, "document")}
+          <div className="flex min-w-0 flex-col gap-5">
+            <div className="space-y-1">
+              <p className="meta-label normal-case tracking-normal">
+                {entry.issuer}
+              </p>
+              <h3 className="text-xl font-semibold leading-snug tracking-tight">
+                {entry.name}
+              </h3>
+            </div>
+            <dl className="grid gap-4 text-sm leading-relaxed sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <dt className="meta-label">{t("certificateTopics")}</dt>
+                <dd className="mt-1">
+                  {entry.keywords[locale].join(KEYWORD_SEPARATOR)}
+                </dd>
+              </div>
+              {entry.issued ? (
+                <div>
+                  <dt className="meta-label">{t("certificateIssued")}</dt>
+                  <dd className="mt-1">{issuedOn(entry)}</dd>
+                </div>
+              ) : null}
+              {entry.credentialId ? (
+                <div>
+                  <dt className="meta-label">{t("certificateCredentialId")}</dt>
+                  <dd className="mt-1 font-mono">{entry.credentialId}</dd>
+                </div>
+              ) : null}
+            </dl>
+            {verifyLink(entry)}
+          </div>
+        </article>
+      ))}
+
       {groups.map((group) => (
-        <div key={group.id} className="space-y-3">
-          <h3 className="meta-label normal-case tracking-normal">
+        <div key={group.id} className="space-y-4">
+          <h3 className="text-base font-semibold tracking-tight">
             {group.issuer}
           </h3>
-          <ul className="grid gap-x-8 md:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {group.entries.map((entry) => (
               <li
                 key={entry.name}
-                className="flex items-start gap-4 border-t border-border py-4"
+                className="surface-panel flex gap-4 p-4 sm:flex-col sm:p-5"
               >
-                {entry.badge ? (
-                  <CredentialPreview
-                    name={entry.name}
-                    src={entry.badge.src}
-                    width={entry.badge.width}
-                    height={entry.badge.height}
-                    alt={badgeAlt(entry)}
-                    enlargeLabel={t("certificateEnlarge", { name: entry.name })}
-                    closeLabel={t("certificatePreviewClose")}
-                    verifyUrl={entry.verifyUrl}
-                    verifyText={t("certificateVerify")}
-                    verifyLabel={t("certificateVerifyLabel", {
-                      name: entry.name,
-                    })}
-                    newTabHint={newTabHint}
-                  />
-                ) : (
-                  /* The slot keeps its width whether or not there is artwork,
-                     so the names stay aligned down the whole section. */
-                  <div className="h-16 w-24 shrink-0" />
-                )}
-
-                <div className="min-w-0 flex-1 space-y-1">
-                  <p className="text-sm leading-relaxed">{entry.name}</p>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {entry.keywords[locale].join(KEYWORD_SEPARATOR)}
-                  </p>
-                  {entry.issued ? (
-                    <p className="meta-label">
-                      <time dateTime={entry.issued}>
-                        {format.dateTime(
-                          new Date(`${entry.issued}T00:00:00Z`),
-                          ISSUED_FORMAT
-                        )}
-                      </time>
-                    </p>
-                  ) : null}
-                  {entry.credentialId ? (
-                    <p className="font-mono text-xs text-muted-foreground">
-                      {t("certificateCredentialId", { id: entry.credentialId })}
-                    </p>
-                  ) : null}
-                  {entry.verifyUrl ? (
-                    <a
-                      href={entry.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-action tap-target"
-                      {...outboundEvent(entry.verifyUrl)}
-                    >
-                      {/* The repeated word "Verify"/"Doğrula" is what a
-                          sighted reader sees down the whole list; the
-                          accessible name is the sr-only span below, which
-                          names the credential (SC 2.5.3, see the file-level
-                          comment). */}
-                      <span aria-hidden="true">{t("certificateVerify")}</span>
-                      <span className="sr-only">
-                        {t("certificateVerifyLabel", { name: entry.name })}
-                      </span>
-                      <NewTabHint text={newTabHint} />
-                    </a>
-                  ) : null}
+                {preview(entry, "badge")}
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  {summary(entry)}
+                  <div className="mt-auto">{verifyLink(entry)}</div>
                 </div>
               </li>
             ))}
           </ul>
         </div>
       ))}
+
+      {attended.length > 0 ? (
+        <div className="space-y-4">
+          <h3 className="text-base font-semibold tracking-tight">
+            {t("certificateAttendance")}
+          </h3>
+          <ul>
+            {attended.map((entry) => (
+              <li
+                key={entry.name}
+                className="flex gap-4 border-t border-border py-4"
+              >
+                {preview(entry, "compact")}
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  {summary(entry)}
+                  {verifyLink(entry)}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }

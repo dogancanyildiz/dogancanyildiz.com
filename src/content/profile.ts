@@ -23,7 +23,12 @@ export interface ExperienceEntry {
   company: string;
   location: string;
   period: string;
+  /** Still held today. The home page prints every current role. */
+  current?: true;
+  /** The home page prints bullets[0], so the strongest fact leads. */
   bullets: string[];
+  /** translationKey of the project pages this role links to. */
+  projects?: string[];
   stack: string[];
 }
 
@@ -141,6 +146,8 @@ export interface CertificateEntry {
    * their group, whatever their date.
    */
   participation?: true;
+  /** Shown first, on a wide card with the document itself. */
+  featured?: true;
   /** schema.org credentialCategory for the Person node's hasCredential list. */
   credentialCategory: "certificate" | "badge";
 }
@@ -468,14 +475,38 @@ export const skills: Record<Locale, SkillGroup[]> = {
 export const experience: Record<Locale, ExperienceEntry[]> = {
   en: [
     {
+      role: "Founder · Full Stack & AI Product Engineer",
+      company: "Dravcore",
+      location: "Konya",
+      period: "08/2025 - Present",
+      current: true,
+      bullets: [
+        "Dravcore is the software studio I publish my own products under. Stack Cargo, İkonia and Dravcore Mail are live today; product direction, releases and maintenance are mine.",
+        "Stack Cargo is a load planning platform. The placement engine I moved to Rust arranges the cargo inside the vehicle, and the browser shows the result as a 3D scene. It started at Divizyon under the name Cargo Pilot.",
+        "İkonia is a 3D web world that drives you around Konya. Its 61 places can be visited by keyboard, by touch or from the menu, in Turkish and English.",
+        "Dravcore Mail is a webmail client and admin panel running on top of an open source mail server. There is no public sign-up: people with a mailbox at Dravcore log in, and a company's administrator manages its mailboxes and aliases from the panel.",
+      ],
+      projects: ["stack-cargo", "ikonia"],
+      stack: [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "Node.js",
+        "Rust",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions",
+        "Coolify",
+      ],
+    },
+    {
       role: "Full Stack Developer",
       company: "BerrSoft Bilgi Teknolojileri",
       location: "İstanbul",
       period: "11/2024 - Present",
+      current: true,
       bullets: [
-        // The home page experience summary renders bullets[0], so the
-        // measurable delivery fact leads the list rather than the stack.
-        "5 production applications at BerrSoft came out of my hands. Architecture, API design, deployment and the maintenance after launch were all mine.",
+        "5+ production applications at BerrSoft came out of my hands. Architecture, API design, deployment and the maintenance after launch were all mine.",
         "The front end is Next.js and React, the back end Node.js/Express.js and PHP; I design the RESTful API that joins the two and consume it on the client.",
         "The database is a choice I make again on every project: MySQL, MongoDB, SQLite.",
         "Build and release are automated with GitHub Actions and Coolify; I push the Dockerized applications out to the company's own servers. Sprint boards and issue tracking live in ClickUp.",
@@ -518,12 +549,38 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
   ],
   tr: [
     {
+      role: "Founder · Full Stack & AI Product Engineer",
+      company: "Dravcore",
+      location: "Konya",
+      period: "08/2025 - Devam ediyor",
+      current: true,
+      bullets: [
+        "Dravcore, kendi ürünlerimi yayımladığım yazılım stüdyosu. Stack Cargo, İkonia ve Dravcore Mail bugün yayında; ürün yönü, yayın ve bakım bende.",
+        "Stack Cargo bir yük planlama platformu. Rust'a taşıdığım yerleştirme motoru yükü aracın içine diziyor, tarayıcı sonucu 3B sahnede gösteriyor. Divizyon'da Cargo Pilot adıyla başlamıştı.",
+        "İkonia, Konya'yı arabayla gezdiren 3B bir web dünyası. 61 mekân klavyeyle, dokunarak ya da menüden geziliyor; metinler Türkçe ve İngilizce.",
+        "Dravcore Mail, açık kaynak bir posta sunucusunun üstünde çalışan web mail istemcisi ve yönetim paneli. Herkese açık kayıt yok: Dravcore'da posta kutusu olan giriyor, firma yöneticisi kutuları ve takma adları panelden yönetiyor.",
+      ],
+      projects: ["stack-cargo", "ikonia"],
+      stack: [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "Node.js",
+        "Rust",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions",
+        "Coolify",
+      ],
+    },
+    {
       role: "Full Stack Developer",
       company: "BerrSoft Bilgi Teknolojileri",
       location: "İstanbul",
       period: "11/2024 - Devam ediyor",
+      current: true,
       bullets: [
-        "5 üretim uygulaması BerrSoft'ta benim elimden çıktı. Mimari, API tasarımı, yayın ve yayın sonrası bakım bendeydi.",
+        "BerrSoft'ta 5+ üretim uygulaması benim elimden çıktı. Mimari, API tasarımı, yayın ve yayın sonrası bakım bendeydi.",
         "Ön yüz Next.js ve React, arka yüz Node.js/Express.js ve PHP; ikisini birleştiren RESTful API'yi ben tasarlıyorum, istemci tarafında yine ben tüketiyorum.",
         "Veritabanı her projede yeniden verdiğim bir karar: MySQL, MongoDB, SQLite.",
         "Derleme ve yayın GitHub Actions ile Coolify üzerinde otomatik ilerliyor; Docker ile paketlenen uygulamaları şirketin kendi sunucularına ben çıkarıyorum. Sprint panosu ve iş takibi ClickUp'ta duruyor.",
@@ -547,8 +604,8 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
       location: "İstanbul",
       period: "06/2021 - 11/2024",
       bullets: [
-        "5'ten fazla müşteri projesinin arayüzü bendeydi: HTML, CSS, JavaScript ve Bootstrap ile duyarlı ve erişilebilir sayfalar yazdım.",
-        "10'dan fazla özel WordPress teması ve müşteriye özel siteyi aynı dönemde teslim ettim. Her biri mobil, tablet ve masaüstünde düzenini korumak zorundaydı.",
+        "5+ müşteri projesinin arayüzü bendeydi: HTML, CSS, JavaScript ve Bootstrap ile duyarlı ve erişilebilir sayfalar yazdım.",
+        "10+ özel WordPress teması ve müşteriye özel siteyi aynı dönemde teslim ettim. Her biri mobil, tablet ve masaüstünde düzenini korumak zorundaydı.",
       ],
       stack: ["HTML", "CSS", "JavaScript", "Bootstrap", "WordPress"],
     },
@@ -636,6 +693,7 @@ const certificateRecords: CertificateEntry[] = [
     group: "hackviser",
     issued: "2025-06-01",
     credentialId: "HV-CAPT-02TKGO4Q",
+    featured: true,
     verifyUrl: "https://hackviser.com/verify?id=HV-CAPT-02TKGO4Q",
     // Hackviser mints no badge emblem for this exam, so the artwork is the
     // certificate itself and the About page gives it a landscape slot.
@@ -872,18 +930,9 @@ export const certificates: Record<Locale, CertificateEntry[]> =
     tr: [...certificateRecords],
   });
 
+/** Newest start first: the About page draws this list as a timeline. */
 export const education: Record<Locale, EducationEntry[]> = {
   en: [
-    {
-      program: "Mathematics and Computer Science",
-      school: "Necmettin Erbakan University",
-      period: "09/2025 - 06/2028",
-      logo: {
-        src: "/images/schools/necmettin-erbakan-universitesi.png",
-        width: 300,
-        height: 300,
-      },
-    },
     {
       program: "Management Information Systems",
       school: "Anadolu University",
@@ -892,6 +941,16 @@ export const education: Record<Locale, EducationEntry[]> = {
         src: "/images/schools/anadolu-universitesi.svg",
         width: 861,
         height: 200,
+      },
+    },
+    {
+      program: "Mathematics and Computer Science",
+      school: "Necmettin Erbakan University",
+      period: "09/2025 - 06/2028",
+      logo: {
+        src: "/images/schools/necmettin-erbakan-universitesi.png",
+        width: 300,
+        height: 300,
       },
     },
     {
@@ -927,16 +986,6 @@ export const education: Record<Locale, EducationEntry[]> = {
   ],
   tr: [
     {
-      program: "Matematik ve Bilgisayar Bilimleri",
-      school: "Necmettin Erbakan Üniversitesi",
-      period: "09/2025 - 06/2028",
-      logo: {
-        src: "/images/schools/necmettin-erbakan-universitesi.png",
-        width: 300,
-        height: 300,
-      },
-    },
-    {
       program: "Yönetim Bilişim Sistemleri",
       school: "Anadolu Üniversitesi",
       period: "10/2026 - Devam ediyor",
@@ -944,6 +993,16 @@ export const education: Record<Locale, EducationEntry[]> = {
         src: "/images/schools/anadolu-universitesi.svg",
         width: 861,
         height: 200,
+      },
+    },
+    {
+      program: "Matematik ve Bilgisayar Bilimleri",
+      school: "Necmettin Erbakan Üniversitesi",
+      period: "09/2025 - 06/2028",
+      logo: {
+        src: "/images/schools/necmettin-erbakan-universitesi.png",
+        width: 300,
+        height: 300,
       },
     },
     {

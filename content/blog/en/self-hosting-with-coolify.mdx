@@ -3,6 +3,7 @@ title: How this site ships to my own server with Coolify
 slug: self-hosting-with-coolify
 translationKey: self-hosting-with-coolify
 date: 2026-08-20
+updated: 2026-12-26
 summary: A managed platform would have taken ten minutes. Here is what the Coolify pipeline I built instead does, and where it tripped me up.
 tags:
   - devops
@@ -16,7 +17,7 @@ Hosting this site on a managed platform would have taken ten minutes. Running it
 
 ## How the pipeline works
 
-The application is built by a multi stage Dockerfile with separate deps, builder and runner stages. The running container drops to a non root user and carries only the standalone output, the static assets and the public folder. Coolify, a self hosted, open source deployment platform, watches the repository through its GitHub App integration: every commit on the main branch triggers a deploy. Traefik sits in front and handles TLS termination and routing.
+The application is built by a multi stage Dockerfile with separate deps, builder and runner stages. The running container drops to a non root user and carries only the standalone output, the static assets and the public folder. Coolify, a self hosted, open source deployment platform, watches the repository through its GitHub App integration: once a commit on the main branch passes CI, [the production branch moves](/notes/coolify-deploy-after-ci) and the deploy starts by itself. Traefik sits in front and handles TLS termination and routing.
 
 ## Where it tripped me up
 

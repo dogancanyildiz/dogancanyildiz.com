@@ -202,10 +202,11 @@ describe("sitemap", () => {
   // adds an eighth static page and four notes: 8 x 2 + 8 x 2 + 5 x 2 +
   // 4 x 2 + 2 = 52. The changelog and setup pages (2026-12-08) make it 56,
   // and the blog tag pages (nine per locale) 74. Two more notes (2026-12-23)
-  // make it 78. A wrong count here is the cheapest place to catch a
-  // miscounted STATIC_PAGES entry or a project silently dropped from one
-  // locale.
-  it("lists exactly 78 urls: 10 static, 8 projects, 5 posts, 9 tags and 6 notes in both locales, plus 2 cv pdfs", async () => {
+  // make it 78. Two more notes (2026-12-26) make
+  // it 82. A wrong
+  // count here is the cheapest place to catch a miscounted STATIC_PAGES entry
+  // or a project silently dropped from one locale.
+  it("lists exactly 82 urls: 10 static, 8 projects, 5 posts, 9 tags and 8 notes in both locales, plus 2 cv pdfs", async () => {
     const sitemap = (await import("@/app/sitemap")).default;
     const { getNotes, getPostTags, getPosts, getProjects } =
       await import("@/lib/content");
@@ -214,11 +215,11 @@ describe("sitemap", () => {
     expect(getProjects("en")).toHaveLength(8);
     expect(getPosts("tr")).toHaveLength(5);
     expect(getPosts("en")).toHaveLength(5);
-    expect(getNotes("tr")).toHaveLength(6);
-    expect(getNotes("en")).toHaveLength(6);
+    expect(getNotes("tr")).toHaveLength(8);
+    expect(getNotes("en")).toHaveLength(8);
     expect(getPostTags("tr")).toHaveLength(9);
     expect(getPostTags("en")).toHaveLength(9);
-    expect(sitemap()).toHaveLength(78);
+    expect(sitemap()).toHaveLength(82);
   });
 
   it("lists every note with its translation as hreflang", async () => {

@@ -11,9 +11,8 @@ interface ExperienceSummaryProps {
 
 export async function ExperienceSummary({ locale }: ExperienceSummaryProps) {
   const t = await getTranslations({ locale, namespace: "home" });
-  const entries = experience[locale];
-  const latest = entries[0];
-  if (!latest) return null;
+  const current = experience[locale].filter((entry) => entry.current);
+  if (current.length === 0) return null;
 
   return (
     <section aria-labelledby="home-experience-heading" className="space-y-8">
@@ -32,22 +31,27 @@ export async function ExperienceSummary({ locale }: ExperienceSummaryProps) {
         }
       />
       <ul className="content-stack">
-        {/* A single row, so no number and no column for one. */}
-        <li className="content-entry grid-cols-1 hover:bg-transparent sm:grid-cols-1">
-          <ContentEntryBody className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="tag-pill">{latest.period}</span>
-              <span className="tag-pill">{latest.location}</span>
-            </div>
-            <h3 className="text-lg font-semibold leading-snug tracking-tight sm:text-xl">
-              {latest.role}
-            </h3>
-            <p className="meta-label">{latest.company}</p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {latest.bullets[0]}
-            </p>
-          </ContentEntryBody>
-        </li>
+        {/* Concurrent roles, not a sequence, so no number and no column. */}
+        {current.map((entry) => (
+          <li
+            key={`${entry.company}-${entry.period}`}
+            className="content-entry grid-cols-1 hover:bg-transparent sm:grid-cols-1"
+          >
+            <ContentEntryBody className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="tag-pill">{entry.period}</span>
+                <span className="tag-pill">{entry.location}</span>
+              </div>
+              <h3 className="text-lg font-semibold leading-snug tracking-tight sm:text-xl">
+                {entry.role}
+              </h3>
+              <p className="meta-label">{entry.company}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {entry.bullets[0]}
+              </p>
+            </ContentEntryBody>
+          </li>
+        ))}
       </ul>
     </section>
   );

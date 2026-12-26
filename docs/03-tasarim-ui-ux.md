@@ -1,6 +1,6 @@
 # Tasarım Yönü, UI/UX ve Frontend
 
-Durum: Uygulandı · Güncelleme: 2026-12-21 · Kapsam: dogancanyildiz.com
+Durum: Uygulandı · Güncelleme: 2026-12-26 · Kapsam: dogancanyildiz.com
 
 ## Kararlar
 
@@ -75,21 +75,33 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
 
 ### Marka paketi
 
-- **İşaret** (`src/components/brand/brand-mark.tsx`): DCY harfleri artı sağ
-  altta yeşil blok, harfler path'e çevrili, font yüklenmeden okunuyor. Tek
-  bileşen iki temayı karşılıyor: harfler `currentColor`, blok `fill-primary`.
-- **Lockup** (`brand-lockup.tsx`): işaret + ince dikey ayırıcı + isim + yeşil
-  mono tagline. 480px altında yalnızca işaret, isim `sr-only` kopyada.
+Kaynak: Figma "DCY Kişisel Marka", sayfa "01 · Logo". Vektörler oradan birebir
+alınır, kodda yeniden çizilmez.
+
+- **Kurallar:** yatay alanda ana logo, kare alanda monogram; çevresinde en az
+  imleç genişliği kadar boşluk; logoda yeşil yalnız imleçte; imleç yalnız site
+  başlığında yanıp söner. Renkler: mürekkep #16181B, kağıt #F2F3F5, zemin
+  #0A0C0F, yeşil #007041 (açık) ve #4FCC8D (koyu). Sitede harfler temanın metin
+  rengini alır.
+- **Ana logo** (`src/components/brand/brand-mark.tsx`): dar, kalın DCY ve
+  sağında harflerle aynı boyda dolu dikdörtgen imleç (296:100). Harfler path,
+  font yüklenmeden okunuyor. Tek bileşen iki temayı karşılıyor: harfler
+  `currentColor`, imleç `fill-primary`.
+- **Lockup** (`brand-lockup.tsx`): logo + ince dikey ayırıcı + isim + yeşil
+  mono tagline; Figma oranlarının 24px logoya ölçeklenmiş hali. 512px altında
+  yalnızca logo, isim `sr-only` kopyada.
   Header'da yeşil blok imleç gibi yanıp sönüyor (1.06s step-end,
   `prefers-reduced-motion` açıkken sabit); footer'da sabit.
 - **Header kontrolleri düz:** dil değiştirici kapsül değil, TR önce, aktif dil
   ortak "seçili" görünümünde (nötr alt çizgi). Mobil menüde ayrı başlık satırı
   yok, kapatma düğmesi menü düğmesinin yerinde; sekiz profil simgesi 4x2.
-- **Statik ikonlar:** `src/app/favicon.ico`, `icon.png`, `apple-icon.png`;
-  Apple ikonu opak (iOS saydam ikonu beyaza bindiriyor).
+- **Statik ikonlar:** `src/app/favicon.ico` (16/32/48), `icon.png` (192),
+  `apple-icon.png` (180): koyu zeminde monogram (üstte DC, altta Y ve kare).
+  Apple ikonu opak ve köşesiz (iOS saydam ikonu beyaza bindiriyor, köşeyi
+  kendisi yuvarlıyor).
 - **OG kartı** (`src/lib/seo/og-layout.tsx`): sol üstte yeşil Geist Mono
-  prompt satırı, ortada sayfa başlığı, sol altta isim ve unvan, arkada düşük
-  kontrastlı filigran. Bütün OG rotaları aynı düzeni çağırıyor.
+  prompt satırı, ortada sayfa başlığı, sol altta isim ve unvan, isim
+  satırının sağında ana logo, arkada düşük kontrastlı filigran. Bütün OG rotaları aynı düzeni çağırıyor.
 
 ### Sayfa parçaları
 
@@ -106,14 +118,17 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   e-posta bağlantılarını ve "bağlantıyı kopyala" düğmesini gösteriyor; sonuç
   `role="status"` bölgesinde duyuruluyor, pano yoksa kurtarma yolu düğmenin
   yanındaki mono URL.
-- **Sertifikalar** (`certificate-list.tsx`): verene göre gruplu, satır başında
-  64px rozet slotu, `md` ve üstünde iki sütun. Satırdaki tek bağlantı
-  "Doğrula". Rozet tıklanınca platformun `<dialog>`'u ile büyüyor
+- **Sertifikalar** (`certificate-list.tsx`): `featured` kayıt (CAPT) belge
+  görseliyle geniş kartta, değerlendirilen rozetler veren başlığı altında kart
+  ızgarasında (`sm` iki, `lg` dört sütun, rozet 96px), katılım rozetleri en
+  altta ayrı ve kartsız. Karttaki tek bağlantı "Doğrula". Görsel tıklanınca platformun `<dialog>`'u ile büyüyor
   (`showModal()`); dışarı tıklayınca kapanma ve `body` kaydırma kilidi elle
   yazılı, kilit `close` olayına bağlı değil (Chrome Escape sonrası olayı
-  göndermeyebiliyor). Eğitim satırlarında 40px okul amblemi slotu.
+  göndermeyebiliyor). Eğitim, başlangıcı en yeni olandan eskiye zaman çizgisi;
+  okul amblemi iki temada da beyaz zeminli kutuda.
 - **Hizmetler** (`/hizmetler`): `PageHeader` + `ServicesSubnav`, SSS
-  bölümü yerel `<details>` ile. Üç hizmet kart; güvenlik satılmadığı için kesik
+  bölümü yerel `<details>` ile, dört grupta. Üç hizmet kartı subgrid ile hizalı,
+  her hizmet gerçek işlere bağlanır, süreç ayrı panelde; güvenlik satılmadığı için kesik
   çizgili not, JSON-LD teklif listesinde de yok.
 - **Ölçüm:** izin bandı yok; Umami çerezsiz. Tracker'ı
   `src/components/umami-script.tsx` basıyor, özel olay adları
@@ -129,9 +144,6 @@ dokümanlarda ve testlerde geçen emekli sınıf adları derlenen CSS'e girer.
   kullanımında; h3/h4 seviyesine indirilmez.
 - **Yeşil artıkları.** PR'da `emerald`, `rgba(4,120,87` ve doğrudan hex renk
   taraması yapılır.
-- **Bilinen ödünleşme:** koyu temada Konya Teknik Üniversitesi amblemi
-  zayıflıyor; amblem dekoratif ve okul adı yanında yazılı, olduğu gibi
-  bırakıldı.
 - **CSS scroll-driven animations** Firefox'ta bayrak arkasında; böyle
   özellikler `@supports` ile progressive enhancement olarak kurulur.
 - **Kapak kuralı:** gerçek ekran görüntüsü olmayan projede görsel placeholder

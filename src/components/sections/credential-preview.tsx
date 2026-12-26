@@ -6,6 +6,21 @@ import { X } from "lucide-react";
 import { NewTabHint } from "@/components/ui/new-tab-hint";
 import { outboundEvent } from "@/lib/analytics-events";
 
+/**
+ * How much room the trigger gets on the page. `sizes` follows the class, so
+ * the optimizer is asked for the drawn width and not for the original.
+ */
+const SIZES = {
+  compact: { box: "size-16", sizes: "64px" },
+  badge: { box: "size-20 sm:size-24", sizes: "96px" },
+  document: {
+    box: "w-full",
+    sizes: "(min-width: 1024px) 448px, 90vw",
+  },
+} as const;
+
+export type CredentialPreviewSize = keyof typeof SIZES;
+
 export interface CredentialPreviewProps {
   /** Official credential name, printed under the enlarged artwork. */
   name: string;
@@ -13,6 +28,7 @@ export interface CredentialPreviewProps {
   /** Intrinsic size of the file, which both renders read for their box. */
   width: number;
   height: number;
+  size: CredentialPreviewSize;
   /** Alt text for the thumbnail, "{name} badge" or "{name} certificate". */
   alt: string;
   /** Already interpolated: "Enlarge {name}" / "Büyüt: {name}". */
@@ -28,14 +44,13 @@ export interface CredentialPreviewProps {
 }
 
 /**
- * The badge artwork on a certificate row, as a button that opens the same
- * file large enough to read.
+ * The artwork of a credential, as a button that opens the same file large
+ * enough to read.
  *
- * A 64px emblem is an ornament: the issuer's mark is recognisable but the
- * course name printed inside a CCNA badge, and every word of the Hackviser
- * certificate, are unreadable at that size. The artwork is the one thing on
- * the row a visitor cannot get at any other way, so it becomes the control
- * and the row keeps its "Verify" link as the way out to the issuer.
+ * At card size the issuer's mark is recognisable but the course name printed
+ * inside a CCNA badge is not. The artwork is the one thing on the card a
+ * visitor cannot get at any other way, so it becomes the control and the card
+ * keeps its "Verify" link as the way out to the issuer.
  *
  * The overlay is the platform's own <dialog>, opened with showModal(). That
  * buys Escape, the inert background, the top layer above every stacking
@@ -54,6 +69,7 @@ export function CredentialPreview({
   src,
   width,
   height,
+  size,
   alt,
   enlargeLabel,
   closeLabel,
@@ -127,23 +143,18 @@ export function CredentialPreview({
         type="button"
         onClick={open}
         aria-label={enlargeLabel}
-        // The slot keeps its width whether or not there is artwork, so the
-        // names stay aligned down the whole section.
-        className="tap-target flex h-16 w-24 shrink-0 cursor-pointer items-center justify-center rounded-md active:bg-accent"
+        className={`tap-target flex shrink-0 cursor-pointer items-center justify-center rounded-md active:bg-accent ${SIZES[size].box}`}
       >
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          // The row never shows more than 64 CSS px of this file, so the
-          // optimizer is asked for that and not for the 600px original.
-          sizes="64px"
-          // Badges are unframed on purpose: each PNG carries its own
-          // silhouette, and a border would draw a box around shapes that are
-          // not boxes. The landscape certificate gets the same 64px slot and
-          // letterboxes inside it.
-          className="h-16 w-auto max-w-full object-contain"
+          sizes={SIZES[size].sizes}
+          quality={90}
+          // Unframed on purpose: each badge PNG carries its own silhouette,
+          // and a border would draw a box around shapes that are not boxes.
+          className="h-auto max-h-full w-full rounded-md object-contain"
         />
       </button>
 

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { BRAND_MARK } from "@/components/brand/brand-mark";
 import type { Locale } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
@@ -133,6 +134,7 @@ export function OgCard({ locale, prompt, title }: OgCardProps) {
   // thing on it.
   const nameSize = heading ? 44 : 72;
   const roleSize = heading ? 22 : 30;
+  const markHeight = heading ? 40 : 56;
 
   return (
     <div
@@ -223,6 +225,8 @@ export function OgCard({ locale, prompt, title }: OgCardProps) {
           <div
             style={{
               display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
               fontFamily: SANS,
               fontWeight: 700,
               fontSize: nameSize,
@@ -232,6 +236,16 @@ export function OgCard({ locale, prompt, title }: OgCardProps) {
             }}
           >
             {person.name}
+            {/* Literal fills: satori resolves neither CSS variables nor
+                currentColor from a class, so BrandMark itself cannot draw. */}
+            <svg
+              viewBox={BRAND_MARK.viewBox}
+              height={markHeight}
+              width={markHeight * BRAND_MARK.aspectRatio}
+            >
+              <path fill={TEXT} fillRule="evenodd" d={BRAND_MARK.letters} />
+              <path fill={ACCENT} d={BRAND_MARK.cursor} />
+            </svg>
           </div>
           <div
             style={{

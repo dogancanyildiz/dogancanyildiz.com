@@ -4,6 +4,7 @@ slug: coolify-healthcheck-127-0-0-1
 translationKey: coolify-healthcheck-127-0-0-1
 category: devops
 date: 2026-12-08
+updated: 2026-12-26
 summary: Uygulama "Ready" diyordu, Coolify ise konteyneri sağlıksız sayıp yayını iptal ediyordu. Sorun Alpine'da localhost'un önce IPv6'ya çözülmesiydi.
 takeaways:
   - "Coolify arayüzünde sağlık kontrolü açıksa Dockerfile'daki HEALTHCHECK eziliyor; tersi değil."
@@ -21,7 +22,7 @@ sources:
     url: https://github.com/coollabsio/coolify/issues/7500
 ---
 
-Siteyi ilk kez Coolify ile yayına alırken günlükte uygulamanın "Ready" dediğini görüyordum. Coolify ise üç denemeden sonra konteyneri "unhealthy" sayıp yayını iptal ediyordu. Uygulama ayaktaydı, kontrol ona ulaşamıyordu.
+Siteyi ilk kez Coolify ile yayına alırken günlükte uygulamanın "Ready" dediğini görüyordum. Coolify ise üç denemeden sonra konteyneri "unhealthy" sayıp yayını iptal ediyordu. Uygulama ayaktaydı, kontrol ona ulaşamıyordu. Çözüm, Coolify'daki sağlık kontrolünün Host alanına `localhost` yerine `127.0.0.1` yazmaktı.
 
 ## İki ayrı sağlık kontrolü
 

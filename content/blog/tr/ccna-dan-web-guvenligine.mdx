@@ -3,6 +3,7 @@ title: CCNA, uygulamayı dışarı nasıl açtığımı değiştirdi
 slug: ccna-dan-web-guvenligine
 translationKey: ccna-dan-web-guvenligine
 date: 2026-06-10
+updated: 2026-12-26
 summary: CCNA'dan sonra en pahalıya patlayan örnek, yanlış başlıktan okunan bir hız sınırlayıcı oldu.
 tags:
   - network
@@ -16,7 +17,7 @@ tags:
 
 ## Uygulamada karşılığı
 
-Bu bakış açısı en çok yayın kararlarında işe yarıyor. Bir servisin dışarı hangi portu açtığı, ters vekil sunucunun hangi başlıkları ilettiği ve gerçek ziyaretçi adresinin nereden okunduğu, uygulama kodundan bağımsız görünen ama doğrudan güvenliği belirleyen kararlar. Örneğin bir hız sınırlayıcının anahtarını, istemcinin kendisinin doldurabildiği X-Forwarded-For gibi yanlış bir başlıktan okumak, tüm ziyaretçileri tek bir kovaya düşürür ve korumayı sessizce işe yaramaz hale getirir.
+Bu bakış açısı en çok yayın kararlarında işe yarıyor. Bir servisin dışarı hangi portu açtığı, ters vekil sunucunun hangi başlıkları ilettiği ve gerçek ziyaretçi adresinin nereden okunduğu, uygulama kodundan bağımsız görünen ama doğrudan güvenliği belirleyen kararlar. Örneğin bir hız sınırlayıcının anahtarını, istemcinin kendisinin doldurabildiği X-Forwarded-For gibi bir başlıktan okumak, saldırgana her istekte yeni bir kimlik verir ve korumayı sessizce işe yaramaz hale getirir. Vekilin adresini okumak ise bütün ziyaretçileri tek bir kovaya düşürür. Doğru başlığı nasıl seçtiğimi [gerçek istemci IP'si yazısında](/yazilar/cloudflare-traefik-arkasinda-gercek-istemci-ip) anlattım.
 
 ## Alt ağ bilmenin faydası
 

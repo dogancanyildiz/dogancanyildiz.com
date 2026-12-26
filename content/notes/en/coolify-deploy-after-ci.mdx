@@ -1,0 +1,75 @@
+---
+title: "How to make Coolify deploy only when CI is green"
+slug: coolify-deploy-after-ci
+translationKey: coolify-deploy-after-ci
+category: devops
+date: 2026-12-26
+summary: Coolify deploys every push to the branch it watches and does not wait for tests. The fix is a production branch that only a passing CI moves.
+takeaways:
+  - "Coolify watches the production branch instead of main; only CI moves that branch, and nobody commits to it by hand."
+  - "When CI is red, production stays where it is and the last good version keeps running."
+  - "Don't pass force to updateRef, so the branch can only move forward."
+terms:
+  - term: Auto Deploy
+    definition: "The Coolify setting that starts a new deploy by itself when the connected branch gets a push."
+  - term: Fast-forward
+    definition: "Moving a branch to a commit that directly continues it, without a new merge."
+  - term: GITHUB_TOKEN
+    definition: "The temporary key GitHub Actions creates for each job, with permissions set in the workflow."
+sources:
+  - title: "Coolify: Automatic Deployments"
+    url: https://coolify.io/docs/applications/deployments/automatic-deployments
+  - title: "GitHub REST API: Git references"
+    url: https://docs.github.com/en/rest/git/refs
+  - title: "GitHub: GITHUB_TOKEN"
+    url: https://docs.github.com/en/actions/concepts/security/github_token
+  - title: "This site's repository: ci.yml"
+    url: https://github.com/dogancanyildiz/dogancanyildiz.com/blob/main/.github/workflows/ci.yml
+---
+
+Point Coolify at a separate `production` branch instead of `main`, and let only CI move that branch. Auto Deploy starts a deploy when the watched branch gets a push; it does not wait for test results. If it watches `main`, a commit can go live while CI is turning red on it.
+
+## The last job in CI
+
+On this site, `ci.yml` ends with a `publish` job. Because of the `needs` line, it does not start until the quality checks and the Docker image have passed:
+
+```yaml
+publish:
+  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  needs: [checks, docker]
+  runs-on: ubuntu-latest
+  permissions:
+    contents: write
+  steps:
+    - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        script: |
+          await github.rest.git.updateRef({ ...context.repo, ref: 'heads/production', sha: context.sha })
+```
+
+`checks` and `docker` are the job names in this repository, so swap in your own. `force` is missing on purpose: by default GitHub accepts only an update that moves forward, so the branch can't slip back to an old commit by accident.
+
+## Why not a webhook?
+
+Calling Coolify's deploy URL at the end of CI works too. That route means storing a Coolify key in GitHub as a secret. The branch route adds no new secret, and a look at the `production` branch tells you which commit was sent out.
+
+## Two details when you set it up
+
+`updateRef` moves an existing branch and does not create one. Create the branch by hand once, then set the application's branch to `production` in Coolify:
+
+```bash
+git push origin main:refs/heads/production
+```
+
+The second one: a push made with `GITHUB_TOKEN` does not trigger other GitHub workflows. If you have a workflow that listens to `production` with `on: push`, it won't run. Coolify listens to the webhook of its own GitHub App, so this limit does not affect it.
+
+## How to check yours
+
+Once CI on `main` has finished, both branches should show the same commit:
+
+```bash
+git fetch origin
+git rev-parse origin/main origin/production
+```
+
+If the two lines differ, CI is either still running or red. This only shows that a deploy was requested; whether the new version really came up is a question for the [health check](/notes/coolify-healthcheck-127-0-0-1). The rest of the pipeline is in the [Coolify post](/blog/self-hosting-with-coolify).

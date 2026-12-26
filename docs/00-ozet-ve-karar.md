@@ -18,7 +18,7 @@ kapsam dışı bırakılanlar. Konu ayrıntıları numaralı dokümanlarda, aç�
 - Sayfalar: ana sayfa, Hakkımda, Projeler (liste ve Tech stack görünümü, yıla
   göre gruplu), Yazılar ve etiket sayfaları, Notlar, Hizmetler, İletişim,
   Gizlilik, Değişiklikler, Kurulum.
-- İçerik iki dilde: sekiz proje case study'si, beş yazı, dört not. Velite ile
+- İçerik iki dilde: sekiz proje case study'si, beş yazı, sekiz not. Velite ile
   build zamanında MDX; profil, deneyim ve sertifika verisi
   `src/content/profile.ts`'te.
 - Posta sahibinin Mailcow sunucusundan SMTP ile gidiyor; ölçüm merkezi

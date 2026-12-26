@@ -17,10 +17,10 @@ export function layoutUmamiTag(): UmamiTag | null {
  * The tracker itself, rendered straight into the prerendered document.
  *
  * Since 2026-09-03 it loads without asking. Umami as it is configured here
- * sets no cookie and stores no IP address: a unique visitor is a hash of a
- * daily rotating salt that is worthless the next day, so there is nothing to
- * consent to and nothing to withdraw. The banner, the stored choice and the
- * client side injection that went with them are gone; see
+ * sets no cookie and stores no IP address. The IP is still processed for a
+ * moment: a unique visitor is a hash of it, the user agent and a salt that
+ * rotates monthly. The legal basis is legitimate interest, not consent
+ * (docs/09-guvenlik.md), so there is no banner; see
  * src/app/[lang]/privacy/page.tsx for what the visitor is told.
  *
  * A plain `defer` script rather than next/script: the tag is a static
