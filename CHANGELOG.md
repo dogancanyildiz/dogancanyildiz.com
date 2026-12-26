@@ -10,6 +10,19 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-26
+
+### Features
+
+- `6ad9848` marka kiti sayfası ve logo indirmeleri (#243)
+
+### Other
+
+- `802cef0` **release**: sync version v0.24.0 (#241)
+- `2018be5` üç yeni yazı, IMAP notu, telefon ve saklama süresi (#240)
+
+**Tam değişiklik listesi**: [v0.24.0...v0.25.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...v0.25.0)
+
 ## [0.24.0] - 2026-12-26
 
 ### Features
@@ -535,7 +548,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.25.0...HEAD
+[0.25.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.21.0...v0.22.0
