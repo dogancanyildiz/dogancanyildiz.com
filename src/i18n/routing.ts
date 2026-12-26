@@ -76,6 +76,10 @@ export const pathnames = {
     tr: "/kurulum",
     en: "/setup",
   },
+  "/brand": {
+    tr: "/marka",
+    en: "/brand",
+  },
   "/coming-soon": "/coming-soon",
   "/updating": "/updating",
   "/feed.xml": "/feed.xml",

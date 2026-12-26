@@ -60,7 +60,8 @@
     "lastUpdated": "Last updated {date}",
     "privacy": "Privacy",
     "changelog": "Changelog",
-    "setup": "Setup"
+    "setup": "Setup",
+    "brandKit": "Brand kit"
   },
   "about": {
     "title": "About",
@@ -214,6 +215,61 @@
       "copilot": "The agent I use for GitHub side chores and short research."
     },
     "herdrProject": "Herdr Agent HQ."
+  },
+  "brandKit": {
+    "title": "Brand kit",
+    "description": "DCY is the personal brand of Doğan Can YILDIZ: the initials of the name and a terminal cursor. The logo files are on this page as SVG and PNG.",
+    "versions": {
+      "light": "Light ground",
+      "dark": "Dark ground",
+      "black": "Single colour, black",
+      "white": "Single colour, white"
+    },
+    "logo": {
+      "title": "Main logo",
+      "description": "For the site header, the footer and other horizontal spaces."
+    },
+    "lockup": {
+      "title": "Logo with name",
+      "description": "Logo, divider, name and role. The text is converted to outlines, so no font has to be installed."
+    },
+    "monogram": {
+      "title": "Monogram",
+      "description": "For the tab icon, the profile picture and other square spaces."
+    },
+    "icon": {
+      "title": "Icon and profile",
+      "description": "The monogram on the dark ground.",
+      "icon": "App and tab icon",
+      "profile": "Profile picture"
+    },
+    "colors": {
+      "title": "Colours",
+      "description": "One click on a code selects all of it.",
+      "ink": "Ink",
+      "paper": "Paper",
+      "ground": "Ground",
+      "greenLight": "Green, light theme",
+      "greenDark": "Green, dark theme"
+    },
+    "fonts": {
+      "title": "Type",
+      "description": "Both typefaces are distributed under the <ofl>SIL Open Font License</ofl>.",
+      "sans": "Headings and body text",
+      "mono": "The role line, labels, and data such as dates and versions"
+    },
+    "rules": {
+      "title": "Rules",
+      "place": "Use the main logo in horizontal spaces and the monogram in square ones.",
+      "space": "Leave clear space around the logo, at least as wide as the cursor.",
+      "green": "In the main logo and the monogram, only the cursor is green.",
+      "blink": "The cursor blinks only in the header of this site and stays steady everywhere else.",
+      "alter": "Do not stretch, rotate or recolour it."
+    },
+    "usage": {
+      "title": "Permission to use",
+      "body": "You can use these files without asking when you write about this site, my projects or me. They may not be used in a way that suggests a partnership or an endorsement."
+    }
   },
   "changelog": {
     "title": "Changelog",

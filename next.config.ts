@@ -143,11 +143,12 @@ function staticSecurityHeaders() {
 }
 
 /**
- * Neither /cv nor /fonts/og uses content hashed file names: the CV keeps the
- * same path when the owner ships a new revision and the vendored OG fonts are
+ * None of /cv, /brand and /fonts/og uses content hashed file names: the CV keeps the
+ * same path when the owner ships a new revision, so do the logo files, and the
+ * vendored OG fonts are
  * overwritten in place by scripts/vendor-fonts.mjs. immutable plus a one year
  * max-age would therefore pin a stale file in browser caches with no way to
- * bust it, so both get a one day max-age instead. The Next build output under
+ * bust it, so all get a one day max-age instead. The Next build output under
  * /_next/static is hashed and already ships immutable from the framework.
  */
 const ONE_DAY_CACHE = {
@@ -309,6 +310,7 @@ const nextConfig: NextConfig = {
       // Title, Author and Lang in its own metadata so a search result shows
       // the person and the edition rather than the file name.
       { source: "/cv/:path*", headers: [ONE_DAY_CACHE] },
+      { source: "/brand/:path*", headers: [ONE_DAY_CACHE] },
       { source: "/fonts/:path*", headers: [ONE_DAY_CACHE] },
       // The icons are static files under src/app (favicon.ico, icon.png,
       // apple-icon.png), not the generated routes they replaced. Next writes

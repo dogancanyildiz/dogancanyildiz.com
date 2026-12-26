@@ -24,6 +24,7 @@ const LANG_ROUTES = [
   "src/app/[lang]/blog/[slug]/page.tsx",
   "src/app/[lang]/contact/page.tsx",
   "src/app/[lang]/privacy/page.tsx",
+  "src/app/[lang]/brand/page.tsx",
   "src/app/[lang]/coming-soon/page.tsx",
   "src/app/[lang]/updating/page.tsx",
   "src/app/[lang]/opengraph-image.tsx",

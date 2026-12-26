@@ -87,10 +87,10 @@ describe("strict transport security", () => {
 });
 
 describe("asset caching", () => {
-  it("caches the cv and the vendored og fonts for a day", async () => {
+  it("caches the cv, the brand files and the vendored og fonts for a day", async () => {
     const { forSource } = await loadHeaders("production");
 
-    for (const source of ["/cv/:path*", "/fonts/:path*"]) {
+    for (const source of ["/cv/:path*", "/brand/:path*", "/fonts/:path*"]) {
       expect(value(forSource(source), "Cache-Control")).toBe(
         "public, max-age=86400"
       );
