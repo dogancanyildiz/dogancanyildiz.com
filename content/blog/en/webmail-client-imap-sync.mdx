@@ -1,0 +1,111 @@
+---
+title: "Building a webmail client: IMAP sync"
+slug: webmail-client-imap-sync
+translationKey: webmail-imap-sync
+date: 2026-12-26
+summary: "The hard part of writing your own webmail client is sync. Here are the UID, QRESYNC, IDLE and cache decisions behind Dravcore Mail."
+tags:
+  - network
+---
+
+## How do you set up IMAP sync?
+
+IMAP sync means keeping a local copy of the folders on the server up to date. A solid setup rests on three things: identify every message by UIDVALIDITY and UID, ask only for what changed since the last MODSEQ you saw, and use IDLE to wait for new mail. The real mail stays on the server, and the client stores headers so the list is fast.
+
+Dravcore Mail is a webmail client that runs on top of an open source mail server. It talks to the server over IMAP. So you don't have to touch the mail server to replace the interface; an application that speaks standard IMAP is enough. Drawing the screen is the easier half. The harder one is keeping what is on the screen the same as what is on the server.
+
+## Why not ask IMAP on every request?
+
+Going to IMAP on every click is the first idea that comes to mind, and it works for a small mailbox. Once search, conversation view, several tabs and notifications come in, it is no longer enough. Dravcore Mail puts a cache in between:
+
+| What | Where |
+| --- | --- |
+| The mail itself | The mail server |
+| Headers, flags, a short preview | Postgres |
+| The body | Not stored, fetched over IMAP when the message is opened |
+
+This split also makes mistakes cheaper. If the cache goes bad, it can be deleted and rebuilt, because the server is the only source of truth.
+
+## What identifies a message?
+
+The first candidate is the `Message-ID` header, and it is the wrong answer. The sender writes that header, so it can be missing or repeated. A copy of the same message in a second folder carries the same value too.
+
+IMAP's own identity is the combination of folder, UIDVALIDITY and UID. The UID is a number that grows within a folder. UIDVALIDITY tells you whether those numbers still hold: if it changed, every UID you have has lost its meaning and the folder is scanned again.
+
+This has a consequence: when a message moves to another folder, its UID changes. If you use the UID as your application's identity, every move looks like one message deleted and a new one received. So Dravcore Mail gives each message an id of its own and keeps "this UID in this folder" in a separate location table. A move changes the location, and the message keeps its id.
+
+## Asking only for the difference: QRESYNC and CONDSTORE
+
+Reading a folder with tens of thousands of messages from the start every time is wasteful. [RFC 7162](https://www.rfc-editor.org/rfc/rfc7162.html) defines two extensions that give every change a growing number, the MODSEQ. Depending on what the server supports, there are three paths:
+
+| Path | Flag changes | Deleted messages |
+| --- | --- | --- |
+| QRESYNC | Arrive when the folder is opened | Arrive when the folder is opened |
+| CONDSTORE | Requested with `CHANGEDSINCE` | UID lists are compared |
+| Neither | All flags are read | UID lists are compared |
+
+On the Node side it uses [ImapFlow](https://imapflow.com/). The CONDSTORE path is short with it:
+
+```ts
+const box = await client.mailboxOpen("INBOX", { readOnly: true });
+
+if (String(box.uidValidity) !== saved.uidValidity) {
+  await resetFolder(); // the old UIDs are void
+} else {
+  const changes = client.fetch(
+    "1:*",
+    { uid: true, flags: true },
+    { uid: true, changedSince: BigInt(saved.modseq) }
+  );
+  for await (const message of changes) {
+    await saveFlags(message.uid, [...(message.flags ?? [])]);
+  }
+}
+```
+
+`readOnly` is deliberate: a sync must not mark a message as read or change the state of the folder. For new mail, it searches from the last known UID onwards. There is a small trap in that search, and it got its own note: [why an IMAP `n:*` search returns a message you already have](/notes/imap-uid-search-last-message).
+
+## What happens if it stops halfway?
+
+The connection will drop in the middle of a sync at some point. Two rules keep that from being a problem.
+
+First, the MODSEQ saved for a folder moves forward only when everything is done. A pass that stopped halfway starts again from the same point, writes some rows twice, and does no harm. Doing it the other way round, moving the cursor first, would lose the messages in between for good.
+
+The second is a count. If the number of messages stored locally plus the new ones does not equal the number the server reports, the full UID list is compared. One cheap addition catches a folder that would otherwise stay incomplete without anyone noticing.
+
+The first sync of a large folder also goes from newest to oldest. The user sees recent mail right away, and the older messages follow.
+
+## How does new mail show up right away?
+
+The IMAP [IDLE](https://www.rfc-editor.org/rfc/rfc2177) command keeps the connection open, and the server announces changes by itself. But IDLE listens to one folder only. A separate connection for every folder would put needless load on the server, so the arrangement is this:
+
+- One main connection per account waits with IDLE on the inbox.
+- A second connection for user actions opens when it is needed and closes when idle.
+- Other folders are polled every minute or two while the user is active, and every 15 minutes otherwise.
+- A lost connection is retried at randomised intervals that grow from 1 second to 5 minutes.
+
+The randomness matters: when the mail server restarts, it keeps all accounts from coming back in the same second. If the login is refused, there is no retry, because waiting does not fix a wrong password.
+
+## How does the browser learn what changed?
+
+The same idea of asking for the difference is used a second time, now between the API and the browser. Every change in an account gets a sequence number. Over an open connection the server only says "something changed", and the browser asks for everything after the last number it has. If that number is too old, the API answers 410 and the client loads from scratch. The model comes from the `/changes` approach in [JMAP](https://www.rfc-editor.org/rfc/rfc8620.html).
+
+The user's own actions don't wait either. An archived message leaves the list at once, the action goes into a queue, and it is applied to IMAP in the background. One detail is critical: a message with an action still in the queue is left out of any sync that arrives in the meantime. Otherwise the server's state, still the old one, would bring the message you just archived back into the list. If the action fails for good, the change is rolled back and the user is told.
+
+## Why is incoming mail untrusted input?
+
+The IMAP server may be yours, but you did not write the mail. Headers can be missing, broken or strange on purpose. If the date of a message cannot be read, Dravcore Mail does not drop the message; it leaves the field empty and stores the rest. Sorting does not follow the `Date` header the sender wrote either, but the moment the server received the message (INTERNALDATE). Otherwise mail from a sender with a wrong clock would stick to the top of the list or sink to the bottom.
+
+The database has rules of its own. Postgres does not accept a NUL character in a text column, so a single message with one in its subject can stop a whole batch from being written. That is why text is cleaned before it is stored. The general rule: one broken message in a folder must not keep the others from showing up.
+
+## Keep two copies from colliding during a deploy
+
+While a new version goes out, the old and the new container run side by side for a short time. If both try to sync the same account, the number of connections doubles and two sides write to the same rows. In Dravcore Mail every account has one owner, and a Postgres advisory lock guarantees it: a process that cannot get the lock skips the account and tries again on the next scan.
+
+When the old process gets the shutdown signal, it closes its IMAP sessions properly and releases the locks. The new one takes the accounts over at intervals, so the mail server does not see a wave of logins on every deploy.
+
+## Is it worth writing your own client?
+
+If all you need is webmail, no: a ready-made interface such as Roundcube will do. Writing your own makes sense when the interface and the flow have to be yours. In that case, spend your time on sync before the screens; the decisions above are the hardest ones to add later.
+
+This application also runs on [the Coolify setup I use for deployments](/blog/self-hosting-with-coolify). If you need something similar, you can reach me through the [services](/services) page.

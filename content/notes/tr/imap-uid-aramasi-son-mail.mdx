@@ -1,0 +1,62 @@
+---
+title: "IMAP'te n:* araması neden eski maili getirir?"
+slug: imap-uid-aramasi-son-mail
+translationKey: imap-uid-search-last-message
+category: web
+date: 2026-12-26
+summary: "Son UID'den sonrasını isteyen arama, yeni mail yokken bile sonuç döndürür. Bu bir IMAP kuralı ve çözümü tek satırlık bir süzgeç."
+takeaways:
+  - "UID SEARCH UID 43:* sorgusu, en büyük UID 42 olsa bile 42'yi döndürür."
+  - "Sonucu her zaman bildiğiniz son UID ile süzün; yoksa her turda aynı mail yeni sanılır."
+  - "Süzgeç yalnız UIDVALIDITY değişmediyse anlamlıdır; değiştiyse klasör baştan taranır."
+terms:
+  - term: UID
+    definition: "Bir mailin klasör içindeki artan numarası. Mail başka klasöre taşınınca değişir."
+  - term: UIDVALIDITY
+    definition: "Klasördeki UID'lerin hâlâ geçerli olup olmadığını gösteren değer; değişirse eski UID'ler kullanılamaz."
+  - term: Sıra kümesi
+    definition: "IMAP'te mesajları seçen ifade: 4,7:9 ya da 43:* gibi. Yıldız, klasördeki en büyük numara demek."
+sources:
+  - title: "RFC 9051: IMAP4rev2"
+    url: https://www.rfc-editor.org/rfc/rfc9051.html
+  - title: "ImapFlow belgeleri"
+    url: https://imapflow.com/
+---
+
+IMAP'te `43:*` ifadesi "43 ve sonrası" anlamına gelmez. Yıldız klasördeki en büyük UID'nin yerine geçer ve aralığın yönü önemsizdir. Son mailin UID'si 42 ise ifade `43:42` olur, sunucu bunu `42:43` gibi okur ve elinizde zaten olan 42'yi döndürür.
+
+## Kural nerede yazıyor?
+
+[RFC 9051](https://www.rfc-editor.org/rfc/rfc9051.html) bunu açıkça söylüyor: `559:*` gibi bir aralık, 559 verilmiş bütün UID'lerden büyük olsa bile klasördeki son mesajı kapsar. Klasör boş değilse yıldızlı her aralık en az bir mesaj eşler. Yani sunucu doğru çalışıyor.
+
+Yeni mail arayan bir istemcide bunun etkisi kolay gözden kaçar. Yeni mail geldiğinde her şey doğru görünür. Gelmediğinde ise son mail her yoklamada bir kez daha "yeni" diye döner: aynı mail yeniden indirilebilir ya da aynı bildirim tekrar gidebilir.
+
+## Tek satırlık süzgeç
+
+[ImapFlow](https://imapflow.com/) ile:
+
+```ts
+const found =
+  (await client.search({ uid: `${lastUid + 1}:*` }, { uid: true })) || [];
+const fresh = found.filter((uid) => uid > lastUid);
+```
+
+Çözüm ikinci satır. `|| []` da gerekli, çünkü `search` başarısız olursa dizi yerine `false` döner.
+
+## Nasıl doğrulanır
+
+Kendi test kutunuzda IMAP oturumu açın, `INBOX`'ı seçin ve var olmayan büyük bir UID isteyin:
+
+```bash
+openssl s_client -quiet -crlf -connect mail.example.org:993
+```
+
+```text
+a1 LOGIN kullanici parola
+a2 EXAMINE INBOX
+a3 UID SEARCH UID 999999999:*
+```
+
+Klasörde mail varsa `* SEARCH` satırında tek bir numara görürsünüz: son mailin UID'si. `EXAMINE` klasörü salt okunur açar, denemeniz hiçbir maili okundu yapmaz.
+
+Bu süzgecin içinde durduğu eşitleme düzenini, UIDVALIDITY ve MODSEQ ile birlikte [web posta istemcisi yazısında](/yazilar/web-posta-istemcisi-imap-esitleme) anlattım.
