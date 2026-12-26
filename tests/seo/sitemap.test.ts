@@ -27,6 +27,8 @@ describe("sitemap", () => {
     expect(urls).toContain("https://dogancanyildiz.com/en/changelog");
     expect(urls).toContain("https://dogancanyildiz.com/kurulum");
     expect(urls).toContain("https://dogancanyildiz.com/en/setup");
+    expect(urls).toContain("https://dogancanyildiz.com/marka");
+    expect(urls).toContain("https://dogancanyildiz.com/en/brand");
     expect(urls).not.toContain("https://dogancanyildiz.com/coming-soon");
     expect(urls).not.toContain("https://dogancanyildiz.com/en/coming-soon");
     expect(urls).not.toContain("https://dogancanyildiz.com/updating");
@@ -203,10 +205,11 @@ describe("sitemap", () => {
   // 4 x 2 + 2 = 52. The changelog and setup pages (2026-12-08) make it 56,
   // and the blog tag pages (nine per locale) 74. Two more notes (2026-12-23)
   // make it 78. Two more notes (2026-12-26) make
-  // it 82; three posts, a note and the threejs tag the same day make it 92. A wrong
+  // it 82; three posts, a note and the threejs tag the same day make it 92,
+  // and the brand kit page 94. A wrong
   // count here is the cheapest place to catch a miscounted STATIC_PAGES entry
   // or a project silently dropped from one locale.
-  it("lists exactly 92 urls: 10 static, 8 projects, 8 posts, 10 tags and 9 notes in both locales, plus 2 cv pdfs", async () => {
+  it("lists exactly 94 urls: 11 static, 8 projects, 8 posts, 10 tags and 9 notes in both locales, plus 2 cv pdfs", async () => {
     const sitemap = (await import("@/app/sitemap")).default;
     const { getNotes, getPostTags, getPosts, getProjects } =
       await import("@/lib/content");
@@ -219,7 +222,7 @@ describe("sitemap", () => {
     expect(getNotes("en")).toHaveLength(9);
     expect(getPostTags("tr")).toHaveLength(10);
     expect(getPostTags("en")).toHaveLength(10);
-    expect(sitemap()).toHaveLength(92);
+    expect(sitemap()).toHaveLength(94);
   });
 
   it("lists every note with its translation as hreflang", async () => {

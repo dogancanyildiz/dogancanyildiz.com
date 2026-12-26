@@ -114,6 +114,11 @@ const PAGES: PageCase[] = [
     load: () => import("@/app/[lang]/privacy/page"),
   },
   {
+    name: "brand",
+    path: "/brand",
+    load: () => import("@/app/[lang]/brand/page"),
+  },
+  {
     name: "coming-soon",
     path: "/coming-soon",
     load: () => import("@/app/[lang]/coming-soon/page"),

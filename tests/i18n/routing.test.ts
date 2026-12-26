@@ -42,6 +42,10 @@ describe("i18n routing", () => {
       tr: "/kurulum",
       en: "/setup",
     });
+    expect(routing.pathnames["/brand"]).toEqual({
+      tr: "/marka",
+      en: "/brand",
+    });
   });
 
   it("localizes the section roots and the detail templates too", () => {

@@ -60,7 +60,8 @@
     "lastUpdated": "Son güncelleme {date}",
     "privacy": "Gizlilik",
     "changelog": "Değişiklikler",
-    "setup": "Kurulum"
+    "setup": "Kurulum",
+    "brandKit": "Marka kiti"
   },
   "about": {
     "title": "Hakkımda",
@@ -214,6 +215,61 @@
       "copilot": "GitHub tarafındaki işler ve kısa araştırmalar için kullandığım ajan."
     },
     "herdrProject": "Herdr Agent HQ."
+  },
+  "brandKit": {
+    "title": "Marka kiti",
+    "description": "DCY, Doğan Can YILDIZ'ın kişisel markasıdır: adının baş harfleri ve bir terminal imleci. Logo dosyaları bu sayfada, SVG ve PNG olarak.",
+    "versions": {
+      "light": "Açık zemin",
+      "dark": "Koyu zemin",
+      "black": "Tek renk siyah",
+      "white": "Tek renk beyaz"
+    },
+    "logo": {
+      "title": "Ana logo",
+      "description": "Site başlığı, altbilgi ve diğer yatay alanlar için."
+    },
+    "lockup": {
+      "title": "İsimli kullanım",
+      "description": "Logo, ayırıcı, isim ve unvan. Yazılar eğriye çevrildi, font kurmak gerekmiyor."
+    },
+    "monogram": {
+      "title": "Monogram",
+      "description": "Sekme ikonu, profil fotoğrafı ve diğer kare alanlar için."
+    },
+    "icon": {
+      "title": "İkon ve profil",
+      "description": "Koyu zemin üzerinde monogram.",
+      "icon": "Uygulama ve sekme ikonu",
+      "profile": "Profil görseli"
+    },
+    "colors": {
+      "title": "Renkler",
+      "description": "Koda bir kez tıklamak tamamını seçer.",
+      "ink": "Mürekkep",
+      "paper": "Kağıt",
+      "ground": "Zemin",
+      "greenLight": "Yeşil, açık tema",
+      "greenDark": "Yeşil, koyu tema"
+    },
+    "fonts": {
+      "title": "Yazı",
+      "description": "İki yazı tipi de <ofl>SIL Open Font License</ofl> ile dağıtılıyor.",
+      "sans": "Başlıklar ve gövde metni",
+      "mono": "Unvan satırı, etiketler, tarih ve sürüm gibi veriler"
+    },
+    "rules": {
+      "title": "Kurallar",
+      "place": "Yatay alanda ana logo, kare alanda monogram kullanılır.",
+      "space": "Logonun çevresinde en az imleç genişliği kadar boşluk kalır.",
+      "green": "Ana logoda ve monogramda yeşil yalnız imleçtedir.",
+      "blink": "İmleç yalnız bu sitenin başlığında yanıp söner, başka her yerde sabittir.",
+      "alter": "Oranı bozulmaz, döndürülmez, yeniden renklendirilmez."
+    },
+    "usage": {
+      "title": "Kullanım izni",
+      "body": "Bu siteden, projelerimden ya da benden söz ederken buradaki dosyaları sormadan kullanabilirsiniz. Ortaklık ya da onay izlenimi verecek biçimde kullanılamaz."
+    }
   },
   "changelog": {
     "title": "Değişiklikler",

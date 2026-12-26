@@ -94,7 +94,7 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* Phone: pages and profiles side by side (ten and eight rows),
+        {/* Phone: pages and profiles side by side (eleven and eight rows),
             contact on its own full width row so the email
             never breaks mid-word in a half column. From sm up the three
             columns sit in reading order: pages, contact, profiles. */}
@@ -122,6 +122,11 @@ export async function Footer() {
               <li>
                 <Link href="/setup" className={footerTextLinkClass}>
                   {t("footer.setup")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/brand" className={footerTextLinkClass}>
+                  {t("footer.brandKit")}
                 </Link>
               </li>
             </ul>

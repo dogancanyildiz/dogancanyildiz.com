@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { prerender } from "react-dom/static";
 import type { ReactNode } from "react";
 import { createFormatter, createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import AboutPage from "@/app/[lang]/about/page";
+import BrandPage from "@/app/[lang]/brand/page";
 import PrivacyPage from "@/app/[lang]/privacy/page";
 import ServicesPage from "@/app/[lang]/services/page";
+import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { routing } from "@/i18n/routing";
 import { getPost, getProject, type Locale } from "@/lib/content";
@@ -150,6 +154,38 @@ describe.each(routing.locales)("rendered pages in %s", (locale) => {
     for (const row of rows) {
       expect(row.querySelectorAll('[role="cell"]').length + 1).toBe(columns);
     }
+  });
+
+  it("offers an SVG and a PNG of every mark on the brand page, all on disk", async () => {
+    const page = await renderPage(locale, BrandPage as Page);
+    const files = [...page.querySelectorAll("a[download]")].map(
+      (link) => link.getAttribute("href") ?? ""
+    );
+    const names = files
+      .filter((file) => file.endsWith(".svg"))
+      .map((file) => file.replace(".svg", ""));
+
+    // Four logos, two lockups, four monograms, the icon and the profile.
+    expect(names).toHaveLength(12);
+    expect(files.sort()).toEqual(
+      names.flatMap((name) => [`${name}.png`, `${name}.svg`]).sort()
+    );
+    for (const file of files) {
+      const path = join(process.cwd(), "public", file);
+      expect(existsSync(path), file).toBe(true);
+      if (file.endsWith(".svg")) {
+        expect(readFileSync(path, "utf8"), file).not.toMatch(
+          /<(script|text|image|style|use)|href|url\(/
+        );
+      }
+    }
+  });
+
+  it("links the brand page from the footer", async () => {
+    const footer = await renderPage(locale, Footer as Page);
+    expect(
+      footer.querySelector('nav a[data-route="/brand"]')?.textContent
+    ).toBe(messagesFor(locale).footer.brandKit);
   });
 
   it("points the hero metrics at the experience section of the about page", async () => {
