@@ -92,6 +92,7 @@ describe("static page descriptions", () => {
     "privacy",
     "changelog",
     "setup",
+    "brandKit",
   ] as const;
 
   it.each([

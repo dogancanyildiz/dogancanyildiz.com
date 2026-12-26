@@ -54,10 +54,10 @@ katmanlarına ve derleme loglarına sızdırır.
 
 - Türkçe kökte (`/`, `/hakkimda`, `/iletisim`, `/projeler`, `/projeler/<slug>`,
   `/yazilar`, `/yazilar/<slug>`, `/yazilar/etiket/<etiket>`, `/notlar`,
-  `/hizmetler`, `/gizlilik`, `/degisiklikler`, `/kurulum`), İngilizce `/en`
+  `/hizmetler`, `/gizlilik`, `/degisiklikler`, `/kurulum`, `/marka`), İngilizce `/en`
   altında (`/en`, `/en/about`, `/en/contact`, `/en/projects/<slug>`,
   `/en/blog/<slug>`, `/en/blog/tag/<tag>`, `/en/notes`, `/en/services`,
-  `/en/privacy`, `/en/changelog`, `/en/setup`). Bölüm ve detay yolları `src/i18n/routing.ts`'teki `pathnames` haritasında
+  `/en/privacy`, `/en/changelog`, `/en/setup`, `/en/brand`). Bölüm ve detay yolları `src/i18n/routing.ts`'teki `pathnames` haritasında
   dil başına ayrı şablon: her çeviri kendi dilindeki slug'ı taşır
   (`translationKey` eşler, `slug` değil).
 - Dil yönlendirmesi `src/i18n/routing.ts`; `src/proxy.ts` uygular. Accept-Language
@@ -95,7 +95,7 @@ katmanlarına ve derleme loglarına sızdırır.
   build ve runtime'da `CSP_REPORT_ONLY=1` ile ölçüm penceresi için yayınlanabilir.
 - `/cv/*` bir günlük cache ile sunulur ve dizine açıktır (iki dilde PDF,
   sitemap'te listeli; eski `/cv/dogancanyildiz-cv.pdf` yolu İngilizce dosyaya 308),
-  `/fonts/*` bir günlük cache (`immutable` yok, dosya adları hash'li değil).
+  `/brand/*` ve `/fonts/*` bir günlük cache (`immutable` yok, dosya adları hash'li değil).
 - `poweredByHeader` kapalı.
 - `images.remotePatterns` bilinçli olarak tanımsız. Tanımsız bırakmak
   `next/image`'i yalnızca yerel dosyada tutar ve Ağustos 2026 Next.js

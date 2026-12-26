@@ -8,8 +8,9 @@ Copyright (c) 2026 Doğan Can Yıldız:
 
 - Yazılı içerik ve kişisel veriler: `content/` (blog yazıları, notlar, proje
   vaka çalışmaları), `messages/*.json` (site metni), `src/content/` (profil,
-  referanslar), `public/cv/`, `public/images/`, `docs/` ve sitede
-  kullanılan kişisel ad, fotoğraf ve marka.
+  referanslar), `public/cv/`, `public/images/`, `public/brand/`, `docs/`
+  ve sitede kullanılan kişisel ad, fotoğraf ve marka. `public/brand/`
+  dosyalarının kullanım izni sitedeki `/marka` sayfasında yazar.
 
 Kodu kendi siteni kurmak için kullanabilirsin. Lütfen metinleri, vaka
 çalışmalarını, CV'yi ve görselleri yeniden yayımlama ve siteyi kendi sitenmiş
@@ -28,8 +29,9 @@ Not covered, all rights reserved, Copyright (c) 2026 Doğan Can Yıldız:
 
 - Written content and personal data: content/ (blog posts, notes, project
   case studies), messages/*.json (site copy), src/content/ (profile,
-  testimonials), public/cv/, public/images/, docs/ and the personal name,
-  photo and branding used on the site.
+  testimonials), public/cv/, public/images/, public/brand/, docs/ and the
+  personal name, photo and branding used on the site. The permission to use
+  the files in public/brand/ is stated on the /en/brand page.
 
 You may reuse the code to build your own site. Please do not republish the
 texts, the case studies, the CV or the images, and do not present the site

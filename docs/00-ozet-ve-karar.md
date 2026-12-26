@@ -17,7 +17,7 @@ kapsam dışı bırakılanlar. Konu ayrıntıları numaralı dokümanlarda, aç�
   tablosu [04-i18n.md](./04-i18n.md)'de.
 - Sayfalar: ana sayfa, Hakkımda, Projeler (liste ve Tech stack görünümü, yıla
   göre gruplu), Yazılar ve etiket sayfaları, Notlar, Hizmetler, İletişim,
-  Gizlilik, Değişiklikler, Kurulum.
+  Gizlilik, Değişiklikler, Kurulum, Marka kiti.
 - İçerik iki dilde: sekiz proje case study'si, sekiz yazı, dokuz not. Velite ile
   build zamanında MDX; profil, deneyim ve sertifika verisi
   `src/content/profile.ts`'te.

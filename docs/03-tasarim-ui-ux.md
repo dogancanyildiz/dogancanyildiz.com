@@ -99,6 +99,12 @@ alınır, kodda yeniden çizilmez.
   `apple-icon.png` (180): koyu zeminde monogram (üstte DC, altta Y ve kare).
   Apple ikonu opak ve köşesiz (iOS saydam ikonu beyaza bindiriyor, köşeyi
   kendisi yuvarlıyor).
+- **Marka kiti sayfası** (`/marka`, `/en/brand`, yalnız altbilgiden bağlı):
+  bölümler Figma "01 · Logo" sırasında, her sürüm kendi sabit zemininde
+  (tema tokenı değil). Dosyalar `public/brand/dcy-<tür>-<sürüm>.{svg,png}`:
+  SVG Figma dışa aktarımının zeminsiz hali, PNG ondan üretilen şeffaf kopya
+  (yatay 2048px, monogram ve ikon 1024px genişlik). İsimli kullanımda yazı
+  eğridir. Logo Figma'da değişirse ikisi birlikte yenilenir.
 - **OG kartı** (`src/lib/seo/og-layout.tsx`): sol üstte yeşil Geist Mono
   prompt satırı, ortada sayfa başlığı, sol altta isim ve unvan, isim
   satırının sağında ana logo, arkada düşük kontrastlı filigran. Bütün OG rotaları aynı düzeni çağırıyor.
