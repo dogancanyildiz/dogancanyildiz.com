@@ -10,6 +10,18 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-30
+
+### Features
+
+- `45a3da0` **about**: robot_dreams CI/CD sertifikası, yeni CV'ler ve İkonia'nın güncel kapağı (#248)
+
+### Other
+
+- `13519bc` **release**: sync version v0.25.0 (#245)
+
+**Tam değişiklik listesi**: [v0.25.0...v0.26.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.25.0...v0.26.0)
+
 ## [0.25.0] - 2026-12-26
 
 ### Features
@@ -548,7 +560,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.25.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.26.0...HEAD
+[0.26.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.25.0...v0.26.0
 [0.25.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...v0.24.0
 [0.23.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.22.0...v0.23.0
