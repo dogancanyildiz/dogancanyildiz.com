@@ -112,6 +112,7 @@ describe("certificate list", () => {
       )
     ).toEqual([
       CAPT,
+      "robot_dreams",
       "Cisco Networking Academy",
       "IBM SkillsBuild",
       "Global AI Hub",

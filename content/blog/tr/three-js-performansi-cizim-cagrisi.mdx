@@ -3,7 +3,7 @@ title: "Three.js performansı: önce çizim çağrısını azaltın"
 slug: three-js-performansi-cizim-cagrisi
 translationKey: three-js-draw-calls
 date: 2026-12-26
-summary: "Three.js sahnesi neden yavaşlar, nereden başlanır? İkonia'daki 61 mekânlı 3B Konya üzerinden çizim çağrısı, gölge, yükleme ve kalite kararları."
+summary: "Three.js sahnesi neden yavaşlar, nereden başlanır? İkonia'daki 66 mekânlı 3B Konya üzerinden çizim çağrısı, gölge, yükleme ve kalite kararları."
 tags:
   - threejs
 ---
@@ -12,7 +12,7 @@ tags:
 
 Bir Three.js sahnesini çoğu zaman üçgen sayısından önce çizim çağrısı sayısı yorar. Her ayrı `Mesh`, ekran kartına ayrı bir komut demektir ve bu komutları hazırlayan işlemcidir. İlk adım, aynı malzemeyi kullanan duran parçaları tek geometride birleştirmek, tekrar eden nesneleri `InstancedMesh` ile çizmek ve sonucu `renderer.info` ile ölçmektir.
 
-Buradaki örnekler [İkonia](/projeler/ikonia)'dan geliyor: Konya'yı küçük bir arabayla gezdiren, tarayıcıda çalışan bir 3B dünya. İçinde 61 mekân var, depoda hazır model dosyası yok; bütün şekiller kodla kuruluyor. Böyle bir dünyada her duvarı, kubbeyi ve pencereyi ayrı nesne olarak sahneye eklemek kolay, çizdirmek pahalı.
+Buradaki örnekler [İkonia](/projeler/ikonia)'dan geliyor: Konya'yı küçük bir arabayla gezdiren, tarayıcıda çalışan bir 3B dünya. İçinde 66 mekân var, depoda hazır model dosyası yok; bütün şekiller kodla kuruluyor. Böyle bir dünyada her duvarı, kubbeyi ve pencereyi ayrı nesne olarak sahneye eklemek kolay, çizdirmek pahalı.
 
 ## Önce ölçün: renderer.info ne söyler?
 
@@ -94,7 +94,7 @@ Gölge haritası, sahnenin ışığın gözünden bir kez daha çizilmesidir. Uz
 
 ## İlk açılışta yalnız gerekeni indirmek
 
-Kare hızı kadar ilk açılış da performansın parçası. İkonia'nın ilk açılışında 447 KB iniyor; Hubit'in demosu yaklaşık 18 MB indiriyordu. Farkın bir kısmı modellerin kodla kurulmasından, bir kısmı da mekânların sonradan gelmesinden.
+Kare hızı kadar ilk açılış da performansın parçası. İkonia'nın ilk açılışında 475 KB iniyor; Hubit'in demosu yaklaşık 18 MB indiriyordu. Farkın bir kısmı modellerin kodla kurulmasından, bir kısmı da mekânların sonradan gelmesinden.
 
 Her mekân dinamik `import()` ile ayrı bir dosya. Araba yaklaşınca en yakındaki önce kuruluyor, aynı anda yalnız bir mekân yükleniyor; belli bir uzaklığın ötesinde kalan görünmez oluyor. İnmeyen bir dosya dünyayı durdurmuyor, artan aralıklarla yeniden deneniyor.
 

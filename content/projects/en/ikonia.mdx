@@ -5,7 +5,7 @@ slug: ikonia
 translationKey: ikonia
 legacySlugs:
   - hubit
-summary: "A 3D world that runs in the browser and lets you explore Konya by car. It has 61 places, and every model and sound is generated in code."
+summary: "A 3D world that runs in the browser and lets you explore Konya by car. It has 66 places, and every model is generated in code."
 role: Concept, scope and product direction
 stack:
   - TypeScript
@@ -17,8 +17,8 @@ year: 2026
 links:
   live: https://ikonia.dravcore.com
 cover: ../../images/ikonia-cover.png
-coverAlt: "A scene from İkonia: a green car parked in front of the gate of the Mevlâna Museum, with its turquoise dome, stone minaret and courtyard wall behind, and mountains on the horizon."
-outcome: "All 61 places can be reached by keyboard, by touch or from the menu. The first load is 447 KB, and I measured 60 FPS in Chromium on an Apple M3 Max."
+coverAlt: "A scene from İkonia: a turquoise car parked in front of the gate of the Mevlâna Museum, with its turquoise dome, stone minaret and courtyard wall behind, and apartment blocks around it."
+outcome: "All 66 places can be reached by keyboard, by touch or from the menu. The first load is 475 KB, and I measured 60 FPS in Chromium on an Apple M3 Max."
 featured: true
 order: 2
 ---
@@ -29,7 +29,7 @@ order: 2
 
 ## How it works
 
-- **Models are generated in code.** The repository holds no ready made model or sound files. The low poly shapes, the engine and the ambient sounds are all created in the browser.
+- **Models are generated in code.** The repository holds no ready made model files; every shape is created in the browser. The engine, bird and ambient sounds are real recordings in the public domain (CC0).
 - **Places load as you get close.** That keeps the first load small; the rest arrives along the way.
 - **There is no physics engine.** The ground is flat and the obstacles are simple, so a small fixed step driving model was enough and adds nothing to the first load.
 - **It ships with Docker and Coolify.** I described the pipeline I set up on Coolify in [a separate post](/blog/self-hosting-with-coolify).

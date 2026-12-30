@@ -41,6 +41,7 @@ const FORBIDDEN = [
 const ALLOWED_VERIFY_PREFIXES = [
   "https://www.credly.com/badges/",
   "https://hackviser.com/verify",
+  "https://lms.robotdreams.com.tr/certificate/",
 ];
 
 // A minimal PNG/JPEG header reader. The point of the check is that the
@@ -296,6 +297,7 @@ describe("profile data", () => {
       const groups = certificateGroupsFor(locale);
       expect(groups.map((group) => group.id)).toEqual([
         "hackviser",
+        "robot-dreams",
         "cisco-networking-academy",
         "ibm-skillsbuild",
         "global-ai-hub",
