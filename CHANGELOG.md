@@ -10,6 +10,19 @@ ve Other (sürüm otomasyonu bu İngilizce başlıkları arar).
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-30
+
+### Features
+
+- `9d23ede` Stack Cargo'nun yeni kapağı ve CV bağlantısına sürüm eki (#255)
+
+### Other
+
+- `420d196` **cv**: CV'lerde İkonia bilgileri ve Stack Cargo bağlantısı güncellendi (#253)
+- `4c292e2` **release**: sync version v0.26.0 (#250)
+
+**Tam değişiklik listesi**: [v0.26.0...v0.27.0](https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.26.0...v0.27.0)
+
 ## [0.26.0] - 2026-12-30
 
 ### Features
@@ -560,7 +573,8 @@ faz başına bir pull request ile merge edildi.
 [#4]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/4
 [#5]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/5
 [#6]: https://github.com/dogancanyildiz/dogancanyildiz.com/pull/6
-[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.26.0...HEAD
+[Unreleased]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.27.0...HEAD
+[0.27.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.26.0...v0.27.0
 [0.26.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.25.0...v0.26.0
 [0.25.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.24.0...v0.25.0
 [0.24.0]: https://github.com/dogancanyildiz/dogancanyildiz.com/compare/v0.23.0...v0.24.0
