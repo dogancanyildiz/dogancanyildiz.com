@@ -548,7 +548,7 @@
     "s1ProofKoklu": "For a law firm in Etimesgut, Ankara, the logo, the interface design, the code and the deployment were mine, and the copy and the legal texts went in with the lawyer's approval. The site has been live since July 2024, and in July 2026 I rebuilt the architecture from scratch.",
     "s1p2": "Being bilingual means more than translated copy. On Köklü Hukuk the paths are localized as well: /tr/calisma-alanlari and /en/practice-areas are separate addresses, so each language has a page that stands on its own in search. On top of that sit ten practice area pages, a team page with the lawyer's profile, an FAQ, articles and the legal texts.",
     "s1p3": "I left the CMS and the database out of that site. On a law firm site the content is known at build time and nothing changes per visitor, so the copy lives in typed content files and the pages render statically. Instead of a contact form there are phone, email and WhatsApp links: keeping no personal data on the server reduces the compliance burden up front.",
-    "s1ProofIkonia": "A 3D world for exploring Konya by car, running in the browser on Three.js; the idea, the scope and the product direction are mine. It covers 61 places in two languages, and the first load is 447 KB.",
+    "s1ProofIkonia": "A 3D world for exploring Konya by car, running in the browser on Three.js; the idea, the scope and the product direction are mine. It covers 66 places in two languages, and the first load is 475 KB.",
     "s1Limit": "A site without a CMS does not fit everyone. If your content changes a few times a week you need an editing layer, and that goes into the scope.",
     "s2Title": "Application development with Next.js and React",
     "s2Pill": "NEXT.JS · NODE · API",

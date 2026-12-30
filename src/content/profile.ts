@@ -74,6 +74,7 @@ export function isHttpsUrl(value: string): value is HttpsUrl {
  */
 export type CertificateGroupId =
   | "hackviser"
+  | "robot-dreams"
   | "cisco-networking-academy"
   | "ibm-skillsbuild"
   | "global-ai-hub";
@@ -483,7 +484,7 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
       bullets: [
         "Dravcore is the software studio I publish my own products under. Stack Cargo, İkonia and Dravcore Mail are live today; product direction, releases and maintenance are mine.",
         "Stack Cargo is a load planning platform. The placement engine I moved to Rust arranges the cargo inside the vehicle, and the browser shows the result as a 3D scene. It started at Divizyon under the name Cargo Pilot.",
-        "İkonia is a 3D web world that drives you around Konya. Its 61 places can be visited by keyboard, by touch or from the menu, in Turkish and English.",
+        "İkonia is a 3D web world that drives you around Konya. Its 66 places can be visited by keyboard, by touch or from the menu, in Turkish and English.",
         "Dravcore Mail is a webmail client and admin panel running on top of an open source mail server. There is no public sign-up: people with a mailbox at Dravcore log in, and a company's administrator manages its mailboxes and aliases from the panel.",
       ],
       projects: ["stack-cargo", "ikonia"],
@@ -557,7 +558,7 @@ export const experience: Record<Locale, ExperienceEntry[]> = {
       bullets: [
         "Dravcore, kendi ürünlerimi yayımladığım yazılım stüdyosu. Stack Cargo, İkonia ve Dravcore Mail bugün yayında; ürün yönü, yayın ve bakım bende.",
         "Stack Cargo bir yük planlama platformu. Rust'a taşıdığım yerleştirme motoru yükü aracın içine diziyor, tarayıcı sonucu 3B sahnede gösteriyor. Divizyon'da Cargo Pilot adıyla başlamıştı.",
-        "İkonia, Konya'yı arabayla gezdiren 3B bir web dünyası. 61 mekân klavyeyle, dokunarak ya da menüden geziliyor; metinler Türkçe ve İngilizce.",
+        "İkonia, Konya'yı arabayla gezdiren 3B bir web dünyası. 66 mekân klavyeyle, dokunarak ya da menüden geziliyor; metinler Türkçe ve İngilizce.",
         "Dravcore Mail, açık kaynak bir posta sunucusunun üstünde çalışan web mail istemcisi ve yönetim paneli. Herkese açık kayıt yok: Dravcore'da posta kutusu olan giriyor, firma yöneticisi kutuları ve takma adları panelden yönetiyor.",
       ],
       projects: ["stack-cargo", "ikonia"],
@@ -701,6 +702,27 @@ const certificateRecords: CertificateEntry[] = [
       src: "/images/badges/capt-certificate.jpg",
       width: 1600,
       height: 1031,
+      kind: "certificate",
+    },
+    credentialCategory: "certificate",
+  },
+  {
+    // The issuer publishes no skill tags, so the line repeats only what the
+    // certificate itself states.
+    name: "DevOps Çözümleri: CI/CD",
+    keywords: {
+      en: ["DevOps", "CI/CD", "19 hours, 13 lessons"],
+      tr: ["DevOps", "CI/CD", "19 saat, 13 ders"],
+    },
+    issuer: "robot_dreams",
+    group: "robot-dreams",
+    issued: "2026-12-17",
+    verifyUrl:
+      "https://lms.robotdreams.com.tr/certificate/9af888450fbc395c4ed932fd7f5ac08c",
+    badge: {
+      src: "/images/badges/devops-cozumleri-ci-cd-certificate.jpg",
+      width: 1600,
+      height: 1131,
       kind: "certificate",
     },
     credentialCategory: "certificate",
