@@ -1,5 +1,6 @@
 import "server-only";
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { CV_PATHS } from "@/lib/site";
@@ -14,6 +15,17 @@ export { CV_PATHS } from "@/lib/site";
  */
 export function hasCv(locale: AppLocale): boolean {
   return existsSync(join(process.cwd(), "public", CV_PATHS[locale]));
+}
+
+/**
+ * The download link, with a hash of the file as its version. The PDFs keep one
+ * name and are cached for a day, so without it a replaced CV would still be
+ * served from the old copy. The sitemap keeps the plain CV_PATHS address.
+ */
+export function cvHref(locale: AppLocale): string {
+  const file = readFileSync(join(process.cwd(), "public", CV_PATHS[locale]));
+  const version = createHash("sha256").update(file).digest("hex").slice(0, 8);
+  return `${CV_PATHS[locale]}?v=${version}`;
 }
 
 /**

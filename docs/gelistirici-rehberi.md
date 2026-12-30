@@ -94,7 +94,8 @@ katmanlarına ve derleme loglarına sızdırır.
   üretime iter. İhlaller `/api/csp-report`'a gider; sıkı report-only politika
   build ve runtime'da `CSP_REPORT_ONLY=1` ile ölçüm penceresi için yayınlanabilir.
 - `/cv/*` bir günlük cache ile sunulur ve dizine açıktır (iki dilde PDF,
-  sitemap'te listeli; eski `/cv/dogancanyildiz-cv.pdf` yolu İngilizce dosyaya 308),
+  sitemap'te listeli; eski `/cv/dogancanyildiz-cv.pdf` yolu İngilizce dosyaya 308;
+  Hakkımda düğmesi dosya özetini `?v=` ile taşır, `src/lib/cv.ts`),
   `/brand/*` ve `/fonts/*` bir günlük cache (`immutable` yok, dosya adları hash'li değil).
 - `poweredByHeader` kapalı.
 - `images.remotePatterns` bilinçli olarak tanımsız. Tanımsız bırakmak
