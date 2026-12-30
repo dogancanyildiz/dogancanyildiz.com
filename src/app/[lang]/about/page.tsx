@@ -31,9 +31,8 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { UMAMI_EVENT, outboundEvent, umamiEvent } from "@/lib/analytics-events";
 import { getProjects } from "@/lib/content";
-import { availableCvLocales } from "@/lib/cv";
+import { availableCvLocales, cvHref } from "@/lib/cv";
 import { profileImagePath } from "@/lib/profile-image";
-import { CV_PATHS } from "@/lib/site";
 import { siteConfig } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { resolveLocale } from "@/lib/route-params";
@@ -155,7 +154,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
                   variant={index === 0 ? "default" : "outline"}
                 >
                   <a
-                    href={CV_PATHS[cvLocale]}
+                    href={cvHref(cvLocale)}
                     hrefLang={cvLocale}
                     type="application/pdf"
                     download

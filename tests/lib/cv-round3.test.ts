@@ -1,13 +1,17 @@
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const { existsSync } = vi.hoisted(() => ({ existsSync: vi.fn() }));
+const { existsSync, readFileSync } = vi.hoisted(() => ({
+  existsSync: vi.fn(),
+  readFileSync: vi.fn(),
+}));
 
-vi.mock("node:fs", () => ({ existsSync }));
+vi.mock("node:fs", () => ({ existsSync, readFileSync }));
 
 afterEach(() => {
   vi.resetModules();
   existsSync.mockReset();
+  readFileSync.mockReset();
 });
 
 async function loadCv() {
@@ -35,6 +39,23 @@ describe("hasCv", () => {
     const { hasCv } = await loadCv();
 
     expect(hasCv("tr")).toBe(false);
+  });
+});
+
+describe("cvHref", () => {
+  it("changes the link when the PDF changes, and only then", async () => {
+    const { cvHref } = await loadCv();
+
+    readFileSync.mockReturnValue(Buffer.from("first edition"));
+    const first = cvHref("tr");
+    expect(first).toMatch(/^\/cv\/dogancanyildiz-cv-tr\.pdf\?v=[0-9a-f]{8}$/);
+    expect(readFileSync).toHaveBeenCalledWith(
+      join(process.cwd(), "public", "cv", "dogancanyildiz-cv-tr.pdf")
+    );
+    expect(cvHref("tr")).toBe(first);
+
+    readFileSync.mockReturnValue(Buffer.from("second edition"));
+    expect(cvHref("tr")).not.toBe(first);
   });
 });
 
