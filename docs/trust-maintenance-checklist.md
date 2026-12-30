@@ -38,9 +38,10 @@ merge kapısı değil); geri kalanı elle.
 - [ ] Proje kapakları `content/images/<slug>-cover.png`, MDX ön maddesinde
       `cover:` ve `coverAlt:`.
 - [ ] Yeni CV aynı yollara gider (`public/cv/dogancanyildiz-cv-tr.pdf`,
-      `-en.pdf`); PDF üst verisini (Title, Author, Lang) koru, yüklemeden
-      sonra Cloudflare'da `/cv/*` önbelleğini temizle (dosya bir günlük cache
-      ile sunulur, adı sürümlenmez).
+      `-en.pdf`); PDF üst verisini (Title, Author, Lang) koru. Hakkımda'daki
+      düğme dosyanın özetini `?v=` olarak taşır, yeni sürüm hemen iner; eksiz
+      adres (sitemap, dışarıda paylaşılmış bağlantı) bir gün eskisini verebilir,
+      acilse Cloudflare'da o iki adresin önbelleği temizlenir.
 - [ ] `src/content/profile.ts` içinde konuşma kayıtları (`speaking.en` /
       `speaking.tr`).
 - [ ] Referanslar onaylandıktan sonra `src/content/testimonials.ts` (şu an iki
