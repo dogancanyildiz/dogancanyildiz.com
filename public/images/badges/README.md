@@ -34,7 +34,12 @@ vermiyor, doğrulama https://hackviser.com/verify?id=HV-CAPT-02TKGO4Q
 adresinden yapılır. Dosya kaynağından bayt bayt kopyalandı: JPEG'i sharp ile
 yeniden kodlamak aynı kayıplı codec'in ikinci kuşağı olurdu.
 
-Rozetlerin marka ve logo hakları verenlere (Cisco, IBM) aittir; burada yalnızca
+`devops-cozumleri-ci-cd-certificate.jpg` (1600x1131, JPEG) sitenin sahibinin kendi
+robot_dreams sertifikasının PDF'inden üretildi; doğrulama
+https://lms.robotdreams.com.tr/certificate/9af888450fbc395c4ed932fd7f5ac08c
+adresinden yapılır.
+
+Rozetlerin marka ve logo hakları verenlere (Cisco, IBM, robot_dreams) aittir; burada yalnızca
 kazanılan kimlik bilgisini göstermek için kullanılırlar.
 
 ## Yeni rozet eklerken

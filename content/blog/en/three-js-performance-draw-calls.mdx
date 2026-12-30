@@ -3,7 +3,7 @@ title: "Three.js performance: cut draw calls first"
 slug: three-js-performance-draw-calls
 translationKey: three-js-draw-calls
 date: 2026-12-26
-summary: "Why does a Three.js scene slow down, and where do you start? Draw calls, shadows, loading and quality steps from İkonia, a 3D Konya with 61 places."
+summary: "Why does a Three.js scene slow down, and where do you start? Draw calls, shadows, loading and quality steps from İkonia, a 3D Konya with 66 places."
 tags:
   - threejs
 ---
@@ -12,7 +12,7 @@ tags:
 
 A Three.js scene usually runs into its draw call count before its triangle count. Every separate `Mesh` is a separate command to the graphics card, and the CPU has to prepare each one. Start by merging static parts that share a material into one geometry, draw repeated objects with `InstancedMesh`, and measure the result with `renderer.info`.
 
-The examples here come from [İkonia](/projects/ikonia), a 3D world in the browser that takes you around the city of Konya in a small car. It has 61 places and no model files in the repository; every shape is built in code. In a world like that, adding each wall, dome and window to the scene as its own object is easy, and drawing them is expensive.
+The examples here come from [İkonia](/projects/ikonia), a 3D world in the browser that takes you around the city of Konya in a small car. It has 66 places and no model files in the repository; every shape is built in code. In a world like that, adding each wall, dome and window to the scene as its own object is easy, and drawing them is expensive.
 
 ## Measure first: what does renderer.info tell you?
 
@@ -94,7 +94,7 @@ In İkonia, an object whose shadow cannot fall inside the visible area gets its 
 
 ## Download only what the first screen needs
 
-The first load is as much a part of performance as the frame rate. İkonia downloads 447 KB on first load, while the Hubit demo downloaded about 18 MB. Part of the difference comes from building the models in code, and part from places arriving later.
+The first load is as much a part of performance as the frame rate. İkonia downloads 475 KB on first load, while the Hubit demo downloaded about 18 MB. Part of the difference comes from building the models in code, and part from places arriving later.
 
 Each place is its own file, loaded with a dynamic `import()`. As the car gets close, the nearest one is built first, and only one place loads at a time. Anything beyond a set distance becomes invisible. A file that fails to download does not stop the world; it is retried at growing intervals.
 
